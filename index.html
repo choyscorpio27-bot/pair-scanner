@@ -29,7 +29,7 @@ table{width:100%;border-collapse:collapse;font-size:15px}td,th{text-align:left;p
 .bar{height:10px;background:var(--tile);position:relative}.bar i{position:absolute;top:-3px;width:4px;height:16px;background:var(--ink)}
 .tr{background:var(--tile);border-radius:8px;padding:14px;margin-bottom:12px}
 #cbox,#ccbox,#fbox{background:#161616;color:#eee}#ftfs{grid-template-columns:repeat(3,minmax(0,1fr))}#tfs{grid-template-columns:repeat(7,minmax(0,1fr))}#tfs,#ftfs{display:grid;gap:5px;margin-bottom:12px}#tfs button,#ftfs button{padding:0;font-size:15px;border-color:#666}#tfs [aria-pressed=true],#ftfs [aria-pressed=true]{background:#fff;color:#141211;border-color:#fff}#csel option,#csel2 option,#fsel option{color:#111;background:#fff}#svg{width:100%;height:420px;display:block}#csvg,#fsvg{width:100%;height:400px;display:block}
-#sty,#mkt{display:block;width:100%;font-weight:600;font-size:16px;color:var(--ink);padding:9px 10px}#sty option,#mkt option{color:#111;background:#fff}
+#sty,#mkt{display:block;width:100%;font-weight:600;font-size:16px;color:var(--ink);padding:9px 10px}#sty option,#mkt option,#rsk option{color:#111;background:#fff}
 .big{font:800 42px/1 "Sofia Sans Condensed","Arial Narrow",sans-serif}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head><body>
@@ -58,7 +58,8 @@ table{width:100%;border-collapse:collapse;font-size:15px}td,th{text-align:left;p
 <p class="soft" style="margin-top:10px" id="appnote">Before you install, tap Copy backup on the Forex page. If the app opens empty, paste your key again and use Restore.</p></div>
 <h2 style="margin-top:30px">Settings</h2>
 <label for="key1">Twelve Data key</label><input id="key1" type="password" autocomplete="off"><p class="soft">Free from <a href="https://twelvedata.com/register" style="color:inherit">twelvedata.com/register</a>. Saved only in this browser.</p>
-<label for="bal2">MT5 demo balance in dollars</label><input id="bal2" inputmode="numeric" value="1000"><p class="soft">Update it as your balance changes. Each forex trade risks 0.5% of it.</p>
+<label for="bal2">MT5 demo balance in dollars</label><input id="bal2" inputmode="numeric" value="1000"><p class="soft">Update it as your balance changes.</p>
+<label for="rsk">Risk on each forex or gold trade</label><select id="rsk" style="width:100%"><option value="0.25">Careful: 0.25% of the balance</option><option value="0.5">Normal: 0.5% of the balance</option></select><p class="soft">Careful halves every win and every loss. The smallest size in MT5 can risk a bit more than this, but never more than 1%.</p>
 
 <h2 style="margin-top:30px">Email alerts</h2>
 <p id="alst" role="status">Checking status.</p>
@@ -69,20 +70,31 @@ table{width:100%;border-collapse:collapse;font-size:15px}td,th{text-align:left;p
 
 <h2 style="margin-top:30px">Which style?</h2>
 <p>Choose it from the list at the top of the Forex page. The site remembers it, and each style has its own score.</p>
-<table><tr><th></th><th>Scalper</th><th>Day trader</th><th>Swing trader</th></tr><tr><td>Trade lasts</td><td>Up to 1 hour</td><td>Up to 4 hours</td><td>About 4 days</td></tr><tr><td>Trades</td><td>About 2 a day</td><td>About 1 a day</td><td>2 or 3 a week</td></tr><tr><td>Won in the past</td><td>47%</td><td>51%</td><td>36%, but wins are twice as big</td></tr><tr><td>Past average</td><td>-0.03R</td><td>0.00R</td><td>+0.05R</td></tr><tr><td>Email alerts</td><td>No</td><td>No</td><td>Yes</td></tr></table>
+<table><tr><th></th><th>Scalper</th><th>Day trader</th><th>Swing trader</th></tr><tr><td>Trade lasts</td><td>Up to 1 hour</td><td>Up to 4 hours</td><td>About 4 days</td></tr><tr><td>Trades</td><td>1 or 2 a day</td><td>3 or 4 a week</td><td>2 or 3 a week</td></tr><tr><td>Won in the past</td><td>48%</td><td>52%</td><td>36%, but wins are twice as big</td></tr><tr><td>Past average</td><td>-0.02R</td><td>+0.02R</td><td>+0.05R</td></tr><tr><td>Email alerts</td><td>No</td><td>No</td><td>Yes</td></tr></table>
 <h3>How to use Scalper and Day trader</h3>
 <ol style="padding-left:22px"><li>Open the Forex page in the afternoon or evening and keep it open. It checks every 15 minutes.</li><li>If it says BUY or SELL, copy the steps into MT5 straight away. A signal lasts 15 minutes at most.</li><li>Tap <b>I placed this trade</b>. The site shows when to close it.</li><li>If it has not hit the stop or target by then, close it in MT5 yourself and save the closing price.</li></ol>
-<p><b>The rule:</b> a 15-minute candle closes above the highest or below the lowest price of the 24 hours before it. The target is the same distance as the stop.</p>
+<p><b>The rule:</b> a 15-minute candle closes above the highest or below the lowest price of the 24 hours before it. The price must also be higher than 5 trading days ago for a buy, or lower for a sell. The target is the same distance as the stop.</p>
 <table><tr><th></th><th>Scalper</th><th>Day trader</th></tr><tr><td>Stop</td><td>2 average candles, at least 20 pips</td><td>3 average candles, at least 30 pips</td></tr><tr><td>Farthest stop allowed</td><td>0.4% of the price</td><td>0.6% of the price</td></tr><tr><td>Candles that count, New York time</td><td>Start 3 to 10 AM</td><td>Start 3 to 8 AM</td></tr></table>
-<p style="margin-top:12px"><b>Short-term trading did not make money in testing.</b> More than 2,500 short-term rules and settings were tried on real prices from November 2012 to March 2022. None of the plain rules made money in the older years at a normal cost of 1.5 pips. Skipping quiet pairs cut the loss, so that limit was added.</p>
-<ul style="padding-left:22px"><li>Scalper: 4,483 trades, 12 losses in a row at worst.</li><li>Day trader: 2,340 trades, 9 losses in a row at worst. It broke even.</li></ul>
+<p style="margin-top:12px"><b>Short-term trading did not make money in testing.</b> More than 2,500 short-term rules and settings were tried on real prices from November 2012 to March 2022. None of the plain rules made money in the older years at a normal cost of 1.5 pips. Skipping quiet pairs and trades against the past week cut the loss, so those limits were added.</p>
+<ul style="padding-left:22px"><li>Scalper: 3,546 trades, 13 losses in a row at worst.</li><li>Day trader: 1,815 trades, 8 losses in a row at worst. Its +0.02R is too small to tell apart from luck.</li></ul>
 <p><b>Why not an even closer stop?</b> Normal price movement hits it too often. With a stop of 1 average candle, Scalper lost about 3 times as much.</p>
 <p class="soft">Many scalpers use M1 or M5. Those were not tested, because no price history was available, so signals come from M15.</p>
+
+<h2 style="margin-top:30px">Lessons from famous traders</h2>
+<p>Nobody can copy their real decisions, but some of their habits can be written as rules and tested. This is what the tests on past prices said.</p>
+<table><tr><th>Trader</th><th>Known for</th><th>On this site</th></tr>
+<tr><td><b>Bruce Kovner</b></td><td>Risking very little, setting the stop first, avoiding similar bets</td><td><b>Used.</b> Risk is about 0.25% unless you change it, every trade has a stop, and the same bet is never taken twice.</td></tr>
+<tr><td><b>George Soros, Stanley Druckenmiller</b></td><td>Winning more when right than they lose when wrong</td><td><b>Used in Swing.</b> Wins are twice as big as losses. Bigger targets and adding to winners were tested and did not help.</td></tr>
+<tr><td><b>Bill Lipschutz</b></td><td>Expecting to be wrong often</td><td><b>Used.</b> Swing wins only about 36% of the time and still breaks even.</td></tr>
+<tr><td><b>John R. Taylor Jr.</b></td><td>Following fixed models in currency markets</td><td><b>Used.</b> Every signal follows a fixed rule. Scalper and Day trader now trade only in the direction of the past week.</td></tr>
+<tr><td><b>Andrew Krieger</b></td><td>One huge bet with borrowed money</td><td><b>Not used.</b> The same bet going wrong can empty an account.</td></tr></table>
+<p style="margin-top:12px">The past-week check helped Scalper and Day trader in both the older and newer years, but the gain is small. On 3 pairs that were not used to find it, it helped Scalper and made no real difference to Day trader. It did not reliably help Swing, so Swing does not use it.</p>
+<p class="soft">These traders have nothing to do with this site.</p>
 
 <h2 style="margin-top:30px">Gold</h2>
 <p>Choose <b>Gold</b> under Market at the top of the Forex page, or tap <b>XAU/USD</b> in the list of pairs. It uses the same three styles, and has its own scores. In MT5 it is called <b>XAUUSD</b>. Some brokers call it GOLD.</p>
 <p><b>Use a bigger demo balance.</b> The smallest gold trade is 0.01 lot, or 1 ounce, so every $1 move in gold is $1 for you. A normal stop can be roughly $20 to $70 away now. On a $1,000 demo that is 2% to 7% of your money on one trade. The site tells you when your balance is too small.</p>
-<table><tr><th>Past gold prices</th><th>Trades</th><th>Won</th><th>Average</th></tr><tr><td>Scalper</td><td>431</td><td>48%</td><td>-0.01R</td></tr><tr><td>Day trader</td><td>119</td><td>47%</td><td>Too few to judge</td></tr><tr><td>Swing trader</td><td>596</td><td>35%, wins are twice as big</td><td>+0.02R</td></tr></table>
+<table><tr><th>Past gold prices</th><th>Trades</th><th>Won</th><th>Average</th></tr><tr><td>Scalper</td><td>311</td><td>50%</td><td>-0.01R</td></tr><tr><td>Day trader</td><td>80</td><td>55%</td><td>Too few to judge</td></tr><tr><td>Swing trader</td><td>596</td><td>35%, wins are twice as big</td><td>+0.02R</td></tr></table>
 <p style="margin-top:12px">None of them is proven to make money. Scalper skips gold when the stop is under $5, and Day trader when it is under $7.50, because the cost is then too high. The farthest stop allowed is 1% of the price for Scalper, 1.5% for Day trader and 2.5% for Swing.</p>
 <p class="soft">Tested on May 2012 to March 2022 with $0.35 cost per ounce. Gold was much cheaper and calmer then, so today can be different. Big US news moves gold a lot, so the site holds back gold trades around US news. Email alerts do not cover gold.</p>
 
@@ -94,7 +106,7 @@ table{width:100%;border-collapse:collapse;font-size:15px}td,th{text-align:left;p
 <p><b>Buy</b> when a 4-hour candle closes above the highest price of the 20 candles before it. <b>Sell</b> when it closes below the lowest. The stop is 1.75 times the average candle size (ATR 14), and never farther than 1.2% of the price. The target is twice the stop distance.</p>
 <h3>Safety limits for every forex and gold trade</h3>
 <p>These keep each loss small. They cannot tell you which trades will win.</p>
-<ul style="padding-left:22px"><li>Risk about 0.5% of the balance on each trade. If the smallest size would risk more than 1%, the site does not show the trade.</li><li>If the stop would be too far away, the site skips the trade.</li><li>No more than 2 trades open, counting Scalper, Day trader, Swing and gold together.</li><li>No second trade that is the same bet, such as selling the dollar twice.</li><li>Stop for the day after 2 losses, in any style.</li><li>No new trades from 2 hours before to 1 hour after big news for that currency. See the News page.</li><li>No new trades late on Friday or from December 23 to January 2.</li></ul>
+<ul style="padding-left:22px"><li>Risk about 0.25% of the balance on each trade, or 0.5% if you choose Normal in Settings. If the smallest size would risk more than 1%, the site does not show the trade.</li><li>If the stop would be too far away, the site skips the trade.</li><li>No more than 2 trades open, counting Scalper, Day trader, Swing and gold together.</li><li>No second trade that is the same bet, such as selling the dollar twice.</li><li>Stop for the day after 2 losses, in any style.</li><li>No new trades from 2 hours before to 1 hour after big news for that currency. See the News page.</li><li>No new trades late on Friday or from December 23 to January 2.</li></ul>
 <p class="soft">The limit on open trades, the same-bet limit and the 2-loss limit were part of the 10-year test, one style at a time. The Friday, news and holiday limits are common sense and were not tested.</p>
 
 <h2 style="margin-top:30px">Swing trader: what 10 years of prices showed</h2>
@@ -143,6 +155,7 @@ try{LOG=JSON.parse(LS.get('log')||'[]');if(!Array.isArray(LOG))LOG=[]}catch{}
 const save=()=>LS.set('log',JSON.stringify(LOG));
 const dp=n=>n===GOLD?2:/JPY$/.test(n)?3:5,pip=n=>n===GOLD?.1:/JPY$/.test(n)?.01:.0001,gap=(n,x)=>n===GOLD?'$'+Math.max(0,x).toFixed(2):Math.max(0,x/pip(n)).toFixed(0)+' pips',fx=(n,x)=>x.toFixed(dp(n));
 const clock=t=>new Date(t).toLocaleString([],{weekday:'short',hour:'numeric',minute:'2-digit'});
+const riskPct=()=>LS.get('rsk')==='0.5'?.005:.0025; // share of the demo balance risked on one trade
 const balance=()=>{const b=parseFloat(String($('bal2').value).replace(/[^\d.]/g,''));return b>0?b:1000};
 
 /*LOGIC*/
@@ -230,7 +243,7 @@ function readFx(j){
    const fin=raw.filter(v=>v.u+H4<=Date.now()),k=fin.map(v=>[v.o,v.h,v.l,v.c]),L=raw[raw.length-1];out.push({n,raw,k,now:L.c,next:L.u+H4<=Date.now()?L.u+2*H4:L.u+H4,s:signal(k),tm:replay(k,n===GOLD?.233:pip(n),maxSl(n))})}catch{bad.push(n)}}
   return{out,bad}}
 function steps(x,d,practice){
- const n=x.n,e=practice?x.now:x.s.close,st=e-d*x.s.risk,tg=e+d*x.s.risk*2,r=usd(n.slice(4)),want=balance()*.005;
+ const n=x.n,e=practice?x.now:x.s.close,st=e-d*x.s.risk,tg=e+d*x.s.risk*2,r=usd(n.slice(4)),want=balance()*riskPct();
  const one=r?unit(n)*x.s.risk*r:null,lots=practice||!one?.01:Math.max(.01,Math.floor(want/one+1e-6)/100),loss=one?lots*100*one:null,W=d>0?'BUY':'SELL';
  const L=[['Open this pair',n.replace('/',''),1],['Volume (top row)',lots.toFixed(2),1],['Left box, stop (SL)',fx(n,st),1],['Right box, target (TP)',fx(n,tg),1],['Press this button',W+' BY MARKET',0]];
  return{e,st,tg,lots,loss,html:`<ol class="steps">${L.map((s,i)=>`<li><i>${i+1}</i><div><span>${s[0]}</span><b>${esc(s[1])}</b></div>${s[2]?`<button data-c="${esc(s[1])}" aria-label="Copy ${s[0]}">Copy</button>`:'<span></span>'}</li>`).join('')}</ol>
@@ -351,7 +364,7 @@ async function check(){
  busy=0;draw();if(err&&$('msg'))$('msg').textContent=err;else if(pick){$('csel').value=pick.n;chart()}
 }
 $('key1').value=LS.get('key1')||'';$('bal2').value=LS.get('bal')||'1000';
-$('key1').onchange=()=>{LS.set('key1',$('key1').value.trim());last=0};$('bal2').onchange=()=>LS.set('bal',balance());
+$('key1').onchange=()=>{LS.set('key1',$('key1').value.trim());last=0};$('bal2').onchange=()=>LS.set('bal',balance());$('rsk').value=LS.get('rsk')==='0.5'?'0.5':'0.25';$('rsk').onchange=()=>LS.set('rsk',$('rsk').value);
 $('csel').onchange=()=>{if(other($('csel').value))return;seq++;clearTimeout(cd);chart()};document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>page(b.dataset.p));
 $('bcopy').onclick=async()=>{const t=JSON.stringify({f:LOG,c:CL,s:FL});try{await navigator.clipboard.writeText(t);$('bmsg').textContent='Copied. Paste it somewhere safe.'}catch{$('btext').hidden=false;$('btext').value=t;$('bmsg').textContent='Copy the text below.'}};
 $('brest').onclick=()=>{const b=$('btext');if(b.hidden||!b.value.trim()){b.hidden=false;b.focus();$('bmsg').textContent='Paste your backup, then tap Restore again.';return}
@@ -433,13 +446,13 @@ async function cload(force){
 }
 $('csel2').onchange=cchart;const ro2=new ResizeObserver(()=>{if(!$('p-crypto').hidden)cchart()});ro2.observe($('csvg'));
 // ---------- Scalper and day trader: 15-minute breakouts with a time limit. Demo practice, own scores ----------
-const ST={scalp:{name:'Scalper',hold:36e5,sl:2,minp:20,gmin:50,cap:.004,gcap:.01,end:600,past:'won 47% of the time and lost a little after costs',gpast:'won 48% of the time and lost a little after costs'},day:{name:'Day trader',hold:144e5,sl:3,minp:30,gmin:75,cap:.006,gcap:.015,end:480,past:'won half the time and roughly broke even after costs',gpast:'made only 119 trades, too few to judge. With a looser limit it lost'}};
+const ST={scalp:{name:'Scalper',hold:36e5,sl:2,minp:20,gmin:50,cap:.004,gcap:.01,end:600,past:'won 48% of the time and lost a little after costs',gpast:'won half the time and lost a little after costs'},day:{name:'Day trader',hold:144e5,sl:3,minp:30,gmin:75,cap:.006,gcap:.015,end:480,past:'won half the time and roughly broke even after costs',gpast:'made only 80 trades, too few to judge'}};
 const Q15=9e5,FTF={M1:['1min',6e4],M5:['5min',3e5],M15:['15min',Q15]};
 /*FLOGIC*/
-function fsig(k,m){ // k: finished 15-minute candles [open,high,low,close], oldest first. m: stop size in average candles
+function fsig(k,m){ // k: finished 15-minute candles [open,high,low,close], oldest first. m: stop size in average candles. wk: direction over the past 5 trading days
  const n=k.length;let a=0;for(let i=1;i<n;i++){const t=Math.max(k[i][1]-k[i][2],Math.abs(k[i][1]-k[i-1][3]),Math.abs(k[i][2]-k[i-1][3]));a=i<15?a+t/14:(a*13+t)/14}
  const p=k.slice(-97,-1),q=k.slice(-96),hi=Math.max(...p.map(x=>x[1])),lo=Math.min(...p.map(x=>x[2])),c=k[n-1][3];
- return{dir:c>hi?1:c<lo?-1:0,close:c,atr:a,risk:m*a,nhi:Math.max(...q.map(x=>x[1])),nlo:Math.min(...q.map(x=>x[2]))}}
+ return{dir:c>hi?1:c<lo?-1:0,wk:n>480?Math.sign(c-k[n-481][3]):0,close:c,atr:a,risk:m*a,nhi:Math.max(...q.map(x=>x[1])),nlo:Math.min(...q.map(x=>x[2]))}}
 /*FEND*/
 let FL=[],FD=[],fat=0,fbusy=0,ftm=0,fmsg='',fmode=null,ftf='M15',fseq=0,fcd=0,fsaid='';
 if(location.hash==='#swing')MK='fx';
@@ -459,16 +472,17 @@ function fblock(now=Date.now()){
  if(allOpen().length>=2)return{t:'You already have 2 trades open, counting all styles. That is the limit.'};return null}
 function fstat(x){if(!x.s.dir)return{t:'Wait'};const W=x.s.dir>0?'Buy':'Sell';
  if(x.s.risk/pip(x.n)<fmin(x.n))return{t:'Too quiet',why:'It broke out, but it is moving too little to cover the cost.'};
+ if(x.s.wk!==x.s.dir)return{t:W+' skipped',why:'It goes against the past week. Those trades did worse in testing.'};
  if(allOpen().some(t=>t.n===x.n))return{t:'Already open'};const b=sameBet(x.n,x.s.dir,allOpen());if(b)return{t:W+' skipped',why:`It is the same bet as your open ${b.n} trade.`};
  const z=far(x,FS())||tooBig(x,fusd(x.n.slice(4)));if(z)return z;
  if(Math.abs(x.now-x.s.close)>x.s.risk*.15)return{t:W+' too late',why:'The price has already moved too far.'};
  const h=hold(x.n);if(h)return{t:W+' on hold',why:(h.load?'':'Big news: ')+h.why,hold:h};return{t:W+' signal',ok:1}}
 const fstale=()=>!FD.length||Date.now()>=Math.max(...FD.map(x=>x.last))+2*Q15;
 const fpick=()=>fstale()||fblock()?null:FD.filter(x=>fin1(x.last)&&fstat(x).ok).sort((a,b)=>b.s.risk/pip(b.n)-a.s.risk/pip(a.n))[0]||null;
-function readFast(j){const out=[],bad=[];if(MK==='gold'&&j.values)j={[GOLD]:j};for(const n of syms()){try{const raw=j[n].values.map(v=>({u:utc(v.datetime),o:+v.open,h:+v.high,l:+v.low,c:+v.close})).reverse(),fin=raw.filter(v=>v.u+Q15<=Date.now());if(fin.length<120||raw.some(v=>!(v.c>0&&v.u)))throw 0;
+function readFast(j){const out=[],bad=[];if(MK==='gold'&&j.values)j={[GOLD]:j};for(const n of syms()){try{const raw=j[n].values.map(v=>({u:utc(v.datetime),o:+v.open,h:+v.high,l:+v.low,c:+v.close})).reverse(),fin=raw.filter(v=>v.u+Q15<=Date.now());if(fin.length<490||raw.some(v=>!(v.c>0&&v.u)))throw 0;
  out.push({n,raw,now:raw[raw.length-1].c,last:fin[fin.length-1].u,s:fsig(fin.map(v=>[v.o,v.h,v.l,v.c]),FS().sl)})}catch{bad.push(n)}}return{out,bad}}
 function fsteps(x,d,practice){
- const n=x.n,risk=practice?Math.max(x.s.risk,fmin(n)*pip(n)):x.s.risk,e=practice?x.now:x.s.close,st=e-d*risk,tg=e+d*risk,r=fusd(n.slice(4)),one=r?unit(n)*risk*r:null,lots=practice||!one?.01:Math.max(.01,Math.floor(balance()*.005/one+1e-6)/100),loss=one?lots*100*one:null,by=practice?Date.now()+FS().hold:x.last+Q15+FS().hold;
+ const n=x.n,risk=practice?Math.max(x.s.risk,fmin(n)*pip(n)):x.s.risk,e=practice?x.now:x.s.close,st=e-d*risk,tg=e+d*risk,r=fusd(n.slice(4)),one=r?unit(n)*risk*r:null,lots=practice||!one?.01:Math.max(.01,Math.floor(balance()*riskPct()/one+1e-6)/100),loss=one?lots*100*one:null,by=practice?Date.now()+FS().hold:x.last+Q15+FS().hold;
  const L=[['Open this pair',n.replace('/',''),1],['Volume (top row)',lots.toFixed(2),1],['Left box, stop (SL)',fx(n,st),1],['Right box, target (TP)',fx(n,tg),1],['Press this button',(d>0?'BUY':'SELL')+' BY MARKET',0],['Close it yourself by',tm(by),0]];
  return{e,st,tg,lots,by,loss,html:`<ol class="steps">${L.map((s,i)=>`<li><i>${i+1}</i><div><span>${s[0]}</span><b>${esc(s[1])}</b></div>${s[2]?`<button data-c="${esc(s[1])}" aria-label="Copy ${s[0]}">Copy</button>`:'<span></span>'}</li>`).join('')}</ol>
  <p>Only if the MT5 price is between <b>${fx(n,e-risk*.15)}</b> and <b>${fx(n,e+risk*.15)}</b>.</p>${loss?`<p>The most you should lose or gain is about <b>$${loss.toFixed(2)}</b>. If neither the stop nor the target is hit, close it at the time limit.${loss>balance()*.01&&!practice?` The smallest size risks more than 1% of your balance.`:''}</p>`:''}`}}
@@ -483,10 +497,10 @@ function fcard(){
  if(fmode){const x=fxd(fmode.n),q=fsteps(x,fmode.d,1);I.innerHTML=`<h1>Practice ${fmode.d>0?'BUY':'SELL'}</h1><p class="sub">${esc(x.n)}. For learning the steps only. This is not a signal and does not count in your score.</p>${q.html}<div class="row"><button class="white" id="fplaced">I placed this trade</button><button id="fback">Back</button></div>`;fwire(I,x,fmode.d,q,1);$('fback').onclick=()=>{fmode=null;fcard()};return}
  const x=fpick();
  if(x){const d=x.s.dir,W=d>0?'BUY':'SELL',q=fsteps(x,d);C.style.setProperty('--k',d>0?'var(--buy)':'var(--sell)');document.title=`${W} ${x.n}`;
-  I.innerHTML=`<h1>${W} ${esc(x.n)}</h1><p class="sub">${FS().name} signal, demo only. The price broke ${d>0?'above its highest':'below its lowest'} point of the last 24 hours. Good until ${tm(x.last+2*Q15)}.</p><p>${toneLine(x.n,d)}</p>${q.html}${safe(q.loss)}<div class="row"><button class="white" id="fplaced">I placed this trade</button><button id="fchk">Check again</button><span id="fmsg" role="status"></span></div><p style="margin:14px 0 0;font-size:15px">In 9 years of past ${MK==='gold'?'gold ':''}prices, this rule ${fpast()}. Use it to practise, not to make money.</p>`;
+  I.innerHTML=`<h1>${W} ${esc(x.n)}</h1><p class="sub">${FS().name} signal, demo only. The price broke ${d>0?'above its highest':'below its lowest'} point of the last 24 hours, in the same direction as the past week. Good until ${tm(x.last+2*Q15)}.</p><p>${toneLine(x.n,d)}</p>${q.html}${safe(q.loss)}<div class="row"><button class="white" id="fplaced">I placed this trade</button><button id="fchk">Check again</button><span id="fmsg" role="status"></span></div><p style="margin:14px 0 0;font-size:15px">In 9 years of past ${MK==='gold'?'gold ':''}prices, this rule ${fpast()}. Use it to practise, not to make money.</p>`;
   fwire(I,x,d,q);bind();const id=x.n+x.last;if(id!==fsaid){fsaid=id;try{navigator.vibrate&&navigator.vibrate([200,100,200])}catch{}}return}
  const bl=fblock(),bg=FD.find(z=>fin1(z.last)&&fstat(z).big),hd=FD.filter(z=>fin1(z.last)).map(z=>({z,s:fstat(z)})).find(q=>q.s.hold);
- I.innerHTML=`<h1>WAIT</h1><p class="sub">${bl?esc(bl.t):fstale()?'A new 15-minute candle has finished, so these results are old. Tap Check now.':hd?esc(`There is a ${hd.z.s.dir>0?'buy':'sell'} signal on ${hd.z.n}, ${holdTxt(hd.s.hold)}`):bg?esc(bigText(bg)):MK==='gold'?'Gold has not broken out of its 24-hour range with enough movement.':'No pair has broken out of its 24-hour range with enough movement.'}</p>${bl&&bl.next?`<p>Next chance: <b>${clock(bl.next)}</b></p>`:bl?'':'<p>Keep this page open. It checks again every 15 minutes.</p>'}${again('white')}${goldNote(FD)}<p style="margin:18px 0 8px">Just want to learn the steps?</p><button id="fprac">Practise a trade</button>`;
+ I.innerHTML=`<h1>WAIT</h1><p class="sub">${bl?esc(bl.t):fstale()?'A new 15-minute candle has finished, so these results are old. Tap Check now.':hd?esc(`There is a ${hd.z.s.dir>0?'buy':'sell'} signal on ${hd.z.n}, ${holdTxt(hd.s.hold)}`):bg?esc(bigText(bg)):MK==='gold'?'Gold has not broken out of its 24-hour range in the direction of the past week, with enough movement.':'No pair has broken out of its 24-hour range in the direction of the past week, with enough movement.'}</p>${bl&&bl.next?`<p>Next chance: <b>${clock(bl.next)}</b></p>`:bl?'':'<p>Keep this page open. It checks again every 15 minutes.</p>'}${again('white')}${goldNote(FD)}<p style="margin:18px 0 8px">Just want to learn the steps?</p><button id="fprac">Practise a trade</button>`;
  bind();$('fprac').onclick=()=>{const z=fxd($('fsel').value)||FD[0];fmode={n:z.n,d:z.now>=z.raw[Math.max(0,z.raw.length-20)].c?1:-1};fcard();scrollTo(0,0)}}
 function ftime(t){const x=fxd(t.n),l=t.by-Date.now(),R=x?t.d*(x.now-t.e)/Math.abs(t.e-t.st):0;let s='';
  if(x)for(const c of x.raw){if(c.u<t.o)continue;if(t.d>0?c.l<=t.st:c.h>=t.st){s='The price has reached your stop. Check MT5, then tap Hit stop.';break}if(t.d>0?c.h>=t.tg:c.l<=t.tg){s='The price has reached your target. Check MT5, then tap Hit target.';break}}
@@ -524,7 +538,7 @@ async function fcheck(){
  clearTimeout(ftm);ftm=0;const key=LS.get('key1');if(!key||fbusy||$('p-fast').hidden)return;if(!NW&&nbad)loadNews();
  const mk=MK,N=syms().length,w=need(N);if(w>0){fmsg=`Loading in ${Math.ceil(w/1e3)} seconds. The free plan allows 8 price checks a minute.`;ftm=setTimeout(fcheck,Math.min(w,1000));if($('fmsg'))$('fmsg').textContent=fmsg;else if(!fmode)fcard();return}
  fbusy=1;fat=Date.now();spend(N);fmsg=mk==='gold'?'Checking gold.':'Checking 8 pairs.';if($('fmsg'))$('fmsg').textContent=fmsg;fmsg='';
- try{let j;try{j=await(await fetch('https://api.twelvedata.com/time_series?'+new URLSearchParams({symbol:syms().join(','),interval:'15min',outputsize:300,timezone:'UTC',apikey:key}))).json()}catch{throw Error('Could not reach the price service. Check your internet and try again.')}
+ try{let j;try{j=await(await fetch('https://api.twelvedata.com/time_series?'+new URLSearchParams({symbol:syms().join(','),interval:'15min',outputsize:640,timezone:'UTC',apikey:key}))).json()}catch{throw Error('Could not reach the price service. Check your internet and try again.')}
   if(j.status==='error')throw Error(j.code===401?'That key was not accepted. Fix it in the Guide tab.':j.code===429?'The free limit is used up. Try again in a few minutes.':'The price service could not answer. Try again later.');
   if(MK!==mk){fbusy=0;fcheck();return}const{out,bad}=readFast(j);if(!out.length)throw Error('No prices came back. Try again later.');
   FD=out;const c=$('fsel').value,x=fpick();fill('fsel',FD,want||(x?x.n:c&&fxd(c)?c:'GBP/JPY'));want='';fmsg=`Checked ${tm(fat)}.${bad.length?' No data for '+bad.join(', ')+'.':''}`}
