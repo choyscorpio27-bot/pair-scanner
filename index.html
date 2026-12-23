@@ -14,11 +14,11 @@ button,input,select,textarea{font:inherit;color:inherit;background:transparent;b
 button{cursor:pointer;font-weight:600}button:disabled{opacity:.5}input,textarea{width:100%}.solid{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 :focus-visible{outline:3px solid #3d7be0;outline-offset:2px}[hidden]{display:none!important}
 .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.soft{color:var(--soft);font-size:15px}
-nav{position:fixed;inset:auto 0 0;background:var(--bg);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(3,1fr);padding-bottom:env(safe-area-inset-bottom)}
+nav{position:fixed;inset:auto 0 0;background:var(--bg);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(4,1fr);padding-bottom:env(safe-area-inset-bottom)}
 nav button{border:0;border-radius:0;min-height:62px;padding:4px;border-top:4px solid transparent}nav [aria-current=true]{border-top-color:var(--ink)}
 table{width:100%;border-collapse:collapse;font-size:15px}td,th{text-align:left;padding:8px 8px 8px 0;border-top:1px solid var(--line);vertical-align:top}th{border:0;color:var(--soft)}
-#card{background:var(--k,var(--wait));color:#fff}#card h1{font-size:clamp(50px,15vw,84px)}#card .sub{font-size:19px;margin:6px 0 14px}
-#card .white{background:#fff;color:#141211;border-color:#fff}
+#card,#ccard{background:var(--k,var(--wait));color:#fff}#card h1,#ccard h1{font-size:clamp(50px,15vw,84px)}#card .sub,#ccard .sub{font-size:19px;margin:6px 0 14px}
+#card .white,#ccard .white{background:#fff;color:#141211;border-color:#fff}
 .steps{list-style:none;margin:0 0 14px;padding:0;background:#fff;color:#141211;border-radius:8px}
 .steps li{display:grid;grid-template-columns:30px minmax(0,1fr) auto;gap:8px;align-items:center;padding:10px 12px;border-top:1px solid #ddd8d4}.steps li:first-child{border:0}
 .steps i{font-style:normal;font-weight:600;color:#6a635f}.steps span{display:block;font-size:15px;color:#4f4945}.steps b{font-size:23px;line-height:1.2}.steps button{min-width:84px;padding:6px 10px}
@@ -26,7 +26,7 @@ table{width:100%;border-collapse:collapse;font-size:15px}td,th{text-align:left;p
 .pr{display:grid;grid-template-columns:88px minmax(0,1fr) auto;gap:10px;width:100%;text-align:left;border:0;border-top:1px solid var(--line);border-radius:0;padding:12px 0;align-items:center;font-weight:400}
 .bar{height:10px;background:var(--tile);position:relative}.bar i{position:absolute;top:-3px;width:4px;height:16px;background:var(--ink)}
 .tr{background:var(--tile);border-radius:8px;padding:14px;margin-bottom:12px}
-#cbox{background:#161616;color:#eee}#tfs{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;margin-bottom:12px}#tfs button{padding:0;font-size:15px;border-color:#666}#tfs [aria-pressed=true]{background:#fff;color:#141211;border-color:#fff}#csel option{color:#111;background:#fff}#svg{width:100%;height:420px;display:block}
+#cbox,#ccbox{background:#161616;color:#eee}#tfs{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;margin-bottom:12px}#tfs button{padding:0;font-size:15px;border-color:#666}#tfs [aria-pressed=true]{background:#fff;color:#141211;border-color:#fff}#csel option,#csel2 option{color:#111;background:#fff}#svg{width:100%;height:420px;display:block}#csvg{width:100%;height:400px;display:block}
 .big{font:800 42px/1 "Sofia Sans Condensed","Arial Narrow",sans-serif}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head><body>
@@ -37,7 +37,11 @@ table{width:100%;border-collapse:collapse;font-size:15px}td,th{text-align:left;p
 
 <section id="p-journal"><div class="in"><h2>Your demo test</h2><div id="score"></div><h3>Closed trades</h3><div id="hist"></div>
 <details id="old" hidden><summary style="min-height:44px">Older entries, before the new rule</summary><p class="soft">Kept for your records. They are not counted in the test.</p><pre id="oldt" style="white-space:pre-wrap;font-size:14px"></pre></details>
-<h3>Backup</h3><p class="soft">Trades are saved only in this browser. Copy a backup now and then.</p><div class="row"><button id="bcopy">Copy backup</button><button id="brest">Restore</button><span id="bmsg" role="status"></span></div><textarea id="btext" rows="4" hidden style="margin-top:10px" aria-label="Paste backup here"></textarea></div></section>
+<h3>Backup</h3><p class="soft">Forex and crypto trades are saved only in this browser. Copy a backup now and then.</p><div class="row"><button id="bcopy">Copy backup</button><button id="brest">Restore</button><span id="bmsg" role="status"></span></div><textarea id="btext" rows="4" hidden style="margin-top:10px" aria-label="Paste backup here"></textarea></div></section>
+
+<section id="p-crypto" hidden><div id="ccard"><div class="in" id="ccin"></div></div>
+<div id="ccbox"><div class="in"><h2 id="cct">Chart</h2><label class="row" id="cpick2" style="margin-bottom:12px">Show coin <select id="csel2" style="flex:1"></select></label><svg id="csvg" role="img" aria-label="Daily price chart"></svg><p id="ccn" style="font-size:15px;color:#bbb;margin:10px 0 0"></p></div></div>
+<div class="in"><div id="copen"></div><h2>All coins</h2><div id="clist"></div><h2 style="margin-top:28px">Your crypto test</h2><div id="cscore"></div><div id="chist"></div></div></section>
 
 <section id="p-news" hidden><div class="in"><h2>News check</h2><div id="nbox"></div></div></section>
 
@@ -45,17 +49,17 @@ table{width:100%;border-collapse:collapse;font-size:15px}td,th{text-align:left;p
 <label for="key1">Twelve Data key</label><input id="key1" type="password" autocomplete="off"><p class="soft">Free from <a href="https://twelvedata.com/register" style="color:inherit">twelvedata.com/register</a>. Saved only in this browser.</p>
 <label for="bal2">MT5 demo balance in dollars</label><input id="bal2" inputmode="numeric" value="1000"><p class="soft">Update it as your balance changes. Each trade risks 0.5% of it.</p>
 
-<h2 style="margin-top:30px">How to use this</h2>
-<ol style="padding-left:22px"><li>Open the site around the check time shown on the Trade page.</li><li>If it says WAIT, close it. Nothing to do.</li><li>If it says BUY or SELL, copy the steps into MT5 in order.</li><li>Tap <b>I placed this trade</b>, then leave the trade alone. It usually takes a few days.</li><li>When it closes, tap how it ended.</li></ol>
+<h2 style="margin-top:30px">Forex: how to use it</h2>
+<ol style="padding-left:22px"><li>Open the site around the check time shown on the Forex page.</li><li>If it says WAIT, close it. Nothing to do.</li><li>If it says BUY or SELL, copy the steps into MT5 in order.</li><li>Tap <b>I placed this trade</b>, then leave the trade alone. It usually takes a few days.</li><li>When it closes, tap how it ended.</li></ol>
 
 <p class="soft">The chart buttons go from M1 (1 minute) to D1 (1 day). They only change the picture, not the signal. Short timeframes jump around a lot, so do not trade from them.</p>
-<h2 style="margin-top:30px">The rule</h2>
+<h2 style="margin-top:30px">Forex: the rule</h2>
 <p><b>Buy</b> when a 4-hour candle closes above the highest price of the 20 candles before it. <b>Sell</b> when it closes below the lowest. The stop is twice the average candle size (ATR 14). The target is twice the stop distance.</p>
 <h3>Safety limits</h3>
 <ul style="padding-left:22px"><li>Risk 0.5% of the balance on each trade. On a small balance the smallest size can risk more, but never go over 1%.</li><li>No more than 2 trades open.</li><li>No second trade that is the same bet, such as selling the dollar twice.</li><li>Stop for the day after 2 losses.</li><li>No new trades from 2 hours before to 1 hour after big news for that currency. See the News page.</li><li>No new trades late on Friday or from December 23 to January 2.</li></ul>
 <p class="soft">The limit on open trades, the same-bet limit and the 2-loss limit were part of the 10-year test. The Friday, news and holiday limits are common sense and were not tested.</p>
 
-<h2 style="margin-top:30px">What 10 years of prices showed</h2>
+<h2 style="margin-top:30px">Forex: what 10 years of prices showed</h2>
 <table><tr><th>Rule</th><th>Trades</th><th>Won</th><th>Average</th></tr><tr><td>Old card on this site, 1 hour</td><td>7,094</td><td>34%</td><td>-0.05R</td></tr><tr><td>New rule with limits, 4 hour</td><td>1,049</td><td>36%</td><td>+0.05R</td></tr></table>
 <p style="margin-top:12px"><b>The new rule roughly breaks even. It is not proven to make money.</b> +0.05R is too small to tell apart from luck, and overnight fees are not included. Use it to learn on demo.</p>
 <ul style="padding-left:22px"><li>Longest losing run: 11 trades.</li><li>Worst drop: 28 times the amount risked on one trade.</li><li>About 2 trades a week, lasting about 3.5 days each.</li></ul>
@@ -74,9 +78,23 @@ table{width:100%;border-collapse:collapse;font-size:15px}td,th{text-align:left;p
 <tr><td>Journal</td><td>Kept. It is the best way to see if this works for you.</td></tr>
 <tr><td>Best pair</td><td>When several pairs have a signal, the site picks the one with the best past, and skips pairs that lost. In testing this helped a little, but not enough to be sure.</td></tr></table>
 <p class="soft" style="margin-top:12px">Tested on EUR/USD, GBP/USD, USD/JPY, AUD/USD, USD/CAD, USD/CHF, EUR/JPY and GBP/JPY, November 2012 to March 2022, with 1.5 pips cost per trade. The old card test and prompt results also include EUR/GBP and AUD/JPY. More than 100 rule and exit combinations were tried, so even small gains may be luck. Past results do not predict the future.</p>
-<p class="soft">R means the amount you risked. +2R is a win of twice your risk, and -1R is a full loss. For learning only, not financial advice.</p></div></section>
+<p class="soft">R means the amount you risked. +2R is a win of twice your risk, and -1R is a full loss. For learning only, not financial advice.</p>
+
+<h2 style="margin-top:34px">Crypto: how to use it</h2>
+<ol style="padding-left:22px"><li>Open the Crypto page once a day, after 8 AM Manila time.</li><li>If it says WAIT, close it. It can say WAIT for weeks or months.</li><li>If it says BUY, tap <b>Start pretend trade</b>. You do not need MT5 or any crypto app.</li><li>The site closes the trade at its stop or target and saves the result when you next open the page.</li></ol>
+<h3>The rule</h3>
+<p><b>Buy</b> a coin when its daily close is above its highest close of the 55 days before, but only while Bitcoin is above its 200-day average. The stop is the lowest close of the 20 days before. The target is twice the stop distance. It never bets on a price falling.</p>
+<p>Limits: 1% of the pretend money at risk on each trade, no more than a quarter of it in one coin, and 3 open trades at most.</p>
+<h3>What the past showed</h3>
+<table><tr><th>8 coins, these limits</th><th>Trades</th><th>Won</th><th>Average</th></tr><tr><td>June 2017 to May 2026</td><td>63</td><td>63%</td><td>+1.02R</td></tr><tr><td>Only from 2021</td><td>42</td><td>60%</td><td>+0.81R</td></tr><tr><td>2025 to May 2026</td><td colspan="3">About flat: between -4% and +2%, depending on the start date</td></tr></table>
+<p style="margin-top:12px"><b>This looks better than the forex rule, but be careful.</b></p>
+<ul style="padding-left:22px"><li>Crypto rose a lot in these years, and that did much of the work. On 23 coins since 2021, the rule averaged +0.52R. Buying on random days in the same uptrends averaged +0.34R.</li><li>63 trades is a small number, and the coins mostly rise and fall together.</li><li>These 8 coins are ones that survived. Others, such as EOS, fell 97% from 2021 to 2026.</li><li>Trades last about 4 months on average.</li></ul>
+<p>What it did well was stay out of trouble. The pretend account's worst drop was 9%. Someone who just held Bitcoin from 2021 saw a 77% drop along the way.</p>
+<h3>If you ever think about real crypto</h3>
+<ul style="padding-left:22px"><li>Use only apps on the Bangko Sentral list, such as Coins.ph, PDAX or Maya. The SEC has warned against Binance, Bybit, OKX and others.</li><li>Never send crypto to someone who promises profit, and never share your recovery phrase.</li><li>Use only money you can afford to lose completely.</li></ul>
+<p class="soft">Tested on daily closing prices from Coin Metrics, with 0.5% cost to buy and 0.5% to sell. More than 60 rules and settings were tried, so some of the result may be luck. The live prices come from Twelve Data and can differ a little. Past results do not predict the future.</p></div></section>
 </main>
-<nav aria-label="Pages"><button data-p="trade">Trade</button><button data-p="news">News</button><button data-p="guide">Guide</button></nav>
+<nav aria-label="Pages"><button data-p="trade">Forex</button><button data-p="crypto">Crypto</button><button data-p="news">News</button><button data-p="guide">Guide</button></nav>
 <script>{
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
 const LS={get:k=>{try{return localStorage.getItem('pls-'+k)}catch{return null}},set:(k,v)=>{try{localStorage.setItem('pls-'+k,v)}catch{}}};
@@ -116,7 +134,7 @@ let NW=null,nbad=0;const CUR=['USD','EUR','GBP','JPY','AUD','CAD','CHF'],BEFORE=
 function clean(j){const ti=x=>{const t=Date.parse(x);if(!Number.isFinite(t))throw 0;return t},cs=c=>(Array.isArray(c)?c:[]).filter(x=>CUR.includes(x)),tx=(x,n)=>String(x||'').slice(0,n);
  return{at:ti(j.updated),ev:(j.events||[]).map(e=>({t:ti(e.t),m:Math.min(720,Math.max(0,+e.m||0))*6e4,c:cs(e.c),n:tx(e.n,120)})).filter(e=>e.c.length).sort((a,b)=>a.t-b.t),
  tone:Object.fromEntries(CUR.filter(c=>j.tone&&j.tone[c]&&['strong','weak','mixed'].includes(j.tone[c].v)).map(c=>[c,{v:j.tone[c].v,why:tx(j.tone[c].why,220)}])),
- caution:(j.caution||[]).map(x=>({c:cs(x.c),until:Math.min(ti(x.until),ti(j.updated)+1728e5),why:tx(x.why,200)})).filter(x=>x.c.length),brief:tx(j.brief,900),src:(j.sources||[]).filter(x=>/^https:\/\//.test(x.u)).slice(0,8).map(x=>({n:tx(x.n,60),u:String(x.u)}))}}
+ crypto:j.crypto&&['strong','weak','mixed'].includes(j.crypto.v)?{v:j.crypto.v,why:tx(j.crypto.why,260)}:null,caution:(j.caution||[]).map(x=>({c:cs(x.c),until:Math.min(ti(x.until),ti(j.updated)+1728e5),why:tx(x.why,200)})).filter(x=>x.c.length),brief:tx(j.brief,900),src:(j.sources||[]).filter(x=>/^https:\/\//.test(x.u)).slice(0,8).map(x=>({n:tx(x.n,60),u:String(x.u)}))}}
 async function loadNews(){try{NW=clean(await(await fetch('news.json?t='+Math.floor(Date.now()/6e5),{cache:'no-store'})).json());nbad=0}catch{nbad=1}if(!$('p-news').hidden)news();if(D.length&&!mode){card();list()}}
 const nOld=()=>!NW||Date.now()-NW.at>3456e5; // over 4 days
 const inPair=(n,c)=>c.some(x=>n.split('/').includes(x));
@@ -130,7 +148,7 @@ const day=t=>new Date(t).toLocaleString([],{weekday:'short',month:'short',day:'n
 function news(){const b=$('nbox');if(!NW){b.innerHTML=`<p>${nbad?'The news file could not be loaded.':'Loading.'} You can check <a href="https://www.forexfactory.com/calendar" style="color:inherit">Forex Factory</a> for red news.</p>`;return}
  const now=Date.now(),E=NW.ev.filter(e=>e.t+e.m+AFTER>now).slice(0,14);
  b.innerHTML=`${nOld()?'<p class="note"><b>This news is old.</b> Check Forex Factory yourself until it updates.</p>':''}<p>${esc(NW.brief)}</p>${NW.caution.filter(c=>c.until>now).map(c=>`<p class="note"><b>Avoid ${c.c.join(' and ')} until ${day(c.until)}.</b> ${esc(c.why)}</p>`).join('')}
- <h3>What the news says about each currency</h3><table>${CUR.filter(c=>NW.tone[c]).map(c=>`<tr><td><b>${c}</b></td><td><b>${NW.tone[c].v[0].toUpperCase()+NW.tone[c].v.slice(1)}</b><br>${esc(NW.tone[c].why)}</td></tr>`).join('')||'<tr><td>Nothing clear today.</td></tr>'}</table>
+ <h3>What the news says about each currency</h3><table>${CUR.filter(c=>NW.tone[c]).map(c=>`<tr><td><b>${c}</b></td><td><b>${NW.tone[c].v[0].toUpperCase()+NW.tone[c].v.slice(1)}</b><br>${esc(NW.tone[c].why)}</td></tr>`).join('')||'<tr><td>Nothing clear today.</td></tr>'}${NW.crypto?`<tr><td><b>Crypto</b></td><td><b>${NW.crypto.v[0].toUpperCase()+NW.crypto.v.slice(1)}</b><br>${esc(NW.crypto.why)}</td></tr>`:''}</table>
  <h3>Big news coming up, in your time</h3><table>${E.map(e=>`<tr><td style="width:38%">${day(e.t)}</td><td><b>${e.c.join(', ')}</b><br>${esc(e.n)}</td></tr>`).join('')||'<tr><td>No big news listed.</td></tr>'}</table>
  <p class="soft" style="margin-top:12px">The site holds back new trades from 2 hours before to 1 hour after these, for pairs with that currency. News can hold a trade back, but it never changes a buy to a sell. This news rule has not been tested on past prices.</p>
  <p class="soft">Updated ${day(NW.at)}. Written by Claude from: ${NW.src.map(x=>`<a href="${esc(x.u)}" style="color:inherit">${esc(x.n)}</a>`).join(', ')||'no sources listed'}. It can miss things. For the full list, see <a href="https://www.forexfactory.com/calendar" style="color:inherit">Forex Factory</a>.</p>`}
@@ -258,7 +276,7 @@ function journal(){
  const o=LS.get('trades');$('old').hidden=!o;$('oldt').textContent=o||'';
 }
 function draw(){card();openbox();list();journal();if(!$('p-chart').hidden)chart()}
-function page(p){for(const q of['trade','chart','journal','news','guide'])$('p-'+q).hidden=['news','guide'].includes(q)?q!==p:p!=='trade';document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-current',b.dataset.p===p));scrollTo(0,0);if(p==='trade')draw();if(p==='news')news()}
+function page(p){for(const q of['trade','chart','journal','crypto','news','guide'])$('p-'+q).hidden=['crypto','news','guide'].includes(q)?q!==p:p!=='trade';document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-current',b.dataset.p===p));scrollTo(0,0);if(p==='trade')draw();if(p==='news')news();if(p==='crypto'){cdraw();cload()}}
 async function check(){
  const say=t=>{if($('msg'))$('msg').textContent=t};if(busy)return;const key=LS.get('key1');if(!key)return;
  const wait=Math.ceil(need(8)/1e3);if(wait>0)return say(`Please wait ${wait} seconds. The free plan has a limit.`);
@@ -277,10 +295,81 @@ async function check(){
 $('key1').value=LS.get('key1')||'';$('bal2').value=LS.get('bal')||'1000';
 $('key1').onchange=()=>{LS.set('key1',$('key1').value.trim());last=0};$('bal2').onchange=()=>LS.set('bal',balance());
 $('csel').onchange=()=>{seq++;clearTimeout(cd);chart()};document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>page(b.dataset.p));
-$('bcopy').onclick=async()=>{const t=JSON.stringify(LOG);try{await navigator.clipboard.writeText(t);$('bmsg').textContent='Copied. Paste it somewhere safe.'}catch{$('btext').hidden=false;$('btext').value=t;$('bmsg').textContent='Copy the text below.'}};
+$('bcopy').onclick=async()=>{const t=JSON.stringify({f:LOG,c:CL});try{await navigator.clipboard.writeText(t);$('bmsg').textContent='Copied. Paste it somewhere safe.'}catch{$('btext').hidden=false;$('btext').value=t;$('bmsg').textContent='Copy the text below.'}};
 $('brest').onclick=()=>{const b=$('btext');if(b.hidden||!b.value.trim()){b.hidden=false;b.focus();$('bmsg').textContent='Paste your backup, then tap Restore again.';return}
- try{const a=JSON.parse(b.value);if(!Array.isArray(a)||a.some(t=>!/^[A-Z]{3}\/[A-Z]{3}$/.test(t.n)||![t.id,t.d,t.e,t.st,t.tg,t.o].every(Number.isFinite)||t.r!==undefined&&!Number.isFinite(t.r)))throw 0;const m=new Map([...LOG,...a].map(t=>[t.id,t]));LOG=[...m.values()];save();b.value='';b.hidden=true;$('bmsg').textContent='Restored.';draw()}catch{$('bmsg').textContent='That is not a valid backup.'}};
+ try{const j=JSON.parse(b.value),a=Array.isArray(j)?j:j.f,c=Array.isArray(j)?[]:j.c;if(!Array.isArray(c)||c.some(t=>!COINS.includes(t.n)||![t.id,t.e,t.s,t.tg,t.amt,t.o,t.od].every(Number.isFinite)||t.r!==undefined&&![t.r,t.pl,t.c].every(Number.isFinite)))throw 0;if(!Array.isArray(a)||a.some(t=>!/^[A-Z]{3}\/[A-Z]{3}$/.test(t.n)||![t.id,t.d,t.e,t.st,t.tg,t.o].every(Number.isFinite)||t.r!==undefined&&!Number.isFinite(t.r)))throw 0;const m=new Map([...LOG,...a].map(t=>[t.id,t]));LOG=[...m.values()];save();CL=[...new Map([...CL,...c].map(t=>[t.id,t])).values()];csave();b.value='';b.hidden=true;$('bmsg').textContent='Restored.';draw()}catch{$('bmsg').textContent='That is not a valid backup.'}};
 const ro=new ResizeObserver(()=>{if(!$('p-chart').hidden)chart()});ro.observe($('svg'));
+// ---------- Crypto: pretend trades only, buy only, daily prices ----------
+const COINS=['BTC','ETH','BNB','XRP','ADA','DOGE','LTC','LINK'],CNAME={BTC:'Bitcoin',ETH:'Ethereum',BNB:'BNB',XRP:'XRP',ADA:'Cardano',DOGE:'Dogecoin',LTC:'Litecoin',LINK:'Chainlink'},FEE=.005,DAY=864e5,START=1000;
+/*CLOGIC*/
+function csig(p,b){ // p: finished daily closes, oldest first. b: the same for Bitcoin
+ const c=p[p.length-1],H=Math.max(...p.slice(-56,-1)),L=Math.min(...p.slice(-21,-1)),avg=b.slice(-200).reduce((a,x)=>a+x,0)/200,up=b[b.length-1]>avg;
+ return{buy:up&&c>H&&L<c*.98,up,avg,c,L,nH:Math.max(...p.slice(-55))}}
+function cend(t,days){for(const[d,c]of days)if(d>t.od&&(c<t.s||c>=t.tg))return{d,c};return null} // first daily close past the stop or target
+const cR=(t,x)=>(x*(1-FEE)-t.e*(1+FEE))/(t.e-t.s),cPL=(t,x)=>t.amt*(x*(1-FEE)/(t.e*(1+FEE))-1);
+/*CEND*/
+let CL=[],CD=[],cat=0,cbusy=0,ctm=0,cmsg='',cnew=[];
+try{CL=JSON.parse(LS.get('clog')||'[]');if(!Array.isArray(CL))CL=[]}catch{}
+const csave=()=>LS.set('clog',JSON.stringify(CL)),cp=x=>x>=1000?x.toLocaleString('en-US',{maximumFractionDigits:0}):x>=10?x.toFixed(2):x>=1?x.toFixed(3):x.toFixed(5),usd2=x=>(x<0?'-$':'$')+Math.abs(x).toFixed(2);
+const copen=()=>CL.filter(t=>t.r===undefined),creal=()=>copen().filter(t=>!t.practice),cx=n=>CD.find(x=>x.n===n);
+const ccash=()=>START+CL.filter(t=>t.r!==undefined&&!t.practice).reduce((a,t)=>a+t.pl,0)-creal().reduce((a,t)=>a+t.amt,0);
+const cval=()=>ccash()+creal().reduce((a,t)=>a+t.amt+(cx(t.n)?cPL(t,cx(t.n).now):0),0);
+const cstale=()=>!CD.length||Math.floor(Date.now()/DAY)>Math.floor(cat/DAY);
+function cplan(x,practice){const e=x.now,s=practice?e*.85:x.s.L,V=cval(),amt=practice?100:Math.min(V*.01/((e-s)/e),V*.25,ccash());return{e,s,tg:e+2*(e-s),amt}}
+function cadd(x,practice){const q=cplan(x,practice);if(!(q.amt>=1))return;CL.push({id:Date.now(),n:x.n,...q,o:Date.now(),od:x.last,...(practice?{practice:1}:{})});csave();cdraw();$('copen').scrollIntoView()}
+function cready(x){return x.s.buy&&!creal().some(t=>t.n===x.n)&&x.now>x.s.L*1.02&&Math.abs(x.now-x.s.c)<=(x.s.c-x.s.L)*.25}
+function ccard(){
+ const C=$('ccard'),I=$('ccin');C.style.removeProperty('--k');
+ if(!LS.get('key1')){I.innerHTML='<h1>Set up first</h1><p class="sub">Add your Twelve Data key on the Forex page. The same key works here.</p><button class="white" id="cgo">Go to Forex</button>';$('cgo').onclick=()=>page('trade');return}
+ const done=cnew.map(t=>`<p class="note"><b>${t.n} pretend trade closed.</b> It reached its ${t.r>0?'target':'stop'} on ${new Date(t.c).toLocaleDateString([],{month:'short',day:'numeric',timeZone:'UTC'})}. Result: ${usd2(t.pl)}.</p>`).join('');
+ const again='<div class="row"><button class="white" id="cchk">Check now</button><span id="cmsg" role="status"></span></div>',fin=()=>{$('cchk').onclick=()=>{cat=0;cload(1)};$('cmsg').textContent=cmsg};
+ if(!CD.length){I.innerHTML=`<h1>${cbusy||ctm?'Loading':'Ready'}</h1><p class="sub">Checking 8 coins.</p>${again}`;fin();return}
+ const b=CD[0].s,full=creal().length>=3,x=!full&&!cstale()&&CD.find(cready),gap=Math.abs(CD[0].s.c/b.avg-1)*100;
+ if(x){const q=cplan(x);C.style.setProperty('--k','var(--buy)');
+  I.innerHTML=`${done}<h1>BUY ${x.n}</h1><p class="sub">Pretend money only. ${CNAME[x.n]} closed above its highest price of the last 55 days while Bitcoin is in an uptrend.</p>
+  <ol class="steps">${[['Pretend amount to buy',usd2(q.amt)],['Price now','$'+cp(q.e)],['Stop: close if a day ends below','$'+cp(q.s)],['Target: close if a day ends at or above','$'+cp(q.tg)]].map((s,i)=>`<li><i>${i+1}</i><div><span>${s[0]}</span><b>${s[1]}</b></div><span></span></li>`).join('')}</ol>
+  <p>You could lose about <b>${usd2(-cPL({...q},q.s))}</b> or gain about <b>${usd2(cPL({...q},q.tg))}</b> of pretend money. A sudden drop can lose more than that.</p>
+  <div class="row"><button class="white" id="cbuy">Start pretend trade</button><button id="cchk">Check again</button><span id="cmsg" role="status"></span></div><p style="margin:14px 0 0;font-size:15px">Nothing to type anywhere else. The site watches the price and closes it for you when you open this page.</p>`;
+  fin();$('cbuy').onclick=()=>cadd(x);return}
+ const late=CD.find(q=>q.s.buy&&!creal().some(t=>t.n===q.n)),why=cstale()?'A new day has finished, so these results are old. Tap Check now.':full?'You already have 3 pretend trades open. That is the limit.':!b.up?`Bitcoin closed at $${cp(b.c)}, which is ${gap.toFixed(0)}% below its 200-day average of $${cp(b.avg)}. That means a weak market, so this rule stays out of every coin.`:late?`${late.n} broke out, but its price has already moved too far from the signal. Do not chase it.`:'Bitcoin is in an uptrend, but no coin has a new breakout to buy today.';
+ I.innerHTML=`${done}<h1>WAIT</h1><p class="sub">${why}</p><p>Next check: <b>${clock((Math.floor(Date.now()/DAY)+1)*DAY+3e5)}</b></p>${again}<p style="margin:18px 0 8px">Want to see how it works?</p><button id="cprac">Practise with $100 of Bitcoin</button>`;
+ fin();$('cprac').onclick=()=>cadd(CD[0],1);
+}
+function copenbox(){const O=copen();$('copen').innerHTML=O.length?'<h2>Open pretend trades</h2>'+O.map(t=>{const x=cx(t.n),p=x?cPL(t,x.now):0,w=x?Math.max(0,Math.min(100,100*(x.now-t.s)/(t.tg-t.s))):0;
+  return`<div class="tr"><b>${CNAME[t.n]} (${t.n})</b>${t.practice?' (practice)':''}<br><span class="soft">Bought ${usd2(t.amt)} at $${cp(t.e)}</span>${x?`<p style="margin:8px 0">Now $${cp(x.now)}. If you sold now: <b>${p>=0?'+':''}${usd2(p)}</b></p><div class="bar" style="background:var(--line);margin:12px 0 6px"><i style="left:calc(${w}% - 2px)"></i></div><div class="row soft" style="justify-content:space-between"><span>Stop $${cp(t.s)}</span><span>Target $${cp(t.tg)}</span></div>`:''}<div class="row" style="margin-top:10px"><button data-e="${t.id}">Close early</button></div></div>`}).join(''):'';
+ $('copen').querySelectorAll('[data-e]').forEach(b=>b.onclick=()=>{const t=CL.find(q=>q.id==b.dataset.e),x=cx(t.n);if(!x)return;if(b.textContent==='Close early'){b.textContent='Tap again to close';return}t.r=+cR(t,x.now).toFixed(2);t.pl=cPL(t,x.now);t.c=Date.now();t.early=1;csave();cdraw()})}
+function clist(){$('clist').innerHTML=CD.length?CD.map(x=>{const g=(x.s.nH/x.now-1)*100,o=creal().some(t=>t.n===x.n);return`<button class="pr" data-n="${x.n}" style="grid-template-columns:minmax(0,1fr) auto"><span><b>${CNAME[x.n]}</b> <span class="soft">${x.n}</span><br><span class="soft">$${cp(x.now)}. ${g>0?`Needs to rise ${g.toFixed(0)}% to break out`:'At a new 55-day high'}</span></span><b style="color:${cready(x)?'light-dark(#0f7552,#4cc79a)':'inherit'}">${o?'Open':cready(x)?'Buy signal':'Wait'}</b></button>`}).join('')+'<p class="soft" style="margin-top:8px">Tap a coin for its chart.</p>':'<p class="soft">Coins appear here after the first check.</p>';
+ $('clist').querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>{$('csel2').value=b.dataset.n;cchart();$('ccbox').scrollIntoView()})}
+function cchart(){const x=cx($('csel2').value),v=$('csvg');$('cpick2').hidden=!x;v.style.display=x?'block':'none';if(!x){$('cct').textContent='Chart';$('ccn').textContent='The chart appears here after the first check.';return}
+ const W=v.clientWidth,H=400,F=376;if(!W)return;const n=W<560?45:90,k=x.raw.slice(-n),t=copen().find(q=>q.n===x.n),G='#1fa67a',R='#e5484d';
+ const ls=t?[['Bought',t.e,'#6b6b6b'],['Stop',t.s,'#c22f39'],['Target',t.tg,'#178a64']]:cready(x)?(q=>[['Buy',q.e,'#6b6b6b'],['Stop',q.s,'#c22f39'],['Target',q.tg,'#178a64']])(cplan(x)):[['Buy above',x.s.nH,'#178a64'],['Now',x.now,'#6b6b6b']];
+ const al=[...k.flatMap(c=>[c.h,c.l]),...ls.map(l=>l[1])],M=Math.max(...al),m=Math.min(...al),pd=(M-m)*.07,Y=p=>(M+pd-p)/(M-m+2*pd)*F,pw=W-78,w=pw*.72/n,X=i=>w*(i+.5);
+ let g=k.map((c,i)=>{const q=c.c>=c.o?G:R,a=Y(Math.max(c.o,c.c)),b=Y(Math.min(c.o,c.c));return`<path d="M${X(i)} ${Y(c.h)}V${Y(c.l)}" stroke="${q}"/><rect x="${X(i)-w*.36}" y="${a}" width="${w*.72}" height="${Math.max(1.5,b-a)}" fill="${q}"/>`}).join('');
+ for(const i of[Math.floor(n*.2),Math.floor(n*.75)])if(k[i])g+=`<text x="${X(i)}" y="${H-6}" text-anchor="middle" fill="#aaa">${new Date(k[i].u).toLocaleDateString([],{month:'short',day:'numeric',timeZone:'UTC'})}</text>`;
+ const ps=ls.map(l=>({l,y:Y(l[1])})).sort((a,b)=>a.y-b.y);for(let i=1;i<ps.length;i++)if(ps[i].y-ps[i-1].y<24)ps[i].y=ps[i-1].y+24;
+ g+=ps.map(({l,y})=>{const tw=l[0].length*7.6+14;return`<path d="M0 ${Y(l[1])}H${pw}" stroke="${l[2]}" stroke-dasharray="4 4"/><rect x="${pw-tw-4}" y="${y-11}" width="${tw}" height="22" rx="3" fill="${l[2]}"/><text x="${pw-tw/2-4}" y="${y+5}" text-anchor="middle" fill="#fff">${l[0]}</text><rect x="${pw}" y="${y-11}" width="78" height="22" fill="${l[2]}"/><text x="${pw+6}" y="${y+5}" fill="#fff">${cp(l[1])}</text>`}).join('');
+ v.setAttribute('viewBox',`0 0 ${W} ${H}`);v.setAttribute('font-size','13.5');v.innerHTML=g;$('cct').textContent=CNAME[x.n];$('ccn').textContent=t?'Your pretend trade. It closes when a day ends past the stop or the target.':cready(x)?'Each candle is 1 day, in US dollars. Red is the stop and green is the target.':'Each candle is 1 day, in US dollars. A day that closes above the green line is a breakout.'}
+function cscore(){const T=CL.filter(t=>t.r!==undefined&&!t.practice),n=T.length,V=cval(),a=n?T.reduce((x,t)=>x+t.r,0)/n:0;
+ $('cscore').innerHTML=`<div class="row" style="gap:22px;margin-bottom:12px;flex-wrap:nowrap"><div><div class="big">$${V.toFixed(0)}</div>pretend money</div><div><div class="big">${n}</div>closed</div><div><div class="big">${n?Math.round(100*T.filter(t=>t.r>0).length/n)+'%':'-'}</div>won</div></div><p>You started with $1,000 of pretend money. ${n?`Average result: <b>${a>0?'+':''}${a.toFixed(2)}R</b> a trade. `:''}Expect only about 7 trades a year, so this test needs patience.</p>`;
+ const A=CL.filter(t=>t.r!==undefined).sort((p,q)=>q.c-p.c);$('chist').innerHTML=A.length?`<table><tr><th>Closed</th><th>Coin</th><th>Result</th></tr>${A.slice(0,40).map(t=>`<tr><td>${new Date(t.c).toLocaleDateString([],{month:'short',day:'numeric'})}</td><td>${esc(t.n)}${t.practice?' (practice)':''}</td><td>${t.pl>=0?'+':''}${usd2(t.pl)}</td></tr>`).join('')}</table>`:''}
+function cdraw(){ccard();copenbox();clist();cscore();if(!$('p-crypto').hidden)cchart()}
+async function cload(force){
+ clearTimeout(ctm);ctm=0;const key=LS.get('key1');if(!key||cbusy||$('p-crypto').hidden)return;if(!force&&!cstale())return;
+ const w=need(8);if(w>0){cmsg=`Loading in ${Math.ceil(w/1e3)} seconds. The free plan allows 8 price checks a minute.`;ctm=setTimeout(()=>cload(1),Math.min(w,1000));if($('cmsg'))$('cmsg').textContent=cmsg;else ccard();return}
+ cbusy=1;spend(8);cmsg='Checking 8 coins.';ccard();cmsg='';
+ try{let j;try{j=await(await fetch('https://api.twelvedata.com/time_series?'+new URLSearchParams({symbol:COINS.map(c=>c+'/USD').join(','),interval:'1day',outputsize:300,timezone:'UTC',apikey:key}))).json()}catch{throw Error('Could not reach the price service. Check your internet and try again.')}
+  if(j.status==='error')throw Error(j.code===401?'That key was not accepted. Fix it in the Guide tab.':j.code===429?'The free limit is used up. Try again in a few minutes.':'The price service could not answer. Try again later.');
+  const today=Math.floor(Date.now()/DAY)*DAY,out=[],bad=[];
+  for(const n of COINS){try{const raw=j[n+'/USD'].values.map(v=>({u:utc(v.datetime),o:+v.open,h:+v.high,l:+v.low,c:+v.close})).reverse(),fin=raw.filter(v=>v.u<today);if(fin.length<210||raw.some(v=>!(v.c>0&&v.u))||today-fin[fin.length-1].u>2*DAY)throw 0;out.push({n,raw,fin,now:raw[raw.length-1].c,last:fin[fin.length-1].u})}catch{bad.push(n)}}
+  if(!out.length||out[0].n!=='BTC')throw Error('Bitcoin prices did not load, so nothing can be checked. Try again later.');
+  const b=out[0].fin.map(v=>v.c);out.forEach(x=>x.s=csig(x.fin.map(v=>v.c),b));CD=out;cat=Date.now();cnew=[];
+  for(const t of copen()){const x=cx(t.n),q=x&&cend(t,x.fin.map(v=>[v.u,v.c]));if(q){t.r=+cR(t,q.c).toFixed(2);t.pl=cPL(t,q.c);t.c=q.d+DAY;cnew.push(t)}}
+  if(cnew.length)csave();const c=$('csel2').value;$('csel2').innerHTML=CD.map(x=>`<option value="${x.n}">${CNAME[x.n]}</option>`).join('');const r=CD.find(cready);$('csel2').value=r?r.n:c&&cx(c)?c:'BTC';
+  cmsg=`Checked ${clock(cat)}.${bad.length?' No data for '+bad.join(', ')+'.':''}`;
+ }catch(e){cmsg=e.message}
+ cbusy=0;cdraw();
+}
+$('csel2').onchange=cchart;const ro2=new ResizeObserver(()=>{if(!$('p-crypto').hidden)cchart()});ro2.observe($('csvg'));
 page('trade');loadNews();setInterval(loadNews,18e5);if(LS.get('key1'))check();
 let lk='';setInterval(()=>{if(!D.length||mode||document.hidden)return;const k=blocks()+D.map(x=>status(x).t).join();if(lk&&k!==lk){card();list()}lk=k},3e4);
 setInterval(()=>{if(document.hidden||busy||!D.length||mode)return;if(Date.now()>nextCheckRaw()+12e4&&Date.now()-last>9e5&&!/closed/.test(blocks()))check()},3e4);
