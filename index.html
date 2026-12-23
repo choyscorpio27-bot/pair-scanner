@@ -1,409 +1,211 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8">
-<title>Pair lean scanner</title>
-<meta name="description" content="Checks forex pairs and ranks them with eight research steps, with a plain explanation."><meta name="robots" content="noindex">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="en"><head><meta charset="utf-8"><title>Pair scanner</title>
+<meta name="description" content="A demo trading coach: one tested rule, clear buy, sell or wait, numbers to copy into MT5, and a journal that scores itself.">
+<meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&family=Sofia+Sans+Condensed:wght@800&display=swap">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#120d0b);--ink:light-dark(#111,#f6efec);--soft:light-dark(#5b5552,#b9aeaa);--line:light-dark(#d9d5d2,#3a312d);--bear:#e5484d;--bull:#1fa67a}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
-h1,h2,.big{font-family:"Sofia Sans Condensed","Arial Narrow",sans-serif;font-weight:800;line-height:1.05;margin:0}
-h2{font-size:32px;margin-bottom:14px}p{margin:0 0 12px;max-width:66ch}
-.band{padding:28px max(5vw,16px)}.in{max-width:1100px;margin:auto}
-button,select,textarea,.file{font:inherit;color:inherit;background:transparent;border:1.5px solid currentColor;border-radius:4px;min-height:44px;padding:9px 16px}
-button,.file{cursor:pointer;font-weight:600}.solid{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-select option{color:#111;background:#fff}
-:focus-visible,.file:focus-within{outline:3px solid var(--bull);outline-offset:2px}
-.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.soft{color:var(--soft);font-size:14px}[hidden]{display:none!important}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#141211);--ink:light-dark(#141211,#f5efec);--soft:light-dark(#5a5450,#b8aea9);--line:light-dark(#d8d3cf,#3a3330);--tile:light-dark(#f3f0ed,#211d1b);--buy:#0f7552;--sell:#b52a35;--wait:#45403d}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:auto}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Instrument Sans",system-ui,sans-serif;padding-bottom:84px}
+h1,h2{font-family:"Sofia Sans Condensed","Arial Narrow",sans-serif;font-weight:800;line-height:1.02;margin:0}
+h2{font-size:32px;margin-bottom:12px}h3{font-size:18px;margin:22px 0 6px}p{margin:0 0 12px;max-width:64ch}
+.in{max-width:680px;margin:auto;padding:20px 16px}
+button,input,select,textarea{font:inherit;color:inherit;background:transparent;border:1.5px solid currentColor;border-radius:6px;min-height:46px;padding:9px 14px}
+button{cursor:pointer;font-weight:600}button:disabled{opacity:.5}input,textarea{width:100%}.solid{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+:focus-visible{outline:3px solid #3d7be0;outline-offset:2px}[hidden]{display:none!important}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.soft{color:var(--soft);font-size:15px}
+nav{position:fixed;inset:auto 0 0;background:var(--bg);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(2,1fr);padding-bottom:env(safe-area-inset-bottom)}
+nav button{border:0;border-radius:0;min-height:62px;padding:4px;border-top:4px solid transparent}nav [aria-current=true]{border-top-color:var(--ink)}
+table{width:100%;border-collapse:collapse;font-size:15px}td,th{text-align:left;padding:8px 8px 8px 0;border-top:1px solid var(--line);vertical-align:top}th{border:0;color:var(--soft)}
+#card{background:var(--k,var(--wait));color:#fff}#card h1{font-size:clamp(50px,15vw,84px)}#card .sub{font-size:19px;margin:6px 0 14px}
+#card .white{background:#fff;color:#141211;border-color:#fff}
+.steps{list-style:none;margin:0 0 14px;padding:0;background:#fff;color:#141211;border-radius:8px}
+.steps li{display:grid;grid-template-columns:30px minmax(0,1fr) auto;gap:8px;align-items:center;padding:10px 12px;border-top:1px solid #ddd8d4}.steps li:first-child{border:0}
+.steps i{font-style:normal;font-weight:600;color:#6a635f}.steps span{display:block;font-size:15px;color:#4f4945}.steps b{font-size:23px;line-height:1.2}.steps button{min-width:84px;padding:6px 10px}
+.note{border:1.5px solid currentColor;border-radius:6px;padding:10px 12px;margin-bottom:12px}
+.pr{display:grid;grid-template-columns:88px minmax(0,1fr) auto;gap:10px;width:100%;text-align:left;border:0;border-top:1px solid var(--line);border-radius:0;padding:12px 0;align-items:center;font-weight:400}
+.bar{height:10px;background:var(--tile);position:relative}.bar i{position:absolute;top:-3px;width:4px;height:16px;background:var(--ink)}
+.tr{background:var(--tile);border-radius:8px;padding:14px;margin-bottom:12px}
+#cbox{background:#161616;color:#eee}#csel option{color:#111;background:#fff}#svg{width:100%;height:420px;display:block}
+.big{font:800 42px/1 "Sofia Sans Condensed","Arial Narrow",sans-serif}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head><body>
+<main>
+<section id="p-trade"><div id="card"><div class="in" id="cardin"></div></div>
+<div id="p-chart"><div id="cbox"><div class="in"><h2 id="ctitle">Chart</h2><label class="row" id="cpick" style="margin-bottom:12px">Show pair <select id="csel" style="flex:1"></select></label><svg id="svg" role="img" aria-label="Candlestick chart"></svg><p id="cnote" style="font-size:15px;color:#bbb;margin:10px 0 0"></p></div></div></div>
+<div class="in"><div id="openbox"></div><h2>All pairs</h2><div id="list"></div><p class="soft" id="stamp" role="status"></p></div></section>
 
-<style>#tk{background:var(--k,#45403d);color:#fff;padding-block:18px 22px}#tk h1{font-size:clamp(60px,17vw,96px);line-height:.95}#tk p{margin:0 0 10px}#tk .tp{font-size:24px;font-weight:600;margin:2px 0 8px}#tk .tp span{font-size:16px;font-weight:400;display:inline-block}#tl{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}#tl button{background:#fff;color:#111;border:0;text-align:left;padding:10px 12px;font-weight:400}#tl span,#tl b,#tl i{display:block}#tl span,#tl i{font-size:14px;font-style:normal;color:#4a4542}#tl b{font-size:25px;line-height:1.25}#tl .ok{background:#ffe9a8}#tk .last{font-size:19px;border:2px solid #fff;border-radius:4px;padding:9px 12px}#tcheck{background:#fff;color:#111;border-color:#fff}#tk button:disabled{opacity:.6}#tk :focus-visible{outline-color:#fff}@media(min-width:800px){#tl{grid-template-columns:repeat(4,1fr)}}</style>
-<section class="band" id="tk"><div class="in"><div class="row" style="margin-bottom:12px"><button id="tcheck">Check pairs now</button><span id="tmsg" role="status"></span></div>
-<h1 id="th">Ready when you are</h1><div id="tb"><p>Tap Check pairs now to get your numbers.</p></div>
-<label class="row" style="margin-top:14px">My MT5 demo balance <select id="tbal"><option value="1000">$1,000</option><option value="3000">$3,000</option><option value="5000">$5,000</option><option value="10000">$10,000</option><option value="25000">$25,000</option><option value="50000">$50,000</option><option value="100000">$100,000</option></select></label>
-<p style="margin:10px 0 0;font-size:14px">Demo practice only. A trade can lose even when every check passes.</p></div></section>
-<style>
-#hero{background:var(--f,#c22f39);color:var(--on,#fff);transition:background .3s}
-#hero .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:center}
-#verdict{font-size:clamp(44px,8vw,84px)}#gauge{width:100%;max-width:440px;display:block;margin:auto}
-#needle{transition:transform .5s;transform-origin:150px 150px}#name{font-weight:600}
-@media(max-width:640px){#hero .in{grid-template-columns:minmax(0,1fr);gap:10px}#hero .g{order:-1}#gauge{max-width:300px}}
-</style>
-<header class="band" id="hero"><div class="in"><div>
-<p id="name">Pair lean scanner</p>
-<h2 id="verdict" aria-live="polite">Scanning</h2>
-<p id="tally" style="margin-top:12px"></p></div>
-<div class="g"><svg id="gauge" viewBox="0 0 300 182" role="img" aria-label="Gauge from bearish to bullish">
-<g fill="none" stroke="currentColor" stroke-width="22"><path d="M30 150A120 120 0 0 1 270 150" opacity=".28"/><path id="arc" d=""/></g>
-<g id="needle"><path d="M145 150L150 48L155 150Z" fill="currentColor"/></g><circle cx="150" cy="150" r="10" fill="currentColor"/>
-<g fill="currentColor" font-size="14" font-weight="600"><text x="19" y="176">Bearish</text><text x="281" y="176" text-anchor="end">Bullish</text></g></svg></div>
-</div></header>
-<style>#cband{background:#161616;color:#eee;padding-block:18px}#cband .soft{color:#aaa}#cband h2{font-size:24px;margin-bottom:8px}#chart{width:100%;height:400px;display:block}#pic{max-width:100%;max-height:460px;display:block}</style>
-<section class="band" id="cband"><div class="in"><h2 id="ct">Chart</h2><svg id="chart" role="img" aria-label="Candlestick chart"></svg><img id="pic" alt="Your uploaded chart" hidden><p class="soft" id="key" style="margin-top:8px"></p></div></section>
+<section id="p-journal"><div class="in"><h2>Your demo test</h2><div id="score"></div><h3>Closed trades</h3><div id="hist"></div>
+<details id="old" hidden><summary style="min-height:44px">Older entries, before the new rule</summary><p class="soft">Kept for your records. They are not counted in the test.</p><pre id="oldt" style="white-space:pre-wrap;font-size:14px"></pre></details>
+<h3>Backup</h3><p class="soft">Trades are saved only in this browser. Copy a backup now and then.</p><div class="row"><button id="bcopy">Copy backup</button><button id="brest">Restore</button><span id="bmsg" role="status"></span></div><textarea id="btext" rows="4" hidden style="margin-top:10px" aria-label="Paste backup here"></textarea></div></section>
 
-<style>#board{border-bottom:1px solid var(--line)}input{font:inherit;color:inherit;background:transparent;border:1.5px solid currentColor;border-radius:4px;min-height:44px;padding:9px 12px;width:100%}.set{display:grid;grid-template-columns:2fr 1fr;gap:12px;margin:10px 0}#why{font-size:18px;margin:14px 0}#why li{margin-bottom:6px}#rank button{display:grid;grid-template-columns:28px 92px minmax(0,1fr) auto;gap:10px;align-items:center;width:100%;text-align:left;border:0;border-top:1px solid var(--line);border-radius:0;padding:10px 0}#rank i{display:block;height:14px;background:var(--c);width:var(--w)}#rank .on{text-decoration:underline}@media(max-width:640px){.set{grid-template-columns:minmax(0,1fr)}}</style>
-<section class="band" id="board"><div class="in"><h2 id="bt">Which pair looks best now?</h2>
-<div id="why"><p>Add your free data key below, then check the pairs. Until then, the page shows a made-up chart.</p></div>
-<div id="rank"></div>
-<div class="row" style="margin-top:14px"><button class="solid" id="check">Check pairs now</button><label class="row" style="min-height:44px"><input type="checkbox" id="auto" style="width:22px;min-height:22px"> Every 15 minutes while open</label></div>
-<p id="bmsg" role="status" style="margin-top:10px;font-weight:600"></p>
-<details id="setup"><summary>Settings and data key</summary><div class="set">
-<label>Twelve Data key<input id="key1" type="password" autocomplete="off"></label>
-<label>Timeframe<select id="tf" style="width:100%"><option value="15min">15 minutes</option><option value="1h" selected>1 hour</option><option value="4h">4 hours</option><option value="1day">1 day</option></select></label>
-<div style="grid-column:1/-1"><label for="padd">Add a pair, up to 8</label><select id="padd" style="width:100%"></select><div class="row" id="chips" style="margin-top:10px"></div><p class="soft" style="margin:8px 0 0">Tap a pair to remove it.</p></div><input type="hidden" id="pairs" value="EUR/USD, GBP/USD, USD/JPY, AUD/USD, USD/CAD, USD/CHF, NZD/USD, EUR/JPY"></div>
-<p class="soft">Get a free key at <a href="https://twelvedata.com/register" style="color:inherit">twelvedata.com/register</a>. It is saved only in this browser and sent only to Twelve Data. Never type it into the website's code.</p></details>
-</div></section>
-<style>.pick{background:var(--p,#55504d);color:#fff;padding:16px 18px;border-radius:4px;margin-bottom:12px}.pick b,.pick strong{display:block}.pick b{font-size:14px;font-weight:600}.pick strong{font-size:28px;line-height:1.15;margin:4px 0 6px}#rs{background:var(--bg)}#res details,#jr0{border-top:1px solid var(--line);padding:4px 0}#res summary{font-size:18px}#res summary span{display:block;font-size:16px;font-weight:400;color:var(--soft);padding-bottom:8px}table{width:100%;border-collapse:collapse;margin:6px 0 14px;font-size:15px}th,td{text-align:left;padding:7px 8px 7px 0;border-top:1px solid var(--line);vertical-align:top}tr:first-child th{border-top:0;font-size:14px;color:var(--soft);font-weight:600}.jf{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:10px 0}@media(max-width:640px){.jf{grid-template-columns:1fr 1fr}table{font-size:14px}}</style>
-<section class="band" id="rs"><div class="in"><h2 id="rt">Your research prompts</h2><div id="res"></div>
-<details id="jr0" open><summary style="font-size:18px">7. The Trading Journal Intelligence Analyst</summary>
-<div class="jf"><label>Pair<select id="jp" style="width:100%"></select></label><label>Setup<select id="js" style="width:100%"><option>Pullback</option><option>Breakout retest</option><option>Confirmation</option><option>Other</option></select></label><label>Result in R<input id="jr" inputmode="text" placeholder="2 or -1"></label><label>Note<input id="jn" placeholder="late entry"></label></div>
-<div class="row"><button id="jadd">Add trade</button><span id="jm" role="status"></span></div>
-<p class="soft" style="margin-top:8px">R is your result divided by what you risked. Lost the full risk: -1. Made double: 2.</p>
-<div id="jout"></div>
-<details><summary>Edit or paste trades</summary><label for="trades" class="soft">One per line: date and time, pair, setup, result, note. Saved only in this browser.</label><textarea id="trades"></textarea></details></details>
-</div></section>
-<style>#scan{border-bottom:1px solid var(--line)}#msg{margin:12px 0 0;font-weight:600}textarea{width:100%;height:130px;font-size:16px;margin:10px 0}summary{cursor:pointer;min-height:44px;padding-top:10px;font-weight:600}#shot,#csv{position:absolute;opacity:0;width:1px;height:1px}</style>
-<section class="band" id="scan"><div class="in">
-<details><summary style="font-size:20px">Scan your own data or try samples</summary>
-<div class="row"><label class="file">Upload candle CSV<input type="file" id="csv" accept=".csv,.txt,.tsv"></label></div>
-<details><summary>Paste candle data instead</summary>
-<label for="paste" class="soft">At least 120 rows with open, high, low and close. MetaTrader and TradingView exports work.</label>
-<textarea id="paste" placeholder="time,open,high,low,close"></textarea><button id="go">Scan pasted data</button></details>
-<div class="row" style="margin-top:12px"><span class="soft">Try a made-up chart:</span><button data-d="-1">Falling</button><button data-d="0">Sideways</button><button data-d="1">Rising</button></div>
-<p id="msg" role="status"></p></details>
-</div></section>
+<section id="p-guide" hidden><div class="in"><h2>Settings</h2>
+<label for="key1">Twelve Data key</label><input id="key1" type="password" autocomplete="off"><p class="soft">Free from <a href="https://twelvedata.com/register" style="color:inherit">twelvedata.com/register</a>. Saved only in this browser.</p>
+<label for="bal2">MT5 demo balance in dollars</label><input id="bal2" inputmode="numeric" value="1000"><p class="soft">Update it as your balance changes. Each trade risks 0.5% of it.</p>
 
+<h2 style="margin-top:30px">How to use this</h2>
+<ol style="padding-left:22px"><li>Open the site around the check time shown on the Trade page.</li><li>If it says WAIT, close it. Nothing to do.</li><li>If it says BUY or SELL, copy the steps into MT5 in order.</li><li>Tap <b>I placed this trade</b>, then leave the trade alone. It usually takes a few days.</li><li>When it closes, tap how it ended.</li></ol>
 
+<h2 style="margin-top:30px">The rule</h2>
+<p><b>Buy</b> when a 4-hour candle closes above the highest price of the 20 candles before it. <b>Sell</b> when it closes below the lowest. The stop is twice the average candle size (ATR 14). The target is twice the stop distance.</p>
+<h3>Safety limits</h3>
+<ul style="padding-left:22px"><li>Risk 0.5% of the balance on each trade. On a small balance the smallest size can risk more, but never go over 1%.</li><li>No more than 2 trades open.</li><li>No second trade that is the same bet, such as selling the dollar twice.</li><li>Stop for the day after 2 losses.</li><li>No new trades late on Friday, at US news hour, or from December 23 to January 2.</li></ul>
+<p class="soft">The limit on open trades, the same-bet limit and the 2-loss limit were part of the 10-year test. The Friday, news and holiday limits are common sense and were not tested.</p>
 
-<style>#plan{background:light-dark(#111,#241a16);color:#fff}#nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin:16px 0}#nums .big{font-size:clamp(28px,4.5vw,44px)}#plan .soft{color:#cfc6c2}@media(max-width:640px){#nums{grid-template-columns:1fr 1fr}}</style>
-<section class="band" id="plan"><div class="in">
-<div class="row" style="justify-content:space-between"><h2 style="margin:0">Example plan</h2><label class="row">Reward per 1 risked <select id="rr"><option>1.5</option><option selected>2</option><option>3</option></select></label></div>
-<div id="nums"></div><p id="pnote" class="soft"></p></div></section>
-
-<style>#reads{display:grid;grid-template-columns:1fr 1fr;column-gap:40px}#reads div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;padding:12px 0;border-top:1px solid var(--line)}#reads b{font-weight:600}#reads .soft{grid-column:1/-1}.v{font-weight:600}.v::before{content:"";display:inline-block;width:11px;height:11px;margin-right:7px;background:var(--c)}@media(max-width:640px){#reads{grid-template-columns:minmax(0,1fr)}}</style>
-<section class="band"><div class="in"><details><summary style="font-size:20px">See the ten readings</summary><div id="reads"></div></details></div></section>
-
-<section class="band" style="border-top:1px solid var(--line)"><div class="in"><h2>Before you trust it</h2>
-<p>The gauge shows how many readings agree. It is not the chance of winning, and the top pair only passes the most checks. It is not a sure trade. Most of these readings follow past price, so they often agree late in a move.</p>
-<p>Readings use finished candles only. Live prices come from Twelve Data and can differ from your broker.</p>
-<p>For learning and testing only, not financial advice. Try ideas on a demo account first. Trading can lose money.</p></div></section>
-
+<h2 style="margin-top:30px">What 10 years of prices showed</h2>
+<table><tr><th>Rule</th><th>Trades</th><th>Won</th><th>Average</th></tr><tr><td>Old card on this site, 1 hour</td><td>7,094</td><td>34%</td><td>-0.05R</td></tr><tr><td>New rule with limits, 4 hour</td><td>1,188</td><td>35%</td><td>+0.03R</td></tr></table>
+<p style="margin-top:12px"><b>The new rule roughly breaks even. It is not proven to make money.</b> +0.03R is too small to tell apart from luck, and overnight fees are not included. Use it to learn on demo.</p>
+<ul style="padding-left:22px"><li>Longest losing run: 12 trades.</li><li>Worst drop: 51 times the amount risked on one trade.</li><li>About 2 or 3 trades a week, lasting about 3.5 days each.</li></ul>
+<h3>Your research prompts, answered</h3>
+<table><tr><th>Prompt</th><th>Result on 1-hour prices</th></tr>
+<tr><td>Edge finder</td><td>Pullbacks, breakouts, reversals and stretched prices all lost after costs on newer data.</td></tr>
+<tr><td>Market regime</td><td>Trading only in strong trends did not turn it profitable.</td></tr>
+<tr><td>Sessions</td><td>Active hours lost slightly less, but still lost.</td></tr>
+<tr><td>Failed setups</td><td>The warning filters gave no dependable gain.</td></tr>
+<tr><td>Entries</td><td>Waiting for an entry pattern still lost.</td></tr>
+<tr><td>Correlation</td><td>The dollar check still lost. Avoiding the same bet twice is kept to limit risk.</td></tr>
+<tr><td>Journal</td><td>Kept. It is the best way to see if this works for you.</td></tr>
+<tr><td>Best pair</td><td>Past winners did not stay winners. The site now picks the pair with the lowest cost for its stop.</td></tr></table>
+<p class="soft" style="margin-top:12px">Tested on EUR/USD, GBP/USD, USD/JPY, AUD/USD, USD/CAD, USD/CHF, EUR/JPY and GBP/JPY, November 2012 to March 2022, with 1.5 pips cost per trade. The old card test and prompt results also include EUR/GBP and AUD/JPY. More than 100 rule and exit combinations were tried, so even small gains may be luck. Past results do not predict the future.</p>
+<p class="soft">R means the amount you risked. +2R is a win of twice your risk, and -1R is a full loss. For learning only, not financial advice.</p></div></section>
+</main>
+<nav aria-label="Pages"><button data-p="trade">Trade</button><button data-p="guide">Guide</button></nav>
 <script>{
-const $=i=>document.getElementById(i),N=['Bearish','Neutral','Bullish'],C=['var(--bear)','var(--soft)','var(--bull)'];
-let S=null,busy=0,url='';
-const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
-const ema=(a,n)=>{let k=2/(n+1),e=a[0];return a.map(x=>e=x*k+e*(1-k))};
-const wild=(a,n)=>{let e=a.slice(0,n).reduce((x,y)=>x+y,0)/n;return a.map((x,i)=>i<n?e:e=(e*(n-1)+x)/n)};
-const sg=(x,t=0)=>x>t?1:x<-t?-1:0;
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
+const LS={get:k=>{try{return localStorage.getItem('pls-'+k)}catch{return null}},set:(k,v)=>{try{localStorage.setItem('pls-'+k,v)}catch{}}};
+const PAIRS=['EUR/USD','GBP/USD','USD/JPY','AUD/USD','USD/CAD','USD/CHF','EUR/JPY','GBP/JPY'],H4=144e5;
+let D=[],last=0,busy=0,pick=null,LOG=[],timer=0;
+try{LOG=JSON.parse(LS.get('log')||'[]');if(!Array.isArray(LOG))LOG=[]}catch{}
+const save=()=>LS.set('log',JSON.stringify(LOG));
+const dp=n=>/JPY$/.test(n)?3:5,pip=n=>/JPY$/.test(n)?.01:.0001,fx=(n,x)=>x.toFixed(dp(n));
+const clock=t=>new Date(t).toLocaleString([],{weekday:'short',hour:'numeric',minute:'2-digit'});
+const balance=()=>{const b=parseFloat(String($('bal2').value).replace(/[^\d.]/g,''));return b>0?b:1000};
 
-function calc(k,name,made){
- const c=k.map(x=>x[3]),h=k.map(x=>x[1]),l=k.map(x=>x[2]),n=c.length,z=n-1,p=c[z];
- const dp=Math.min(/JPY$/.test(name)?3:5,Math.max(...k.slice(-50).flat().map(x=>(String(x).split('.')[1]||'').length))),f=x=>x.toFixed(dp);
- const e20=ema(c,20),e50=ema(c,50),e100=ema(c,100);
- const d=c.slice(1).map((x,i)=>x-c[i]),g=wild(d.map(x=>Math.max(x,0)),14).at(-1),b=wild(d.map(x=>Math.max(-x,0)),14).at(-1);
- const rsi=g+b?100*g/(g+b):50;
- const m1=ema(c,12),m2=ema(c,26),mac=m1.map((x,i)=>x-m2[i]),hist=mac[z]-ema(mac,9)[z];
- const tr=[],pd=[],md=[];
- for(let i=1;i<n;i++){tr.push(Math.max(h[i]-l[i],Math.abs(h[i]-c[i-1]),Math.abs(l[i]-c[i-1])));const u=h[i]-h[i-1],w=l[i-1]-l[i];pd.push(u>w&&u>0?u:0);md.push(w>u&&w>0?w:0)}
- const T=wild(tr,14),P=wild(pd,14),M=wild(md,14),atr=T.at(-1);
- if(!(atr>0))throw Error('These candles have no price movement to read.');
- const adx=wild(P.map((x,i)=>x+M[i]?100*Math.abs(x-M[i])/(x+M[i]):0),14).at(-1);
- const pdi=100*P.at(-1)/atr,mdi=100*M.at(-1)/atr;
- const H=Math.max(...h.slice(-20)),L=Math.min(...l.slice(-20)),H0=Math.max(...h.slice(-40,-20)),L0=Math.min(...l.slice(-40,-20)),pos=100*(p-L)/(H-L),t=atr*.1;
- const R=[
- ['Short trend',sg(e20[z]-e50[z],t),`EMA 20 at ${f(e20[z])}, EMA 50 at ${f(e50[z])}`],
- ['Price against EMA 20',sg(p-e20[z],t),`Close at ${f(p)}`],
- ['Price against EMA 100',sg(p-e100[z],t),`EMA 100 at ${f(e100[z])}`],
- ['EMA 20 slope',sg(e20[z]-e20[z-5],t),'Change over 5 candles'],
- ['RSI 14',sg(rsi-50,5),`${rsi.toFixed(0)}${rsi<30?', stretched low: a bounce is possible':rsi>70?', stretched high: a dip is possible':''}`],
- ['MACD momentum',sg(hist,atr*.02),'Histogram above or below zero'],
- ['Trend strength',adx<20?0:sg(pdi-mdi),`ADX ${adx.toFixed(0)}${adx<20?', ranging market':adx>25?', trending market':''}`],
- ['Highs and lows',H>H0&&L>L0?1:H<H0&&L<L0?-1:0,'Last 20 candles against the 20 before'],
- ['Place in range',sg(pos-50,15),`${pos.toFixed(0)}% up the 20-candle range`],
- ['10-candle momentum',sg(p-c[z-10],atr*.5),`Moved ${f(p-c[z-10])}`]];
- return({name,made,rsi,adx,k,e20,e50,R,entry:p,risk:1.5*atr,f,why:'Stop is 1.5 times the average candle range (ATR 14) from the last close.'});
+/*LOGIC*/
+function signal(k){ // k: finished candles [open,high,low,close], oldest first
+ const n=k.length;let a=0;const tr=k.map((x,i)=>i?Math.max(x[1]-x[2],Math.abs(x[1]-k[i-1][3]),Math.abs(x[2]-k[i-1][3])):x[1]-x[2]);
+ for(let i=0;i<14;i++)a+=tr[i]/14;for(let i=14;i<n;i++)a=(a*13+tr[i])/14;
+ const p=k.slice(-21,-1),hi=Math.max(...p.map(x=>x[1])),lo=Math.min(...p.map(x=>x[2])),q=k.slice(-20),c=k[n-1][3],dir=c>hi?1:c<lo?-1:0;
+ return{dir,atr:a,close:c,risk:2*a,nhi:Math.max(...q.map(x=>x[1])),nlo:Math.min(...q.map(x=>x[2]))};
 }
+const bets=(n,d)=>[(d>0?'+':'-')+n.slice(0,3),(d>0?'-':'+')+n.slice(4)];
+const sameBet=(n,d,o)=>o.find(t=>bets(t.n,t.d).some(x=>bets(n,d).includes(x)));
+/*END*/
 
-const analyse=(...a)=>show(calc(...a));
-function show(s){
- S=s;const up=s.R.filter(r=>r[1]>0).length,dn=s.R.filter(r=>r[1]<0).length,q=(up-dn)/10,a=Math.abs(q);
- s.dir=a<.2?0:Math.sign(q);
- $('hero').style.cssText=s.dir<0?'--f:#c22f39;--on:#fff':s.dir>0?'--f:#0f7552;--on:#fff':'--f:#d3cdc9;--on:#111';
- $('verdict').textContent=!s.dir?'No clear lean':(a>=.6?'Strongly ':'Leaning ')+(s.dir<0?'bearish':'bullish');
- $('name').textContent=s.name+(s.made?' (made-up data)':'');
- $('tally').textContent=`${Math.max(up,dn,10-up-dn)*10}% agreement: ${dn} bearish, ${10-up-dn} neutral, ${up} bullish.`;
- $('needle').style.transform=`rotate(${q*85}deg)`;
- const w=q*Math.PI/2,x=150+120*Math.sin(w),y=150-120*Math.cos(w);
- $('arc').setAttribute('d',q?`M150 30A120 120 0 0 ${q>0?1:0} ${x} ${y}`:'');
- $('reads').innerHTML=s.R.map(r=>`<div><b>${esc(r[0])}</b><span class="v" style="--c:${C[r[1]+1]}">${N[r[1]+1]}</span><span class="soft">${esc(r[2])}</span></div>`).join('');
- plan();if(typeof hook==='function')hook(s);
+const opens=()=>LOG.filter(t=>t.r===undefined&&!t.practice);
+function blocks(now=Date.now()){
+ const f=new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',weekday:'short',hour:'2-digit',minute:'2-digit',month:'numeric',day:'numeric',hourCycle:'h23'}).formatToParts(now),g=t=>f.find(x=>x.type===t).value,wd=g('weekday'),m=+g('hour')*60+ +g('minute'),mo=+g('month'),d=+g('day');
+ if(wd==='Sat'||wd==='Sun'&&m<1020||wd==='Fri'&&m>=1020)return'The forex market is closed for the weekend.';
+ if(mo===12&&d>=23||mo===1&&d<=2)return'Holiday period, December 23 to January 2. Few people are trading, so prices can jump. Proper trades start again after January 2.';
+ if(wd==='Fri'&&m>=720)return'It is late on Friday. New trades could get caught by a weekend price jump.';
+ if(m>=480&&m<560)return'Big US news often comes out at 8:30 AM New York time. Wait until '+clock(now+(560-m)*6e4)+'.';
+ const today=new Date(now).toDateString();
+ if(LOG.filter(t=>t.r<0&&!t.practice&&new Date(t.c).toDateString()===today).length>=2)return'You had 2 losses today. That is the daily limit. Come back tomorrow.';
+ if(opens().length>=2)return'You already have 2 trades open. That is the limit.';
+ return'';
 }
-let hook;
-function plan(){
- const s=S,rr=+$('rr').value;if(!s)return;
- s.lines=null;
- if(!s.dir||!(s.risk>0)){$('nums').innerHTML='';$('pnote').textContent=!s.dir?'No plan. The readings disagree, so there is no direction to plan around.':'No plan. The price levels could not be read clearly. Try a sharper screenshot with the price scale showing.'}
- else{const st=s.entry-s.dir*s.risk,tg=s.entry+s.dir*s.risk*rr;
- s.lines=[['Entry',s.entry],['Stop',st],['Target',tg]];
- $('nums').innerHTML=[...s.lines.map(x=>[x[0],s.f(x[1])]),['Break-even win rate',Math.round(100/(1+rr))+'%']].map(x=>`<div><div class="big">${esc(x[1])}</div>${x[0]}</div>`).join('');
- $('pnote').textContent=s.why+' You would need to win more often than the break-even rate, plus spread and fees, to make money.'}
- draw();
+function usd(q){if(q==='USD')return 1;let x=D.find(d=>d.n===q+'/USD');if(x)return x.now;x=D.find(d=>d.n==='USD/'+q);return x?1/x.now:null}
+function status(x){ // what to do with one pair
+ if(!x.s.dir)return{t:'Wait'};const W=x.s.dir>0?'Buy':'Sell';
+ if(opens().some(t=>t.n===x.n))return{t:'Already open'};
+ const b=sameBet(x.n,x.s.dir,opens());if(b)return{t:W+' skipped',why:`It is the same bet as your open ${b.n} trade.`};
+ if(Math.abs(x.now-x.s.close)>x.s.risk*.25)return{t:W+' too late',why:'The price has already moved too far.'};
+ return{t:W+' signal',ok:1};
 }
-function draw(){
- const s=S,v=$('chart');if(!s)return;
- v.style.display=s.k?'block':'none';$('pic').hidden=!!s.k;$('ct').textContent=s.name+(s.made?' (made-up data)':'');
- $('key').textContent=s.k&&s.lines?'Red zone is what you risk. Green zone is what you aim for.':'';
- if(!s.k)return;
- const W=v.clientWidth,H=400,n=W<560?32:60,k=s.k.slice(-n),o=s.k.length-k.length,ls=s.lines,r=70,b=24,G='#1fa67a',D='#e5484d';
- const all=[...k.flatMap(x=>[x[1],x[2]]),...(ls||[]).map(x=>x[1])],M=Math.max(...all),m=Math.min(...all),pad=(M-m)*.07,hi=M+pad,lo=m-pad;
- const Y=p=>(hi-p)/(hi-lo)*(H-b),pw=W-r,w=pw*(ls?.72:.96)/n,X=i=>w*(i+.5),z=X(n-1);
- const raw=(hi-lo)/6,e=10**Math.floor(Math.log10(raw)),st=[1,2,5,10].map(x=>x*e).find(x=>x>=raw);
- const tag=(p,c)=>`<rect x="${pw}" y="${Y(p)-11}" width="${r}" height="22" fill="${c}"/><text x="${pw+5}" y="${Y(p)+5}" fill="#fff">${esc(s.f(p))}</text>`;
- let g='';
- for(let p=Math.ceil(lo/st)*st;p<hi;p+=st){g+=`<path d="M0 ${Y(p)}H${pw}" stroke="#2a2a2a"/>`;if(!(ls||[['',s.entry]]).some(x=>Math.abs(Y(x[1])-Y(p))<20)&&Y(p)>8&&Y(p)<H-b-6)g+=`<text x="${pw+5}" y="${Y(p)+5}" fill="#999">${esc(s.f(p))}</text>`}
- if(s.t)for(let i=Math.floor(n/5);i<n;i+=Math.ceil(n/(W<560?1.8:3))){const t=String(s.t[o+i]||'');g+=`<text x="${X(i)}" y="${H-6}" text-anchor="middle" fill="#999">${esc(t.length>10?t.slice(5,16):t)}</text>`}
- if(ls){const zone=(p,c)=>{const a=Y(s.entry),q=Y(p);return`<rect x="${z}" y="${Math.min(a,q)}" width="${pw-z}" height="${Math.abs(a-q)}" fill="${c}" opacity=".25"/>`};g+=zone(ls[1][1],D)+zone(ls[2][1],G)}
- g+=k.map((x,i)=>{const c=x[3]>=x[0]?G:D,a=Y(Math.max(x[0],x[3])),q=Y(Math.min(x[0],x[3]));return`<path d="M${X(i)} ${Y(x[1])}V${Y(x[2])}" stroke="${c}"/><rect x="${X(i)-w*.36}" y="${a}" width="${w*.72}" height="${Math.max(1.5,q-a)}" fill="${c}"/>`}).join('');
- if(ls)ls.forEach((x,i)=>{const c=['#666',D,'#178a64'][i],l=i?x[0]:s.dir<0?'Sell idea':'Buy idea',y=Y(x[1]),tw=l.length*7.4+12;g+=`<path d="M0 ${y}H${pw}" stroke="${i?c:'#aaa'}"/><rect x="${pw-tw-4}" y="${y-11}" width="${tw}" height="22" rx="3" fill="${i==1?'#c22f39':c}"/><text x="${pw-tw/2-4}" y="${y+5}" text-anchor="middle" fill="#fff">${l}</text>`+tag(x[1],i==1?'#c22f39':c)});
- else g+=`<path d="M0 ${Y(s.entry)}H${pw}" stroke="#aaa" stroke-dasharray="2 4"/>`+tag(s.entry,'#666');
- v.setAttribute('viewBox',`0 0 ${W} ${H}`);v.setAttribute('font-size','13');v.innerHTML=g;
-}
-function demo(d){
- let s=d<0?11:d?5:8,p=1.085;const rnd=()=>(s=(s*16807)%2147483647)/2147483647,k=[];for(let i=0;i<9;i++)rnd();
- const mid=p;
- for(let i=0;i<180;i++){const o=p,dr=d?d*.00016:(mid+.0012*Math.sin((i+30)/6)-p)*.35;p=o+dr+(rnd()-.5)*.0013;k.push([o,Math.max(o,p)+rnd()*.0005,Math.min(o,p)-rnd()*.0005,p].map(x=>+x.toFixed(5)))}
- analyse(k,d<0?'Falling sample':d?'Rising sample':'Sideways sample',true);
-}
-function parse(t){
- const L=t.trim().split(/\r?\n/).filter(Boolean),sep=L[0].includes('\t')?'\t':L[0].includes(';')?';':',',R=L.map(x=>x.split(sep).map(y=>y.trim().replace(/^["<]+|[">]+$/g,'')));
- const hd=R[0].map(x=>x.toLowerCase());let ix=['open','high','low','close'].map(n=>hd.indexOf(n));
- if(ix.includes(-1)){const q=R[1]||[];ix=q.map((x,i)=>/^\d+(\.\d+)?$/.test(x)&&+x<1e9?i:-1).filter(i=>i>=0).slice(0,4)}else R.shift();
- if(ix.length<4)throw Error('I could not find open, high, low and close columns.');
- let k=R.map(r=>[...ix.map(i=>parseFloat(r[i])),r[0]]).filter(r=>r.slice(0,4).every(x=>x>0)&&r[1]>=r[2]);
- if(k.length<120)throw Error(`Found ${k.length} usable candles. At least 120 are needed.`);
- const D=x=>/^\d+$/.test(x)?+x:Date.parse(x.replace(/\./g,'-'));
- if(D(k[0][4])>D(k.at(-1)[4]))k.reverse();
- return k.map(x=>x.slice(0,4));
-}
-const say=t=>$('msg').textContent=t;
-function csv(t,n){try{analyse(parse(t),n);say('Scan done. Scroll up for the result.');$('hero').scrollIntoView()}catch(e){say(e.message)}}
-$('csv').onchange=async e=>{const f=e.target.files[0];if(f)csv(await f.text(),f.name);e.target.value=''};
-$('go').onclick=()=>csv($('paste').value,'Pasted data');
-$('rr').onchange=()=>{plan();if(B.length){const c=S;score();explain();rank(B.indexOf(c));if(c.u){research(c);ticket(c)}}};
-document.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{demo(+b.dataset.d);say('');$('hero').scrollIntoView()});
-demo(-1);
+const fits=x=>{const r=usd(x.n.slice(4));return !r||1e3*x.s.risk*r<=balance()*.01?1:0};
+const nextCheck=()=>{let t=D.length?Math.max(...D.map(x=>x.next)):0;while(t&&t<=Date.now())t+=H4;return t+12e4};
 
-/*R*/const LS={get:k=>{try{return localStorage.getItem('pls-'+k)}catch{return null}},set:(k,v)=>{try{localStorage.setItem('pls-'+k,v)}catch{}}};
-for(const i of['key1','tf','pairs']){const v=LS.get(i);if(v)$(i).value=v;$(i).addEventListener('change',()=>LS.set(i,$(i).value.trim()))}
-const ALL={'Dollar pairs':['EUR/USD','GBP/USD','USD/JPY','AUD/USD','USD/CAD','USD/CHF','NZD/USD'],'Euro pairs':['EUR/JPY','EUR/GBP','EUR/AUD','EUR/CAD','EUR/CHF','EUR/NZD'],'Pound pairs':['GBP/JPY','GBP/AUD','GBP/CAD','GBP/CHF','GBP/NZD'],'Other pairs':['AUD/JPY','CAD/JPY','CHF/JPY','NZD/JPY','AUD/CAD','AUD/NZD','AUD/CHF','NZD/CAD','CAD/CHF']};
-const mine=()=>[...new Set($('pairs').value.toUpperCase().split(/[,\s]+/).filter(x=>/^[A-Z]{3}\/[A-Z]{3}$/.test(x)))].slice(0,8);
-const groups=no=>Object.entries(ALL).map(([g,a])=>`<optgroup label="${g}">${a.filter(p=>!no.includes(p)).map(p=>`<option>${p}</option>`).join('')}</optgroup>`).join('');
-function pairs(a,say){
- $('pairs').value=a.join(', ');LS.set('pairs',$('pairs').value);
- $('padd').innerHTML=`<option value="">${a.length>=8?'8 chosen. Remove one to add another':'Choose a pair'}</option>`+groups(a);$('padd').disabled=a.length>=8;
- $('chips').innerHTML=a.map(p=>`<button data-p="${esc(p)}" aria-label="Remove ${esc(p)}">${esc(p)} \u00d7</button>`).join('');
- document.querySelectorAll('#chips button').forEach(b=>b.onclick=()=>pairs(mine().filter(p=>p!==b.dataset.p),1));
- if(say)$('bmsg').textContent=a.length?'List changed. Tap Check pairs now to update.':'Choose at least one pair.';
+function steps(x,d,practice){
+ const n=x.n,e=practice?x.now:x.s.close,st=e-d*x.s.risk,tg=e+d*x.s.risk*2,r=usd(n.slice(4)),want=balance()*.005;
+ const one=r?1e3*x.s.risk*r:null,lots=practice||!one?.01:Math.max(.01,Math.floor(want/one+1e-6)/100),loss=one?lots*100*one:null,W=d>0?'BUY':'SELL';
+ const L=[['Open this pair',n.replace('/',''),1],['Volume (top row)',lots.toFixed(2),1],['Left box, stop (SL)',fx(n,st),1],['Right box, target (TP)',fx(n,tg),1],['Press this button',W+' BY MARKET',0]];
+ return{e,st,tg,lots,loss,html:`<ol class="steps">${L.map((s,i)=>`<li><i>${i+1}</i><div><span>${s[0]}</span><b>${esc(s[1])}</b></div>${s[2]?`<button data-c="${esc(s[1])}" aria-label="Copy ${s[0]}">Copy</button>`:'<span></span>'}</li>`).join('')}</ol>
+ <p>Only if the MT5 price is between <b>${fx(n,e-x.s.risk*.25)}</b> and <b>${fx(n,e+x.s.risk*.25)}</b>.</p>${loss?`<p>You could lose about <b>$${loss.toFixed(2)}</b> or gain about <b>$${(loss*2).toFixed(2)}</b>.${loss>balance()*.01&&!practice?` The smallest size risks ${(loss/balance()*100).toFixed(1)}% of your balance, more than the 1% maximum. Skip this one, or open a demo with a bigger balance.`:''}</p>`:''}`};
 }
-$('padd').onchange=()=>{const v=$('padd').value;if(v)pairs([...mine(),v],1)};
-$('jp').innerHTML=groups([]);pairs(mine());
-$('auto').checked=LS.get('auto')==='1';if(!$('key1').value)$('setup').open=true;
-let last=0,run=0,B=[];
-// ---------- Research: the seven prompts, calculated from price history ----------
-const avg=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:0,med=a=>[...a].sort((x,y)=>x-y)[a.length>>1]||0,pct=x=>Math.round(x*100)+'%',sR=x=>(x>0?'+':'')+x.toFixed(2)+'R';
-const zf={};const zh=(u,z)=>+(zf[z]??=new Intl.DateTimeFormat('en-GB',{timeZone:z,hour:'2-digit',hourCycle:'h23'})).format(u);
-const sess=u=>{const l=zh(u,'Europe/London'),n=zh(u,'America/New_York'),L=l>=8&&l<17,N=n>=8&&n<17;return L&&N?'London + New York':L?'London':N?'New York':zh(u,'Asia/Tokyo')>=9&&zh(u,'Asia/Tokyo')<18?'Asian':'Quiet hours'};
-function prep(s){
- const k=s.k,c=k.map(x=>x[3]),h=k.map(x=>x[1]),l=k.map(x=>x[2]),n=k.length,al=a=>[a[0],...a];
- const tr=[],pd=[],md=[],g=[],d=[];
- for(let i=1;i<n;i++){tr.push(Math.max(h[i]-l[i],Math.abs(h[i]-c[i-1]),Math.abs(l[i]-c[i-1])));const u=h[i]-h[i-1],w=l[i-1]-l[i];pd.push(u>w&&u>0?u:0);md.push(w>u&&w>0?w:0);g.push(Math.max(c[i]-c[i-1],0));d.push(Math.max(c[i-1]-c[i],0))}
- const T=wild(tr,14),P=wild(pd,14),M=wild(md,14),G=wild(g,14),D=wild(d,14);
- Object.assign(s,{c,h,l,n,e100:ema(c,100),atr:al(T),adxs:al(wild(P.map((x,i)=>x+M[i]?100*Math.abs(x-M[i])/(x+M[i]):0),14)),rsis:al(G.map((x,i)=>x+D[i]?100*x/(x+D[i]):50))});
- s.ma=med(s.atr);s.hi20=i=>Math.max(...h.slice(i-20,i));s.lo20=i=>Math.min(...l.slice(i-20,i));
- s.cost=/JPY$/.test(s.name)?.015:.00015;s.ses=s.u&&s.tf!=='4h'&&s.tf!=='1day'?s.u.map(sess):null;
+function wire(root,x,d,q,practice){
+ root.querySelectorAll('[data-c]').forEach(b=>b.onclick=async()=>{try{await navigator.clipboard.writeText(b.dataset.c);b.textContent='Copied'}catch{b.textContent='Type it'}setTimeout(()=>b.textContent='Copy',1800)});
+ $('placed').onclick=()=>{LOG.push({id:Date.now(),n:x.n,d,e:q.e,st:q.st,tg:q.tg,lots:q.lots,o:Date.now(),...(practice?{practice:1}:{})});save();mode=null;draw();$('openbox').scrollIntoView()};
 }
-function signals(s,kind){
- const o=[],{c,h,l,e20,e50}=s;let br=null,pb=null;
- for(let i=120;i<s.n;i++){
-  const d=Math.sign(e20[i]-e50[i]),pull=d>0?l[i]<=e20[i]&&c[i]>e20[i]&&l[i-1]>e20[i-1]:h[i]>=e20[i]&&c[i]<e20[i]&&h[i-1]<e20[i-1];
-  if(kind==='pull'){if(pull)o.push([i,d])}
-  else if(kind==='confirm'){if(pb&&i-pb.i<=3&&d===pb.d&&(d>0?c[i]>h[pb.i]:c[i]<l[pb.i])){o.push([i,d]);pb=null}if(pull)pb={i,d}}
-  else{const H=s.hi20(i),L=s.lo20(i);
-   if(br&&i-br.i<=10&&(br.d>0?l[i]<=br.p&&c[i]>br.p:h[i]>=br.p&&c[i]<br.p)){o.push([i,br.d]);br=null}
-   else if(c[i]>H)br={i,d:1,p:H};else if(c[i]<L)br={i,d:-1,p:L}}
- }return o;
+let mode=null;
+function card(){
+ const C=$('card'),I=$('cardin');C.style.removeProperty('--k');
+ if(!LS.get('key1')){I.innerHTML='<h1>Set up first</h1><p class="sub">Paste your free Twelve Data key to get live prices.</p><input id="k0" type="password" autocomplete="off" aria-label="Twelve Data key" style="margin-bottom:10px"><button class="white" id="kgo">Save and check</button><p style="margin-top:12px">No key yet? Get one at <a href="https://twelvedata.com/register" style="color:#fff">twelvedata.com/register</a>.</p><p id="msg" role="status"></p>';
+  $('kgo').onclick=()=>{const v=$('k0').value.trim();if(v){LS.set('key1',v);$('key1').value=v;last=0;draw();check()}};return}
+ const again='<div class="row"><button class="white" id="chk">Check now</button><span id="msg" role="status"></span></div>';
+ const bind=()=>{$('chk').onclick=check};
+ if(!D.length){I.innerHTML='<h1>'+(busy?'Checking':'Ready')+'</h1><p class="sub">Tap Check now to see if there is a trade.</p>'+again;bind();return}
+ if(mode){const x=D.find(z=>z.n===mode.n),W=mode.d>0?'BUY':'SELL',q=steps(x,mode.d,1);
+  I.innerHTML=`<h1>Practice ${W}</h1><p class="sub">${esc(x.n)}. For learning the MT5 buttons only. This is not a signal and does not count in your test.</p>${q.html}<div class="row"><button class="white" id="placed">I placed this trade</button><button id="back">Back</button></div>`;
+  wire(I,x,mode.d,q,1);$('back').onclick=()=>{mode=null;card()};return}
+ const stale=Date.now()>nextCheckRaw(),bl=blocks(),ok=D.filter(x=>status(x).ok).sort((a,b)=>fits(b)-fits(a)||b.s.risk/pip(b.n)-a.s.risk/pip(a.n));
+ pick=!bl&&!stale&&ok[0]||null;
+ if(pick){const d=pick.s.dir,W=d>0?'BUY':'SELL',q=steps(pick,d);C.style.setProperty('--k',d>0?'var(--buy)':'var(--sell)');
+  I.innerHTML=`<h1>${W} ${esc(pick.n)}</h1><p class="sub">Demo only. The price broke ${d>0?'above its 20-candle high, so the idea is that it keeps going up':'below its 20-candle low, so the idea is that it keeps going down'}. Copy these into MT5 in order.</p>${q.html}<div class="row"><button class="white" id="placed">I placed this trade</button><button id="chk">Check again</button><span id="msg" role="status"></span></div><p style="margin:14px 0 0;font-size:15px">About 2 of every 3 trades with this rule lose. The wins are twice as big, so it roughly breaks even.</p>`;
+  wire(I,pick,d,q);bind();return}
+ const w=ok.length&&bl?`There is a ${ok[0].s.dir>0?'buy':'sell'} signal on ${ok[0].n}, but now is not a good time.`:'';
+ I.innerHTML=`<h1>WAIT</h1><p class="sub">${stale?'A new candle has finished, so these results are old. Tap Check now.':bl?esc(w+' '+bl):'No trade right now. No pair has broken out, or it is too late to join.'}</p>${stale||/closed|Holiday/.test(bl)?'':`<p>Next check: <b>${clock(nextCheck())}</b></p>`}${again}<p style="margin:18px 0 8px">Just want to learn the MT5 buttons?</p><button id="prac">Practise a trade</button>`;
+ bind();$('prac').onclick=()=>{const x=D[0],c=x.k;mode={n:x.n,d:x.now>=c[c.length-20][3]?1:-1};card();scrollTo(0,0)};
 }
-function test(s,kind,rr){
- const T=[];let free=0;
- for(const[i,d]of signals(s,kind)){if(i<free)continue;
-  const risk=1.5*s.atr[i],en=s.c[i],st=en-d*risk,tg=en+d*risk*rr;let r=null,j=i+1;
-  for(;j<s.n;j++){if(d>0?s.l[j]<=st:s.h[j]>=st){r=-1;break}if(d>0?s.h[j]>=tg:s.l[j]<=tg){r=rr;break}if(j-i>=100){r=d*(s.c[j]-en)/risk;break}}
-  if(r===null)break;free=j;
-  let swept=false;if(r===-1)for(let q=j+1;q<Math.min(s.n,j+21);q++)if(d>0?s.h[q]>=tg:s.l[q]<=tg){swept=true;break}
-  T.push({i,d,r:r-s.cost/risk,win:r>0,len:j-i,swept,adx:s.adxs[i],hot:s.atr[i]/s.ma,against:Math.sign(en-s.e100[i])!==d,ses:s.ses?.[i]});
- }return T;
+const nextCheckRaw=()=>D.length?Math.max(...D.map(x=>x.next)):0;
+function hint(t){const x=D.find(z=>z.n===t.n);if(!x)return'';const R=x.raw.filter(c=>c.u>=t.o);for(const c of R){const s=t.d>0?c.l<=t.st:c.h>=t.st,g=t.d>0?c.h>=t.tg:c.l<=t.tg;if(s)return'The price has reached your stop. Check MT5, then tap how it ended.';if(g)return'The price has reached your target. Check MT5, then tap how it ended.'}
+ const r=t.d*(x.now-t.e)/Math.abs(t.e-t.st);return`Price now ${fx(t.n,x.now)}, about ${r>=0?'+':''}${r.toFixed(1)}R. Leave it alone until it closes.`}
+function openbox(){
+ const O=LOG.filter(t=>t.r===undefined);
+ $('openbox').innerHTML=O.length?'<h2>Open trades</h2>'+O.map(t=>`<div class="tr"><b>${t.d>0?'Buy':'Sell'} ${esc(t.n)}</b>${t.practice?' (practice)':''}<br><span class="soft">Stop ${fx(t.n,t.st)}, target ${fx(t.n,t.tg)}</span><p style="margin:8px 0">${esc(hint(t))}</p><div class="row"><button data-x="${t.id}" data-r="2">Hit target</button><button data-x="${t.id}" data-r="-1">Hit stop</button><button data-x="${t.id}" data-r="e">Closed early</button><button data-x="${t.id}" data-r="d">Remove</button></div><div class="row" id="e${t.id}" hidden style="margin-top:10px"><label>Closing price <input id="v${t.id}" inputmode="decimal" style="width:130px"></label><button data-x="${t.id}" data-r="v">Save</button></div></div>`).join(''):'';
+ $('openbox').querySelectorAll('[data-x]').forEach(b=>b.onclick=()=>{const t=LOG.find(q=>q.id==b.dataset.x),r=b.dataset.r;
+  if(r==='e'){$('e'+t.id).hidden=false;$('v'+t.id).focus();return}
+  if(r==='d'){if(b.textContent==='Remove'){b.textContent='Tap again to remove';return}LOG=LOG.filter(q=>q!==t)}
+  else if(r==='v'){const p=parseFloat($('v'+t.id).value),R=t.d*(p-t.e)/Math.abs(t.e-t.st);if(!isFinite(R)||Math.abs(R)>5){$('v'+t.id).value='';$('v'+t.id).placeholder='Check price';return}t.r=+R.toFixed(2);t.early=1;t.c=Date.now()}
+  else{t.r=+r;t.c=Date.now()}save();draw()});
 }
-const stat=T=>({n:T.length,w:T.length?T.filter(t=>t.win).length/T.length:0,a:avg(T.map(t=>t.r))});
-const tab=(H,R)=>`<table><tr>${H.map(x=>`<th>${x}</th>`).join('')}</tr>${R.map(r=>`<tr>${r.map(x=>`<td>${esc(x)}</td>`).join('')}</tr>`).join('')}</table>`;
-const row=(n,T)=>{const x=stat(T);return[n,x.n,x.n?pct(x.w):'-',x.n?sR(x.a):'-']};
-const few=n=>n<30?` Only ${n} trades, so treat this as a hint.`:'';
-function edges(s){
- const H=10,run=(f)=>{const o=[];for(let i=121;i<s.n-H;i++){const d=f(i);if(d){o.push(d*(s.c[i+H]-s.c[i])/s.atr[i]);i+=H-1}}return o};
- return[['Breakout keeps going',i=>s.c[i]>s.hi20(i)?1:s.c[i]<s.lo20(i)?-1:0],
- ['Big candle keeps going',i=>{const b=s.c[i]-s.k[i][0];return Math.abs(b)>1.5*s.atr[i]?Math.sign(b):0}],
- ['Stretched price snaps back',i=>s.rsis[i]>70?-1:s.rsis[i]<30?1:0],
- ['Quiet market, then breakout',i=>s.hi20(i)-s.lo20(i)<4*s.atr[i]?(s.c[i]>s.hi20(i)?1:s.c[i]<s.lo20(i)?-1:0):0]].map(([n,f])=>{
-  const o=run(f),m=avg(o),sd=Math.sqrt(avg(o.map(x=>(x-m)**2)))||1,t=m/(sd/Math.sqrt(o.length||1));
-  return{n,c:o.length,w:o.length?o.filter(x=>x>0).length/o.length:0,m,v:o.length<30?'Too few':t>2?'Promising':t<-2?'Opposite':'No edge'}});
+function list(){
+ $('list').innerHTML=D.length?D.map(x=>{const s=status(x),a=x.s.nlo,b=x.s.nhi,p=Math.max(0,Math.min(100,100*(x.now-a)/(b-a))),up=(b-x.now)/pip(x.n),dn=(x.now-a)/pip(x.n);
+  return`<button class="pr" data-n="${esc(x.n)}"><b>${esc(x.n)}</b><span><span class="bar" style="display:block"><i style="left:calc(${p}% - 2px)"></i></span><span class="soft">${esc(s.why||(x.s.dir?'':up<dn?`${Math.max(0,up).toFixed(0)} pips below its high`:`${Math.max(0,dn).toFixed(0)} pips above its low`))}</span></span><b style="color:${s.ok?(x.s.dir>0?'light-dark(#0f7552,#4cc79a)':'light-dark(#b52a35,#ff7f88)'):'inherit'}">${esc(s.t)}</b></button>`}).join('')+'<p class="soft" style="margin-top:8px">The mark shows where the price sits between its 20-candle low and high. A close outside is a signal. Tap a pair for its chart.</p>':'<p class="soft">Pairs appear here after the first check.</p>';
+ $('list').querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>{$('csel').value=b.dataset.n;chart();$('p-chart').scrollIntoView()});
 }
-const DX={'EUR/USD':-.576,'USD/JPY':.136,'GBP/USD':-.119,'USD/CAD':.091,'USD/CHF':.036};
-function basket(s){
- const q=B.filter(x=>DX[x.name]&&x.name!==s.name&&x.u);if(q.length<3)return null;
- const m=q.map(x=>new Map(x.u.map((u,i)=>[u,x.c[i]]))),v=[];
- for(const u of s.u)if(m.every(a=>a.has(u)))v.push(q.reduce((a,x,i)=>a+DX[x.name]*Math.log(m[i].get(u)),0));
- return v.length<120?null:Math.sign(ema(v,20).at(-1)-ema(v,50).at(-1));
-}
-function corr(a,b){
- const m=new Map(b.u.map((u,i)=>[u,i])),x=[],y=[];
- for(let i=Math.max(1,a.n-300);i<a.n;i++){const j=m.get(a.u[i]);if(j>0){x.push(Math.log(a.c[i]/a.c[i-1]));y.push(Math.log(b.c[j]/b.c[j-1]))}}
- if(x.length<50)return null;const p=avg(x),q=avg(y);let n=0,u=0,v=0;x.forEach((e,i)=>{n+=(e-p)*(y[i]-q);u+=(e-p)**2;v+=(y[i]-q)**2});return u&&v?n/Math.sqrt(u*v):null;
-}
-function checks(s){
- const T=test(s,'pull',+$('rr').value),x=stat(T),z=s.n-1,rs=s.rsis[z],sg3=['pull','retest','confirm'].some(q=>signals(s,q).some(([i,d])=>i>z-3&&d===s.dir));
- let se=null;if(s.ses){const R=s.k.map(q=>q[1]-q[2]),now=s.ses[z];se=avg(R.filter((_,i)=>s.ses[i]===now))>=avg(R)}
- const usd=s.name.startsWith('USD')?1:s.name.endsWith('USD')?-1:0,b=usd&&s.u?basket(s):null;
- s.bk=b;
- s.ck=[['Edge',x.n<30?null:x.a>0,'the sample strategy made money in the past test'],['Regime',s.adxs[z]>25,'the market is trending'],['Session',se,'this is an active time for the pair'],
- ['Traps',!(s.dir>0?rs>70:rs<30)&&Math.sign(s.c[z]-s.e100[z])===s.dir&&s.atr[z]<1.5*s.ma,'it is not stretched, spiking or against the bigger trend'],['Entry',sg3,'an entry pattern appeared in the last 3 candles'],['Correlation',b===null?null:b*usd===s.dir,'the wider dollar move agrees']];
- s.ok=s.dir?s.ck.filter(q=>q[1]).length:0;s.rt=s.ok/s.ck.filter(q=>q[1]!==null).length;
-}
-function score(){B.forEach(s=>{if(!s.atr)prep(s)});B.forEach(checks);B.sort((a,b)=>verdict(b).go-verdict(a).go||!!b.dir-!!a.dir||b.rt-a.rt||b.ok-a.ok||Math.abs(b.net)-Math.abs(a.net)||b.adx-a.adx)}
-
-function research(s){
- const box=$('res');if(!s.u){box.innerHTML='<p>Tap <b>Check pairs now</b> with your data key. The research needs real price history, so it does not run on samples.</p>';$('rt').textContent='Your research prompts';return}
- $('rt').textContent='Research on '+s.name;
- const rr=+$('rr').value,T=test(s,'pull',rr),all=stat(T),E=edges(s),H=['','Trades','Won','Average'],M=[];
- const good=E.filter(e=>e.v==='Promising');
- M.push(['The Trading Edge Finder',good.length?`Worth more testing: ${good.map(e=>e.n.toLowerCase()).join(', ')}.`:'No idea tested here shows a dependable edge.',tab(['Idea','Times','Worked','Result'],E.map(e=>[e.n,e.c,e.c?pct(e.w):'-',e.v])),'Each idea is measured 10 candles later, before costs. Test a promising one on another year of data.']);
- const g=[['Trending',T.filter(t=>t.adx>25)],['In between',T.filter(t=>t.adx>=20&&t.adx<=25)],['Ranging',T.filter(t=>t.adx<20)],['High volatility',T.filter(t=>t.hot>1.2)],['Low volatility',T.filter(t=>t.hot<.8)]],bg=g.filter(q=>q[1].length>=10).sort((a,b)=>stat(b[1]).a-stat(a[1]).a)[0];
- M.push(['The Market Regime Specialist',(bg?(stat(bg[1]).a>0?`The strategy did best here: ${bg[0].toLowerCase()}.`:'The strategy lost in every condition with enough trades.'):'Not enough trades to compare conditions.')+few(all.n),tab(H,[row('All',T),...g.map(q=>row(...q))]),`Rules: trending is ADX above 25, ranging is below 20. Now: ADX ${s.adxs.at(-1).toFixed(0)}.`]);
- if(s.ses){const N=['Asian','London','London + New York','New York','Quiet hours'],R=N.map(n=>{const r=[],b=[];s.ses.forEach((q,i)=>{if(q!==n)return;r.push(s.k[i][1]-s.k[i][2]);if(i>=20&&i<s.n-5){const U=s.hi20(i),L=s.lo20(i);if(s.c[i]>U)b.push(s.c[i+5]>U);else if(s.c[i]<L)b.push(s.c[i+5]<L)}});return{n,r:avg(r),b}}).filter(q=>q.r),mx=Math.max(...R.map(q=>q.r)),pip=/JPY$/.test(s.name)?.01:.0001;
-  M.push(['The Trading Session Analyst',`Moves most during ${R.find(q=>q.r===mx).n}. The last candle was in ${s.ses.at(-1)}.`,tab(['Session','Pips a candle','Breakouts','Held'],R.map(q=>[q.n,(q.r/pip).toFixed(1),q.b.length,q.b.length?pct(avg(q.b.map(Number))):'-'])),'Held means price was still past the breakout level 5 candles later. London and New York are 8 AM to 5 PM local time, adjusted for daylight saving.'])}
- else M.push(['The Trading Session Analyst','Sessions need shorter candles.','','Choose 15 minutes or 1 hour in Settings, then check again.']);
- const L=T.filter(t=>!t.win),F=[['Ranging market',t=>t.adx<20,'skip when ADX is below 20'],['Against the bigger trend',t=>t.against,'skip when price is on the wrong side of EMA 100'],['Volatility spike',t=>t.hot>1.5,'skip when ATR is 1.5 times normal'],['Failed within 3 candles',t=>t.len<=3,'wait for a confirmation candle'],['Stop hit, then reached target',t=>t.swept,'place the stop past the last swing']].map(([n,f,x])=>({n,x,c:L.filter(f).length,f})).sort((a,b)=>b.c-a.c);
- const pre=T.filter(t=>t.adx>=20&&!t.against&&t.hot<=1.5);
- M.push(['The Failed Setup Investigator',L.length?`Most common sign in ${L.length} losing trades: ${F[0].n.toLowerCase()} (${F[0].c}).`:'No losing trades to study yet.',tab(['Warning sign','Losses','Filter'],F.map(q=>[q.n,q.c,q.x]))+tab(H,[row('Before filters',T),row('After first three types',pre)]).replace('After first three types','With ADX, trend and spike filters'),'One loss can have several signs. The filters are judged on the same data that suggested them, so real results are usually worse.']);
- const X=[['Pullback',T],['Breakout retest',test(s,'retest',rr)],['Confirmation',test(s,'confirm',rr)]],bx=X.filter(q=>q[1].length>=10).sort((a,b)=>stat(b[1]).a-stat(a[1]).a)[0];
- M.push(['The Entry Precision Researcher',bx?(stat(bx[1]).a>0?`${bx[0]} did best on this history.`+few(bx[1].length):'All entry types lost on this history.'):'Not enough trades to compare entries.',tab(H,X.map(q=>row(...q))),'Pullback gets a better price but can catch a reversal. Retest has a clear exit but misses fast moves. Confirmation avoids some traps but enters later.']);
- const O=B.filter(q=>q!==s&&q.u).map(q=>[q,corr(s,q)]).filter(q=>q[1]!==null).sort((a,b)=>Math.abs(b[1])-Math.abs(a[1])),usd=s.name.startsWith('USD')?1:s.name.endsWith('USD')?-1:0;
- const word=(q,r)=>Math.abs(r)<.4?'Weak link':!q.dir||!s.dir?'Mixed':q.dir*Math.sign(r)===s.dir?'Supports':'Contradicts';
- M.push(['The Correlation Analyst',s.bk&&usd&&s.dir?`The dollar basket is ${s.bk>0?'rising':'falling'}, which ${s.bk*usd===s.dir?'supports':'contradicts'} this idea.`:'No dollar basket reading for this pair.',O.length?tab(['Pair','Link','Says'],O.map(([q,r])=>[q.name,r.toFixed(2),word(q,r)])):'<p>Add more pairs in Settings.</p>','+1 moves together, -1 moves opposite. The basket copies DXY weights using your loaded pairs, leaving out this pair and the Swedish krona. It is not DXY itself.']);
- const op=[...box.querySelectorAll('details')].map(d=>d.open);
- box.innerHTML=(s.ck?`<p>${s.dir?`<b>${s.ok} of ${s.ck.filter(q=>q[1]!==null).length} checks pass.</b>`:'<b>No direction, so no idea to check.</b>'} Strategy tested: EMA 20/50 pullback, stop 1.5 ATR, target ${rr} times risk, 1.5 pips cost, ${s.n} candles.</p>`:'')+M.map((m,i)=>`<details ${op.length?op[i]?'open':'':i?'':'open'}><summary>${i+1}. ${m[0]}<span>${esc(m[1])}</span></summary>${m[2]}<p class="soft">${m[3]}</p></details>`).join('');
+function chart(){
+ const x=D.find(z=>z.n===$('csel').value),v=$('svg');if(!x){$('ctitle').textContent='Chart';$('cnote').textContent='The chart appears here after you tap Check now.';v.style.display='none';$('cpick').hidden=true;return}$('cpick').hidden=false;v.style.display='block';
+ const W=v.clientWidth,H=420;if(!W)return;const n=W<560?34:60,k=x.k.slice(-n),d=x.s.dir,e=x.s.close,G='#1fa67a',R='#e5484d',ls=d?[[d>0?'Buy':'Sell',e,'#6b6b6b'],['Stop',e-d*x.s.risk,'#c22f39'],['Target',e+d*x.s.risk*2,'#178a64']]:[['Buy above',x.s.nhi,'#178a64'],['Sell below',x.s.nlo,'#c22f39'],['Now',x.now,'#6b6b6b']];
+ const al=[...k.flatMap(c=>[c[1],c[2]]),...ls.map(l=>l[1])],M=Math.max(...al),m=Math.min(...al),pd=(M-m)*.07,Y=p=>(M+pd-p)/(M-m+2*pd)*H,pw=W-74,w=pw*.7/n,X=i=>w*(i+.5),z=X(n-1);
+ let g='';if(d)for(const[p,c]of[[ls[1][1],R],[ls[2][1],G]])g+=`<rect x="${z}" y="${Math.min(Y(e),Y(p))}" width="${pw-z}" height="${Math.abs(Y(e)-Y(p))}" fill="${c}" opacity=".25"/>`;
+ g+=k.map((c,i)=>{const q=c[3]>=c[0]?G:R,a=Y(Math.max(c[0],c[3])),b=Y(Math.min(c[0],c[3]));return`<path d="M${X(i)} ${Y(c[1])}V${Y(c[2])}" stroke="${q}"/><rect x="${X(i)-w*.36}" y="${a}" width="${w*.72}" height="${Math.max(1.5,b-a)}" fill="${q}"/>`}).join('');
+ const pos=ls.map(l=>({l,y:Y(l[1])})).sort((a,b)=>a.y-b.y);for(let i=1;i<pos.length;i++)if(pos[i].y-pos[i-1].y<24)pos[i].y=pos[i-1].y+24;
+ g+=pos.map(({l,y})=>{const tw=l[0].length*7.6+14;return`<path d="M0 ${Y(l[1])}H${pw}" stroke="${l[2]}" stroke-dasharray="${d?'':'4 4'}"/><rect x="${pw-tw-4}" y="${y-11}" width="${tw}" height="22" rx="3" fill="${l[2]}"/><text x="${pw-tw/2-4}" y="${y+5}" text-anchor="middle" fill="#fff">${l[0]}</text><rect x="${pw}" y="${y-11}" width="74" height="22" fill="${l[2]}"/><text x="${pw+6}" y="${y+5}" fill="#fff">${fx(x.n,l[1])}</text>`}).join('');
+ v.setAttribute('viewBox',`0 0 ${W} ${H}`);v.setAttribute('font-size','13.5');v.innerHTML=g;
+ const s=status(x);$('ctitle').textContent=x.n+': '+s.t;$('cnote').textContent=d?(s.ok?'Red is what you risk. Green is what you aim for. The steps are at the top of the page.':(s.why||'You already have this trade open.')):'Each candle is 4 hours. A close above the green line is a buy signal. A close below the red line is a sell signal.';
 }
 function journal(){
- const out=$('jout'),L=$('trades').value.trim().split(/\r?\n/).filter(Boolean),T=[];let bad=0;
- for(const x of L){const p=x.split(/[,\t;]/).map(y=>y.trim()),r=parseFloat(p[3]),d=new Date(p[0].replace(' ','T'));if(p.length<4||!isFinite(r)||isNaN(d)){bad++;continue}T.push({h:d.getHours(),pair:p[1].toUpperCase(),set:p[2]||'Not named',r,win:r>0,note:p[4]||''})}
- if(!T.length){out.innerHTML='<p>No trades yet. Add one above, and the review starts here.</p>'+(bad?`<p>${bad} lines could not be read.</p>`:'');return}
- const by=f=>Object.entries(T.reduce((a,t)=>((a[f(t)]??=[]).push(t),a),{})).sort((a,b)=>avg(b[1].map(t=>t.r))-avg(a[1].map(t=>t.r))),x=stat(T),A=by(t=>t.set),K=by(t=>{const a=Math.floor(t.h/4)*4;return`${String(a).padStart(2,'0')}:00 to ${String(a+3).padStart(2,'0')}:59`}),N=by(t=>t.note).filter(q=>q[0]&&q[1].length>1&&stat(q[1]).a<0),H=['','Trades','Won','Average'];
- const tip=[];if(A.length>1)tip.push(`Best setup: ${A[0][0]} (${sR(stat(A[0][1]).a)}). Weakest: ${A.at(-1)[0]} (${sR(stat(A.at(-1)[1]).a)}).`);if(K.length>1&&stat(K.at(-1)[1]).a<0)tip.push(`Weakest hours: ${K.at(-1)[0]}.`);if(N.length)tip.push(`Repeated costly note: ${N.at(-1)[0]} (${N.at(-1)[1].length} times).`);if(T.length<30)tip.push(`${T.length} trades is too few to change your rules yet. Aim for 50 or more.`);
- out.innerHTML=`<ul style="padding-left:20px">${tip.map(q=>`<li>${esc(q)}</li>`).join('')}</ul>`+tab(H,[row('All',T),...A.map(q=>row(...q))])+tab(H,K.map(q=>row(...q)))+tab(H,by(t=>t.pair).map(q=>row(...q)))+(bad?`<p class="soft">${bad} lines could not be read.</p>`:'');
+ const T=LOG.filter(t=>t.r!==undefined&&!t.practice),n=T.length,sum=T.reduce((a,t)=>a+t.r,0),a=n?sum/n:0,w=T.filter(t=>t.r>0).length,e=T.filter(t=>t.early).length;let run=0;for(const t of [...T].sort((p,q)=>q.c-p.c)){if(t.r<0)run++;else break}
+ const msg=!n?'No trades yet. Practice trades do not count.':n<20?'Too early to judge. Focus on following the steps exactly.':sum<=-15?'Stop the test. The loss is large, so review before you go on. Do not use real money.':n<50?'Keep going until 50 trades, whatever the result so far.':a<=0?'The rule is not making money for you. Do not use real money.':'Good so far, but 50 trades can still be luck. Keep testing to 200 before you think about real money.';
+ $('score').innerHTML=`<div class="row" style="gap:22px;margin-bottom:12px;flex-wrap:nowrap"><div><div class="big">${n}</div>of 50 trades</div><div><div class="big">${n?Math.round(100*w/n)+'%':'-'}</div>won</div><div><div class="big">${n?(a>0?'+':'')+a.toFixed(2)+'R':'-'}</div>average</div></div><p><b>${msg}</b></p>${n?`<p class="soft">You need to win more than about 35% to cover costs.${run>=4?` You have ${run} losses in a row. In the 10-year test, the longest run was 12.`:''}${e?` You closed ${e} early, which makes the test less clear.`:''}</p>`:''}`;
+ const A=LOG.filter(t=>t.r!==undefined).sort((p,q)=>q.c-p.c);
+ $('hist').innerHTML=A.length?`<table><tr><th>Closed</th><th>Trade</th><th>Result</th></tr>${A.slice(0,60).map(t=>`<tr><td>${new Date(t.c).toLocaleDateString([],{month:'short',day:'numeric'})}</td><td>${t.d>0?'Buy':'Sell'} ${esc(t.n)}${t.practice?' (practice)':''}</td><td>${t.r>0?'+':''}${t.r}R</td></tr>`).join('')}</table>`:'<p class="soft">Finished trades appear here.</p>';
+ const o=LS.get('trades');$('old').hidden=!o;$('oldt').textContent=o||'';
 }
-$('trades').value=LS.get('trades')||'';$('trades').oninput=()=>{LS.set('trades',$('trades').value);journal()};
-$('jadd').onclick=()=>{const r=parseFloat($('jr').value);if(!isFinite(r)||!$('jp').value.trim()){$('jm').textContent='Add a pair and a result in R, such as 2 or -1.';return}
- const d=new Date(),z=x=>String(x).padStart(2,'0'),cl=x=>x.replace(/[,;\t]/g,' ').trim();
- $('trades').value=($('trades').value.trim()+`\n${d.getFullYear()}-${z(d.getMonth()+1)}-${z(d.getDate())} ${z(d.getHours())}:${z(d.getMinutes())}, ${cl($('jp').value)}, ${$('js').value}, ${r}, ${cl($('jn').value)}`).trim();LS.set('trades',$('trades').value);$('jr').value=$('jn').value='';$('jm').textContent='Trade added.';journal()};
-journal();// ---------- MT5 order card ----------
-function verdict(s){
- const x=stat(test(s,'pull',+$('rr').value)),A=s.ck.filter(q=>q[1]!==null),trap=s.ck[3][1],no=[];
- if(!s.dir)no.push('the readings are mixed');else{
- if(s.rt<.7||A.length<4)no.push('too few checks pass');if(!trap)no.push('it is stretched, spiking or against the bigger trend');
- if(x.n<30)no.push('too few past trades to judge');else if(x.a<=0)no.push('the strategy lost money on this pair in the past test')}
- return{go:!no.length,no};
-}
-function usd(q){if(q==='USD')return 1;let b=B.find(x=>x.name===q+'/USD');if(b)return b.c.at(-1);b=B.find(x=>x.name==='USD/'+q);return b?1/b.c.at(-1):null}
-function ticket(s){
- const T=$('tk'),b=$('tb');T.style.setProperty('--k','#45403d');
- if(!s.u||!s.ck){$('th').textContent='Ready when you are';b.innerHTML='<p>Tap Check pairs now to get your numbers.</p>';return}
- const v=verdict(s),best=B.find(x=>verdict(x).go);
- if(!v.go||!s.lines){
-  $('th').textContent='DO NOT TRADE';
-  b.innerHTML=`<p class="tp">${esc(s.name)}</p><p>Reason: ${esc(v.no.join(', and ')||'no clear plan')}.</p>`+(best?`<button id="tgo">Show ${esc(best.name)} instead</button>`:'<p>No pair passes the rules right now. Check again later.</p>');
-  if(best)$('tgo').onclick=()=>{show(best);rank(B.indexOf(best))};return}
- const buy=s.dir>0,[e,st,tg]=s.lines.map(x=>x[1]),d=Math.abs(e-st),r=usd(s.name.slice(4)),bal=+$('tbal').value,W=buy?'BUY':'SELL';
- let lots=.01,loss=null;if(r){lots=Math.max(.01,Math.floor(bal*.01/(d*r*1e5)*100+1e-6)/100);loss=lots*1e5*d*r}
- const rr=+$('rr').value,ny=new Date().toLocaleTimeString('en-GB',{timeZone:'America/New_York',hour:'2-digit',minute:'2-digit'}),news=ny>='08:00'&&ny<'09:00';
- T.style.setProperty('--k',buy?'#0f7552':'#b52a35');
- $('th').textContent=W;
- const R=[['Pair',s.name.replace('/','')],['Volume',lots.toFixed(2)],['Stop: left box (SL)',s.f(st)],['Target: right box (TP)',s.f(tg)]];
- b.innerHTML=`<p class="tp">${esc(s.name)} <span>price expected to go ${buy?'up':'down'}</span></p>`+(news?'<p><b>Wait a little.</b> Big US news often comes out at this hour.</p>':'')+
- `<p style="margin-bottom:6px">Tap a number to copy it into MT5</p><div id="tl">${R.map(x=>`<button data-c="${esc(x[1])}"><span>${x[0]}</span><b>${esc(x[1])}</b><i>Tap to copy</i></button>`).join('')}</div>
- <p class="last">Then tap <b>${buy?'BUY':'SELL'} BY MARKET</b> in MT5</p>
- <p>Only if the MT5 price is between <b>${s.f(e-d*.25)}</b> and <b>${s.f(e+d*.25)}</b>.${loss===null?'':` You could lose about $${loss.toFixed(2)} or gain about $${(loss*rr).toFixed(2)}.${loss>bal*.0105?' This is more than 1% of your balance.':''}`}</p>
- <div class="row"><b>Trade closed?</b><button data-r="${rr}">Hit target</button><button data-r="-1">Hit stop</button><span id="tm" role="status"></span></div>`;
- b.querySelectorAll('[data-c]').forEach(q=>q.onclick=async()=>{const n=q.querySelector('i');try{await navigator.clipboard.writeText(q.dataset.c);n.textContent='Copied';q.classList.add('ok')}catch{n.textContent='Could not copy. Type it.'}setTimeout(()=>{n.textContent='Tap to copy';q.classList.remove('ok')},2000)});
- b.querySelectorAll('[data-r]').forEach(q=>q.onclick=()=>{const D=new Date(),z=x=>String(x).padStart(2,'0');$('trades').value=($('trades').value.trim()+`\n${D.getFullYear()}-${z(D.getMonth()+1)}-${z(D.getDate())} ${z(D.getHours())}:${z(D.getMinutes())}, ${s.name}, Pullback, ${q.dataset.r}, site card`).trim();LS.set('trades',$('trades').value);journal();b.querySelectorAll('[data-r]').forEach(w=>w.disabled=true);$('tm').textContent='Saved.'});
-}
-$('tcheck').onclick=()=>check();
-setInterval(()=>{if(B.length&&Date.now()-last>18e5)$('tmsg').textContent='These numbers are old. Check pairs again before trading.'},2e4);
-$('tbal').value=LS.get('bal')||'1000';$('tbal').onchange=()=>{LS.set('bal',$('tbal').value);if(S)ticket(S)};
-
-hook=s=>{research(s);ticket(s)};research({});
-
-const low=a=>a.map(r=>r[0].replace(/^[A-Z](?=[a-z])/,c=>c.toLowerCase())).join(', ');
-function pick(){
- const rr=+$('rr').value,m=s=>stat(test(s,'pull',rr)),t=B[0],{go,no}=verdict(t);
- return `<div class="pick" style="--p:${go?(t.dir>0?'#0f7552':'#c22f39'):'#55504d'}"><b>8. The Best Pair Selector</b><strong>${go?`Practise ${esc(t.name)}: ${t.dir>0?'buy':'sell'} idea`:'Wait'}</strong>${go?`It leads the list and clears every rule: at least 70% of checks, no trap warning, and a positive past test.`:`${esc(t.name)} leads the list, but ${no.join(', and ')}.`}</div>`+tab(['Top pairs','Lean','Checks','Past average'],B.slice(0,3).map(s=>{const y=m(s);return[s.name,s.dir>0?'Buy':s.dir<0?'Sell':'Mixed',s.dir?s.ok+' of '+s.ck.filter(q=>q[1]!==null).length:'-',y.n?sR(y.a)+' ('+y.n+')':'-']}))+'<p class="soft">Past average is per trade, with the number of past trades in brackets. A demo suggestion only, not financial advice.</p>';
-}
-function explain(){
- const t=B[0],w=$('why');
- if(!t.dir){$('bt').textContent='No clear pair right now';w.innerHTML='<div class="pick"><b>8. The Best Pair Selector</b><strong>Wait</strong>Every pair has mixed readings, so there is no best pair now. Check again later.</div>';return}
- const side=t.dir>0?'bullish':'bearish',yes=t.R.filter(r=>r[1]===t.dir),no=t.R.filter(r=>r[1]===-t.dir),mid=t.R.filter(r=>!r[1]);
- $('bt').textContent=`${t.name} ranks first: ${side}`;
- const A=t.ck.filter(q=>q[1]!==null),Y=A.filter(q=>q[1]),X=A.filter(q=>!q[1]),L=[`<b>Why it ranks first:</b> it passes ${Y.length} of ${A.length} research checks${Y.length?': '+Y.map(q=>q[2]).join('; '):''}.`,...(X.length?[`<b>Checks it fails:</b> ${X.map(q=>q[0].toLowerCase()).join(', ')}.`]:[]),
- `<b>Chart readings:</b> ${yes.length} of 10 readings are ${side}.`,
- `<b>In simple words:</b> price has been ${t.dir>0?'climbing, so buyers look stronger':'falling, so sellers look stronger'} on this timeframe.`,
- `<b>Trend strength:</b> ADX is ${t.adx.toFixed(0)}, ${t.adx>25?'which points to a real trend':t.adx<20?'which is weak, so price may just be moving sideways':'which is moderate'}.`];
- if(no.length)L.push(`<b>Against it:</b> ${low(no)}.`);else if(mid.length)L.push(`<b>Undecided:</b> ${low(mid)}.`);
- if(t.dir>0&&t.rsi>70||t.dir<0&&t.rsi<30)L.push(`<b>Careful:</b> RSI is ${t.rsi.toFixed(0)}, so the move is stretched and could snap back.`);
- const c=t.name.split('/'),same=B.slice(1).filter(x=>x.dir&&x.name.split('/').some(y=>c.includes(y))).map(x=>x.name).slice(0,3);
- if(same.length)L.push(`<b>Linked pairs:</b> ${same.join(', ')} share a currency with it. Trading them together can be one bet repeated.`);
- w.innerHTML=pick()+'<ul style="padding-left:20px;margin:0">'+L.map(x=>`<li>${x.replace(/&(?!#)/g,'&amp;')}</li>`).join('')+'</ul>';
-}
-function rank(n){
- $('rank').innerHTML=B.map((x,i)=>`<button data-i="${i}" class="${i===n?'on':''}" style="--c:${C[x.dir+1]};--w:${Math.max(3,100*x.ok/6)}%"><span>${i+1}</span><b>${esc(x.name)}</b><i></i><span>${x.dir?(x.dir>0?'Bullish ':'Bearish ')+x.ok+'/'+x.ck.filter(q=>q[1]!==null).length:'Mixed'}</span></button>`).join('');
- document.querySelectorAll('#rank button').forEach(b=>b.onclick=()=>{const i=+b.dataset.i;show(B[i]);rank(i);$('tk').scrollIntoView()});
-}
+function draw(){card();openbox();list();journal();if(!$('p-chart').hidden)chart()}
+function page(p){for(const q of['trade','chart','journal','guide'])$('p-'+q).hidden=(q==='guide')!==(p==='guide');document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-current',b.dataset.p===p));scrollTo(0,0);if(p==='trade')draw()}
 async function check(){
- const say=t=>$('bmsg').textContent=$('tmsg').textContent=t,key=$('key1').value.trim(),ps=[...new Set($('pairs').value.toUpperCase().split(/[,\s]+/).filter(x=>/^[A-Z]{3,5}\/[A-Z]{3}$/.test(x)))].slice(0,8);
- if(run)return;
- if(!key){$('setup').open=true;$('key1').focus();return say('Add your free Twelve Data key first.')}
- if(!ps.length)return say('Choose at least one pair in Settings.');
- const wait=Math.ceil((61e3-(Date.now()-last))/1e3);if(wait>0)return say(`The free plan needs a short break. Try again in ${wait} seconds.`);
- run=1;say('Checking pairs.');last=Date.now();
- try{
-  const u='https://api.twelvedata.com/time_series?'+new URLSearchParams({symbol:ps.join(','),interval:$('tf').value,outputsize:2500,timezone:'UTC',apikey:key});
-  let j;try{j=await(await fetch(u)).json()}catch{throw Error('Could not reach the price service. Check your internet and try again.')}
-  if(j.status==='error'&&j.code)throw Error(j.code===401?'That key was not accepted. Check it in Settings.':j.code===429?'The free limit is used up for now. Try again later.':'The price service could not answer. Check your pairs in Settings.');
-  if(Array.isArray(j.values))j={[ps[0]]:j};
-  const out=[],bad=[];let when='';
-  for(const p of ps){try{const v=j[p].values.slice(1).reverse(),k=v.map(x=>[x.open,x.high,x.low,x.close].map(Number));if(k.length<120||k.flat().some(x=>!(x>0)))throw 0;const s=calc(k,p);s.u=v.map(x=>Date.parse(x.datetime.replace(' ','T')+(x.datetime.length>10?'Z':'T00:00Z')));s.tf=$('tf').value;s.t=s.u.map((u,i)=>{if(s.tf==='1day')return v[i].datetime.slice(0,10);const d=new Date(u),z=x=>String(x).padStart(2,'0');return`${d.getFullYear()}-${z(d.getMonth()+1)}-${z(d.getDate())} ${z(d.getHours())}:${z(d.getMinutes())}`});s.net=s.R.reduce((a,r)=>a+r[1],0);s.dir=Math.abs(s.net)<2?0:Math.sign(s.net);out.push(s)}catch{bad.push(p)}}
-  if(!out.length)throw Error('No usable prices came back. Check your pairs in Settings.');
-  B=out;score();
-  explain();rank(0);show(B[0]);$('setup').open=false;
-  const day=new Date().getUTCDay();
-  say(`Checked at ${new Date().toLocaleTimeString([],{hour:'numeric',minute:'2-digit'})}.${bad.length?' No data for '+bad.join(', ')+'.':''}${day===6||day===0?' Forex is mostly closed at weekends, so prices may be old.':''}`);
- }catch(e){say(e.message)}
- run=0;
+ const say=t=>{if($('msg'))$('msg').textContent=t};if(busy)return;const key=LS.get('key1');if(!key)return;
+ const wait=Math.ceil((61e3-(Date.now()-last))/1e3);if(wait>0)return say(`Please wait ${wait} seconds. The free plan has a limit.`);
+ busy=1;last=Date.now();say('Checking 8 pairs.');let err='';
+ try{let j;try{j=await(await fetch('https://api.twelvedata.com/time_series?'+new URLSearchParams({symbol:PAIRS.join(','),interval:'4h',outputsize:300,timezone:'UTC',apikey:key}))).json()}catch{throw Error('Could not reach the price service. Check your internet and try again.')}
+  if(j.status==='error')throw Error(j.code===401?'That key was not accepted. Fix it in the Guide tab.':j.code===429?'The free limit is used up. Try again in a few minutes.':'The price service could not answer. Try again later.');
+  const out=[],bad=[];
+  for(const n of PAIRS){try{const raw=j[n].values.map(v=>({u:Date.parse(v.datetime.replace(' ','T')+'Z'),o:+v.open,h:+v.high,l:+v.low,c:+v.close})).reverse();if(raw.length<100||raw.some(v=>!(v.c>0&&v.u)))throw 0;
+   const fin=raw.filter(v=>v.u+H4<=Date.now()),k=fin.map(v=>[v.o,v.h,v.l,v.c]),L=raw[raw.length-1];out.push({n,raw,k,now:L.c,next:L.u+H4<=Date.now()?L.u+2*H4:L.u+H4,s:signal(k)})}catch{bad.push(n)}}
+  if(!out.length)throw Error('No prices came back. Try again later.');
+  D=out;const c=$('csel').value;$('csel').innerHTML=D.map(x=>`<option>${x.n}</option>`).join('');if(c&&D.some(x=>x.n===c))$('csel').value=c;mode=null;
+  $('stamp').textContent=`Checked ${clock(Date.now())}.${bad.length?' No data for '+bad.join(', ')+'.':''}`;
+ }catch(e){err=e.message}
+ busy=0;draw();if(err&&$('msg'))$('msg').textContent=err;else if(pick){$('csel').value=pick.n;chart()}
 }
-$('check').onclick=check;
-$('auto').onchange=()=>{LS.set('auto',$('auto').checked?'1':'0');if($('auto').checked&&Date.now()-last>9e5)check()};
-setInterval(()=>{if($('auto').checked&&!document.hidden&&Date.now()-last>=9e5)check()},2e4);
-if($('key1').value)check();
-const ro=new ResizeObserver(draw);ro.observe($('chart'));
-}</script>
-
-</body></html>
+$('key1').value=LS.get('key1')||'';$('bal2').value=LS.get('bal')||'1000';
+$('key1').onchange=()=>{LS.set('key1',$('key1').value.trim());last=0};$('bal2').onchange=()=>LS.set('bal',balance());
+$('csel').onchange=chart;document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>page(b.dataset.p));
+$('bcopy').onclick=async()=>{const t=JSON.stringify(LOG);try{await navigator.clipboard.writeText(t);$('bmsg').textContent='Copied. Paste it somewhere safe.'}catch{$('btext').hidden=false;$('btext').value=t;$('bmsg').textContent='Copy the text below.'}};
+$('brest').onclick=()=>{const b=$('btext');if(b.hidden||!b.value.trim()){b.hidden=false;b.focus();$('bmsg').textContent='Paste your backup, then tap Restore again.';return}
+ try{const a=JSON.parse(b.value);if(!Array.isArray(a)||a.some(t=>!/^[A-Z]{3}\/[A-Z]{3}$/.test(t.n)||![t.id,t.d,t.e,t.st,t.tg,t.o].every(Number.isFinite)||t.r!==undefined&&!Number.isFinite(t.r)))throw 0;const m=new Map([...LOG,...a].map(t=>[t.id,t]));LOG=[...m.values()];save();b.value='';b.hidden=true;$('bmsg').textContent='Restored.';draw()}catch{$('bmsg').textContent='That is not a valid backup.'}};
+const ro=new ResizeObserver(()=>{if(!$('p-chart').hidden)chart()});ro.observe($('svg'));
+page('trade');if(LS.get('key1'))check();
+setInterval(()=>{if(document.hidden||busy||!D.length||mode)return;if(Date.now()>nextCheckRaw()+12e4&&Date.now()-last>9e5&&!/closed/.test(blocks()))check()},3e4);
+}</script></body></html>
