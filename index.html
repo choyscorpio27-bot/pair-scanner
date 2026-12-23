@@ -48,13 +48,13 @@ select option{color:#111;background:#fff}
 <details id="setup"><summary>Settings and data key</summary><div class="set">
 <label>Twelve Data key<input id="key1" type="password" autocomplete="off"></label>
 <label>Timeframe<select id="tf" style="width:100%"><option value="15min">15 minutes</option><option value="1h" selected>1 hour</option><option value="4h">4 hours</option><option value="1day">1 day</option></select></label>
-<label style="grid-column:1/-1">Pairs, up to 8<input id="pairs" value="EUR/USD, GBP/USD, USD/JPY, AUD/USD, USD/CAD, USD/CHF, NZD/USD, EUR/JPY"></label></div>
+<div style="grid-column:1/-1"><label for="padd">Add a pair, up to 8</label><select id="padd" style="width:100%"></select><div class="row" id="chips" style="margin-top:10px"></div><p class="soft" style="margin:8px 0 0">Tap a pair to remove it.</p></div><input type="hidden" id="pairs" value="EUR/USD, GBP/USD, USD/JPY, AUD/USD, USD/CAD, USD/CHF, NZD/USD, EUR/JPY"></div>
 <p class="soft">Get a free key at <a href="https://twelvedata.com/register" style="color:inherit">twelvedata.com/register</a>. It is saved only in this browser and sent only to Twelve Data. Never type it into the website's code.</p></details>
 </div></section>
 <style>.pick{background:var(--p,#55504d);color:#fff;padding:16px 18px;border-radius:4px;margin-bottom:12px}.pick b,.pick strong{display:block}.pick b{font-size:14px;font-weight:600}.pick strong{font-size:28px;line-height:1.15;margin:4px 0 6px}#rs{background:var(--bg)}#res details,#jr0{border-top:1px solid var(--line);padding:4px 0}#res summary{font-size:18px}#res summary span{display:block;font-size:16px;font-weight:400;color:var(--soft);padding-bottom:8px}table{width:100%;border-collapse:collapse;margin:6px 0 14px;font-size:15px}th,td{text-align:left;padding:7px 8px 7px 0;border-top:1px solid var(--line);vertical-align:top}tr:first-child th{border-top:0;font-size:14px;color:var(--soft);font-weight:600}.jf{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:10px 0}@media(max-width:640px){.jf{grid-template-columns:1fr 1fr}table{font-size:14px}}</style>
 <section class="band" id="rs"><div class="in"><h2 id="rt">Your research prompts</h2><div id="res"></div>
 <details id="jr0" open><summary style="font-size:18px">7. The Trading Journal Intelligence Analyst</summary>
-<div class="jf"><label>Pair<input id="jp" placeholder="EUR/USD"></label><label>Setup<select id="js" style="width:100%"><option>Pullback</option><option>Breakout retest</option><option>Confirmation</option><option>Other</option></select></label><label>Result in R<input id="jr" inputmode="text" placeholder="2 or -1"></label><label>Note<input id="jn" placeholder="late entry"></label></div>
+<div class="jf"><label>Pair<select id="jp" style="width:100%"></select></label><label>Setup<select id="js" style="width:100%"><option>Pullback</option><option>Breakout retest</option><option>Confirmation</option><option>Other</option></select></label><label>Result in R<input id="jr" inputmode="text" placeholder="2 or -1"></label><label>Note<input id="jn" placeholder="late entry"></label></div>
 <div class="row"><button id="jadd">Add trade</button><span id="jm" role="status"></span></div>
 <p class="soft" style="margin-top:8px">R is your result divided by what you risked. Lost the full risk: -1. Made double: 2.</p>
 <div id="jout"></div>
@@ -193,6 +193,18 @@ demo(-1);
 
 /*R*/const LS={get:k=>{try{return localStorage.getItem('pls-'+k)}catch{return null}},set:(k,v)=>{try{localStorage.setItem('pls-'+k,v)}catch{}}};
 for(const i of['key1','tf','pairs']){const v=LS.get(i);if(v)$(i).value=v;$(i).addEventListener('change',()=>LS.set(i,$(i).value.trim()))}
+const ALL={'Dollar pairs':['EUR/USD','GBP/USD','USD/JPY','AUD/USD','USD/CAD','USD/CHF','NZD/USD'],'Euro pairs':['EUR/JPY','EUR/GBP','EUR/AUD','EUR/CAD','EUR/CHF','EUR/NZD'],'Pound pairs':['GBP/JPY','GBP/AUD','GBP/CAD','GBP/CHF','GBP/NZD'],'Other pairs':['AUD/JPY','CAD/JPY','CHF/JPY','NZD/JPY','AUD/CAD','AUD/NZD','AUD/CHF','NZD/CAD','CAD/CHF']};
+const mine=()=>[...new Set($('pairs').value.toUpperCase().split(/[,\s]+/).filter(x=>/^[A-Z]{3}\/[A-Z]{3}$/.test(x)))].slice(0,8);
+const groups=no=>Object.entries(ALL).map(([g,a])=>`<optgroup label="${g}">${a.filter(p=>!no.includes(p)).map(p=>`<option>${p}</option>`).join('')}</optgroup>`).join('');
+function pairs(a,say){
+ $('pairs').value=a.join(', ');LS.set('pairs',$('pairs').value);
+ $('padd').innerHTML=`<option value="">${a.length>=8?'8 chosen. Remove one to add another':'Choose a pair'}</option>`+groups(a);$('padd').disabled=a.length>=8;
+ $('chips').innerHTML=a.map(p=>`<button data-p="${esc(p)}" aria-label="Remove ${esc(p)}">${esc(p)} \u00d7</button>`).join('');
+ document.querySelectorAll('#chips button').forEach(b=>b.onclick=()=>pairs(mine().filter(p=>p!==b.dataset.p),1));
+ if(say)$('bmsg').textContent=a.length?'List changed. Tap Check pairs now to update.':'Choose at least one pair.';
+}
+$('padd').onchange=()=>{const v=$('padd').value;if(v)pairs([...mine(),v],1)};
+$('jp').innerHTML=groups([]);pairs(mine());
 $('auto').checked=LS.get('auto')==='1';if(!$('key1').value)$('setup').open=true;
 let last=0,run=0,B=[];
 // ---------- Research: the seven prompts, calculated from price history ----------
@@ -330,7 +342,7 @@ async function check(){
  const say=t=>$('bmsg').textContent=t,key=$('key1').value.trim(),ps=[...new Set($('pairs').value.toUpperCase().split(/[,\s]+/).filter(x=>/^[A-Z]{3,5}\/[A-Z]{3}$/.test(x)))].slice(0,8);
  if(run)return;
  if(!key){$('setup').open=true;$('key1').focus();return say('Add your free Twelve Data key first.')}
- if(!ps.length)return say('Add at least one pair, written like EUR/USD.');
+ if(!ps.length)return say('Choose at least one pair in Settings.');
  const wait=Math.ceil((61e3-(Date.now()-last))/1e3);if(wait>0)return say(`The free plan needs a short break. Try again in ${wait} seconds.`);
  run=1;say('Checking pairs.');last=Date.now();
  try{
