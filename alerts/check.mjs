@@ -61,7 +61,7 @@ if(good){st.fail=0}else if(bad&&bad.code!==429)st.fail++;
 const key=bad&&bad.code===401,broken=key||st.fail>=36,was=st.good;
 if(good)st.good=1;else if(broken)st.good=0;
 const FIX=`GitHub could not get prices, so no alerts can be sent.\n\n${key?'The Twelve Data key was not accepted. ':''}To fix it, open https://github.com/${REPO}/settings/secrets/actions, tap the pencil next to **TWELVE_DATA_KEY**, paste the right key and save.`;
-const ON=`Your trade alerts are working. You do not need to do anything else.\n\n- You get an email like this one when there is a forex swing trade or a crypto trade. Fast trades are only on the site.\n- Forex is checked after each 4-hour candle, and crypto after 8 AM Manila time.\n- No email means no trade. Expect quiet days, and sometimes quiet weeks.\n- Always open ${SITE} before you trade. If it says WAIT, do not trade.`;
+const ON=`Your trade alerts are working. You do not need to do anything else.\n\n- You get an email like this one when there is a forex swing trade or a crypto trade. Scalper and day trader signals are only on the site.\n- Forex is checked after each 4-hour candle, and crypto after 8 AM Manila time.\n- No email means no trade. Expect quiet days, and sometimes quiet weeks.\n- Always open ${SITE} before you trade. If it says WAIT, do not trade.`;
 const text=()=>`${st.good?ON:FIX}\n\n**Last check:** ${S.clock(st.run)}, Manila time\n**Forex:** ${st.note.fx||'not checked yet'}\n**Crypto:** ${st.note.cx||'not checked yet'}${FOOT}\n\n<!--state:${JSON.stringify(st)}-->`;
 if(st.good===null){console.log('No result yet. Trying again on the next run.');process.exit(0)}
 if(good||bad)st.run=t0;else if(t0-st.run>3*36e5)st.run=t0;
