@@ -26,13 +26,13 @@ table{width:100%;border-collapse:collapse;font-size:15px}td,th{text-align:left;p
 .pr{display:grid;grid-template-columns:88px minmax(0,1fr) auto;gap:10px;width:100%;text-align:left;border:0;border-top:1px solid var(--line);border-radius:0;padding:12px 0;align-items:center;font-weight:400}
 .bar{height:10px;background:var(--tile);position:relative}.bar i{position:absolute;top:-3px;width:4px;height:16px;background:var(--ink)}
 .tr{background:var(--tile);border-radius:8px;padding:14px;margin-bottom:12px}
-#cbox{background:#161616;color:#eee}#csel option{color:#111;background:#fff}#svg{width:100%;height:420px;display:block}
+#cbox{background:#161616;color:#eee}#tfs{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;margin-bottom:12px}#tfs button{padding:0;font-size:15px;border-color:#666}#tfs [aria-pressed=true]{background:#fff;color:#141211;border-color:#fff}#csel option{color:#111;background:#fff}#svg{width:100%;height:420px;display:block}
 .big{font:800 42px/1 "Sofia Sans Condensed","Arial Narrow",sans-serif}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head><body>
 <main>
 <section id="p-trade"><div id="card"><div class="in" id="cardin"></div></div>
-<div id="p-chart"><div id="cbox"><div class="in"><h2 id="ctitle">Chart</h2><label class="row" id="cpick" style="margin-bottom:12px">Show pair <select id="csel" style="flex:1"></select></label><svg id="svg" role="img" aria-label="Candlestick chart"></svg><p id="cnote" style="font-size:15px;color:#bbb;margin:10px 0 0"></p></div></div></div>
+<div id="p-chart"><div id="cbox"><div class="in"><h2 id="ctitle">Chart</h2><label class="row" id="cpick" style="margin-bottom:12px">Show pair <select id="csel" style="flex:1"></select></label><div id="tfs" role="group" aria-label="Chart timeframe"></div><svg id="svg" role="img" aria-label="Candlestick chart"></svg><p id="cnote" style="font-size:15px;color:#bbb;margin:10px 0 0"></p></div></div></div>
 <div class="in"><div id="openbox"></div><h2>All pairs</h2><div id="list"></div><p class="soft" id="stamp" role="status"></p></div></section>
 
 <section id="p-journal"><div class="in"><h2>Your demo test</h2><div id="score"></div><h3>Closed trades</h3><div id="hist"></div>
@@ -46,6 +46,7 @@ table{width:100%;border-collapse:collapse;font-size:15px}td,th{text-align:left;p
 <h2 style="margin-top:30px">How to use this</h2>
 <ol style="padding-left:22px"><li>Open the site around the check time shown on the Trade page.</li><li>If it says WAIT, close it. Nothing to do.</li><li>If it says BUY or SELL, copy the steps into MT5 in order.</li><li>Tap <b>I placed this trade</b>, then leave the trade alone. It usually takes a few days.</li><li>When it closes, tap how it ended.</li></ol>
 
+<p class="soft">The chart buttons go from M1 (1 minute) to D1 (1 day). They only change the picture, not the signal. Short timeframes jump around a lot, so do not trade from them.</p>
 <h2 style="margin-top:30px">The rule</h2>
 <p><b>Buy</b> when a 4-hour candle closes above the highest price of the 20 candles before it. <b>Sell</b> when it closes below the lowest. The stop is twice the average candle size (ATR 14). The target is twice the stop distance.</p>
 <h3>Safety limits</h3>
@@ -127,6 +128,21 @@ function wire(root,x,d,q,practice){
  $('placed').onclick=()=>{LOG.push({id:Date.now(),n:x.n,d,e:q.e,st:q.st,tg:q.tg,lots:q.lots,o:Date.now(),...(practice?{practice:1}:{})});save();mode=null;draw();$('openbox').scrollIntoView()};
 }
 let mode=null;
+let used=[],tf='H4',seq=0,cd=0;const TF={M1:['1min',6e4],M5:['5min',3e5],M15:['15min',9e5],M30:['30min',18e5],H1:['1h',36e5],H4:['4h',H4],D1:['1day',864e5]},CC={};
+const need=n=>{const t=Date.now();used=used.filter(u=>t-u<61e3).sort((a,b)=>a-b);const k=used.length+n-8;return k>0?used[k-1]+61e3-t:0};
+const spend=n=>{for(let i=0;i<n;i++)used.push(Date.now())};
+const utc=d=>Date.parse(d.length>10?d.replace(' ','T')+'Z':d+'T00:00Z');
+async function loadTf(){
+ clearTimeout(cd);const n=$('csel').value,t=tf,id=++seq,key=LS.get('key1'),c=CC[n+t];if(t==='H4'||!n||!key)return;
+ if(c&&Date.now()-c.at<Math.min(TF[t][1],3e5))return;
+ const w=need(1);if(w>0){$('cnote').textContent=`Loading ${t} in ${Math.ceil(w/1e3)} seconds. The free plan allows 8 price checks a minute.`;cd=setTimeout(loadTf,Math.min(w,1000));return}
+ spend(1);$('cnote').textContent=`Loading ${t}.`;let err='';
+ try{const j=await(await fetch('https://api.twelvedata.com/time_series?'+new URLSearchParams({symbol:n,interval:TF[t][0],outputsize:80,timezone:'UTC',apikey:key}))).json();
+  if(j.status==='error'||!Array.isArray(j.values))throw Error(j.code===429?'The free limit is used up. Try again in a minute.':'Could not load this timeframe. Try again.');
+  const k=j.values.map(v=>[+v.open,+v.high,+v.low,+v.close,utc(v.datetime)]).reverse();if(k.length<5||k.some(v=>!(v[3]>0&&v[4])))throw Error('No prices came back for this timeframe.');CC[n+t]={k,at:Date.now()}}
+ catch(e){err=e instanceof TypeError||e instanceof SyntaxError?'Could not reach the price service. Try again.':e.message}
+ if(id!==seq)return;chart(1);if(err)$('cnote').textContent=err;
+}
 function card(){
  const C=$('card'),I=$('cardin');C.style.removeProperty('--k');
  if(!LS.get('key1')){I.innerHTML='<h1>Set up first</h1><p class="sub">Paste your free Twelve Data key to get live prices.</p><input id="k0" type="password" autocomplete="off" aria-label="Twelve Data key" style="margin-bottom:10px"><button class="white" id="kgo">Save and check</button><p style="margin-top:12px">No key yet? Get one at <a href="https://twelvedata.com/register" style="color:#fff">twelvedata.com/register</a>.</p><p id="msg" role="status"></p>';
@@ -163,17 +179,30 @@ function list(){
   return`<button class="pr" data-n="${esc(x.n)}"><b>${esc(x.n)}</b><span><span class="bar" style="display:block"><i style="left:calc(${p}% - 2px)"></i></span><span class="soft">${esc(s.why||(x.s.dir?'':up<dn?`${Math.max(0,up).toFixed(0)} pips below its high`:`${Math.max(0,dn).toFixed(0)} pips above its low`))}</span></span><b style="color:${s.ok?(x.s.dir>0?'light-dark(#0f7552,#4cc79a)':'light-dark(#b52a35,#ff7f88)'):'inherit'}">${esc(s.t)}</b></button>`}).join('')+'<p class="soft" style="margin-top:8px">The mark shows where the price sits between its 20-candle low and high. A close outside is a signal. Tap a pair for its chart.</p>':'<p class="soft">Pairs appear here after the first check.</p>';
  $('list').querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>{$('csel').value=b.dataset.n;chart();$('p-chart').scrollIntoView()});
 }
-function chart(){
- const x=D.find(z=>z.n===$('csel').value),v=$('svg');if(!x){$('ctitle').textContent='Chart';$('cnote').textContent='The chart appears here after you tap Check now.';v.style.display='none';$('cpick').hidden=true;return}$('cpick').hidden=false;v.style.display='block';
- const W=v.clientWidth,H=420;if(!W)return;const n=W<560?34:60,k=x.k.slice(-n),d=x.s.dir,e=x.s.close,G='#1fa67a',R='#e5484d',ls=d?[[d>0?'Buy':'Sell',e,'#6b6b6b'],['Stop',e-d*x.s.risk,'#c22f39'],['Target',e+d*x.s.risk*2,'#178a64']]:[['Buy above',x.s.nhi,'#178a64'],['Sell below',x.s.nlo,'#c22f39'],['Now',x.now,'#6b6b6b']];
- const al=[...k.flatMap(c=>[c[1],c[2]]),...ls.map(l=>l[1])],M=Math.max(...al),m=Math.min(...al),pd=(M-m)*.07,Y=p=>(M+pd-p)/(M-m+2*pd)*H,pw=W-74,w=pw*.7/n,X=i=>w*(i+.5),z=X(n-1);
- let g='';if(d)for(const[p,c]of[[ls[1][1],R],[ls[2][1],G]])g+=`<rect x="${z}" y="${Math.min(Y(e),Y(p))}" width="${pw-z}" height="${Math.abs(Y(e)-Y(p))}" fill="${c}" opacity=".25"/>`;
+function chart(noload){
+ const x=D.find(z=>z.n===$('csel').value),v=$('svg');
+ $('tfs').hidden=!x;$('tfs').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===tf));
+ if(!x){$('ctitle').textContent='Chart';$('cnote').textContent='The chart appears here after you tap Check now.';v.style.display='none';$('cpick').hidden=true;return}$('cpick').hidden=false;v.style.display='block';
+ const W=v.clientWidth,H=420,F=396;if(!W)return;const main=tf==='H4',cc=CC[x.n+tf],s=status(x);
+ $('ctitle').textContent=x.n+(main?': '+s.t:' '+tf);
+ if(!main&&!cc){v.setAttribute('viewBox',`0 0 ${W} ${H}`);v.innerHTML='';if(noload!==1)loadTf();return}
+ const n=W<560?34:60,all=main?x.raw.filter(c=>c.u+H4<=Date.now()).map(c=>[c.o,c.h,c.l,c.c,c.u]):cc.k,k=all.slice(-n),d=x.s.dir,e=x.s.close,G='#1fa67a',R='#e5484d',now=main?x.now:k[k.length-1][3];
+ const plan=d?[[d>0?'Buy':'Sell',e,'#6b6b6b'],['Stop',e-d*x.s.risk,'#c22f39'],['Target',e+d*x.s.risk*2,'#178a64']]:[['Buy above',x.s.nhi,'#178a64'],['Sell below',x.s.nlo,'#c22f39']];
+ const hi0=Math.max(...k.map(c=>c[1])),lo0=Math.min(...k.map(c=>c[2])),nowL=['Now',now,'#6b6b6b'];
+ const ls=main?(d?plan:[...plan,nowL]):[...plan.filter(l=>l[1]<=hi0&&l[1]>=lo0),nowL];
+ const al=[hi0,lo0,...ls.map(l=>l[1])],M=Math.max(...al),m=Math.min(...al),pd=(M-m)*.07||1e-5,Y=p=>(M+pd-p)/(M-m+2*pd)*F,pw=W-74,w=pw*(main?.7:.76)/n,X=i=>w*(i+.5),z=X(k.length-1);
+ let g='';if(main&&d)for(const[p,c]of[[plan[1][1],R],[plan[2][1],G]])g+=`<rect x="${z}" y="${Math.min(Y(e),Y(p))}" width="${pw-z}" height="${Math.abs(Y(e)-Y(p))}" fill="${c}" opacity=".25"/>`;
  g+=k.map((c,i)=>{const q=c[3]>=c[0]?G:R,a=Y(Math.max(c[0],c[3])),b=Y(Math.min(c[0],c[3]));return`<path d="M${X(i)} ${Y(c[1])}V${Y(c[2])}" stroke="${q}"/><rect x="${X(i)-w*.36}" y="${a}" width="${w*.72}" height="${Math.max(1.5,b-a)}" fill="${q}"/>`}).join('');
+ for(const i of[Math.floor(n*.24),Math.floor(n*.76)])if(k[i]){const t=new Date(k[i][4]);g+=`<text x="${X(i)}" y="${H-6}" text-anchor="middle" fill="#aaa">${esc(tf==='D1'?t.toLocaleDateString([],{month:'short',day:'numeric',timeZone:'UTC'}):main||tf==='H1'?t.toLocaleString([],{month:'short',day:'numeric',hour:'numeric'}):t.toLocaleTimeString([],{hour:'numeric',minute:'2-digit'}))}</text>`}
  const pos=ls.map(l=>({l,y:Y(l[1])})).sort((a,b)=>a.y-b.y);for(let i=1;i<pos.length;i++)if(pos[i].y-pos[i-1].y<24)pos[i].y=pos[i-1].y+24;
- g+=pos.map(({l,y})=>{const tw=l[0].length*7.6+14;return`<path d="M0 ${Y(l[1])}H${pw}" stroke="${l[2]}" stroke-dasharray="${d?'':'4 4'}"/><rect x="${pw-tw-4}" y="${y-11}" width="${tw}" height="22" rx="3" fill="${l[2]}"/><text x="${pw-tw/2-4}" y="${y+5}" text-anchor="middle" fill="#fff">${l[0]}</text><rect x="${pw}" y="${y-11}" width="74" height="22" fill="${l[2]}"/><text x="${pw+6}" y="${y+5}" fill="#fff">${fx(x.n,l[1])}</text>`}).join('');
+ const ov=pos[pos.length-1].y-(F-11);if(ov>0){pos[pos.length-1].y-=ov;for(let i=pos.length-2;i>=0;i--)pos[i].y=Math.min(pos[i].y,pos[i+1].y-24)}
+ g+=pos.map(({l,y})=>{const tw=l[0].length*7.6+14;return`<path d="M0 ${Y(l[1])}H${pw}" stroke="${l[2]}" stroke-dasharray="${main&&d?'':'4 4'}"/><rect x="${pw-tw-4}" y="${y-11}" width="${tw}" height="22" rx="3" fill="${l[2]}"/><text x="${pw-tw/2-4}" y="${y+5}" text-anchor="middle" fill="#fff">${l[0]}</text><rect x="${pw}" y="${y-11}" width="74" height="22" fill="${l[2]}"/><text x="${pw+6}" y="${y+5}" fill="#fff">${fx(x.n,l[1])}</text>`}).join('');
  v.setAttribute('viewBox',`0 0 ${W} ${H}`);v.setAttribute('font-size','13.5');v.innerHTML=g;
- const s=status(x);$('ctitle').textContent=x.n+': '+s.t;$('cnote').textContent=d?(s.ok?'Red is what you risk. Green is what you aim for. The steps are at the top of the page.':(s.why||'You already have this trade open.')):'Each candle is 4 hours. A close above the green line is a buy signal. A close below the red line is a sell signal.';
+ $('cnote').textContent=main?(d?(s.ok?'Red is what you risk. Green is what you aim for. The steps are at the top of the page.':(s.why||'You already have this trade open.')):'Each candle is 4 hours. A close above the green line is a buy signal. A close below the red line is a sell signal.'):`${tf} is for viewing only. BUY and SELL always come from H4, the timeframe that was tested. Loaded ${new Date(cc.at).toLocaleTimeString([],{hour:'numeric',minute:'2-digit'})}.`;
+ if(!main&&noload!==1)loadTf();
 }
+$('tfs').innerHTML=Object.keys(TF).map(t=>`<button data-t="${t}">${t}</button>`).join('');
+$('tfs').querySelectorAll('button').forEach(b=>b.onclick=()=>{tf=b.dataset.t;seq++;clearTimeout(cd);chart()});
 function journal(){
  const T=LOG.filter(t=>t.r!==undefined&&!t.practice),n=T.length,sum=T.reduce((a,t)=>a+t.r,0),a=n?sum/n:0,w=T.filter(t=>t.r>0).length,e=T.filter(t=>t.early).length;let run=0;for(const t of [...T].sort((p,q)=>q.c-p.c)){if(t.r<0)run++;else break}
  const msg=!n?'No trades yet. Practice trades do not count.':n<20?'Too early to judge. Focus on following the steps exactly.':sum<=-15?'Stop the test. The loss is large, so review before you go on. Do not use real money.':n<50?'Keep going until 50 trades, whatever the result so far.':a<=0?'The rule is not making money for you. Do not use real money.':'Good so far, but 50 trades can still be luck. Keep testing to 200 before you think about real money.';
@@ -186,8 +215,8 @@ function draw(){card();openbox();list();journal();if(!$('p-chart').hidden)chart(
 function page(p){for(const q of['trade','chart','journal','guide'])$('p-'+q).hidden=(q==='guide')!==(p==='guide');document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-current',b.dataset.p===p));scrollTo(0,0);if(p==='trade')draw()}
 async function check(){
  const say=t=>{if($('msg'))$('msg').textContent=t};if(busy)return;const key=LS.get('key1');if(!key)return;
- const wait=Math.ceil((61e3-(Date.now()-last))/1e3);if(wait>0)return say(`Please wait ${wait} seconds. The free plan has a limit.`);
- busy=1;last=Date.now();say('Checking 8 pairs.');let err='';
+ const wait=Math.ceil(need(8)/1e3);if(wait>0)return say(`Please wait ${wait} seconds. The free plan has a limit.`);
+ busy=1;last=Date.now();spend(8);say('Checking 8 pairs.');let err='';
  try{let j;try{j=await(await fetch('https://api.twelvedata.com/time_series?'+new URLSearchParams({symbol:PAIRS.join(','),interval:'4h',outputsize:300,timezone:'UTC',apikey:key}))).json()}catch{throw Error('Could not reach the price service. Check your internet and try again.')}
   if(j.status==='error')throw Error(j.code===401?'That key was not accepted. Fix it in the Guide tab.':j.code===429?'The free limit is used up. Try again in a few minutes.':'The price service could not answer. Try again later.');
   const out=[],bad=[];
@@ -201,7 +230,7 @@ async function check(){
 }
 $('key1').value=LS.get('key1')||'';$('bal2').value=LS.get('bal')||'1000';
 $('key1').onchange=()=>{LS.set('key1',$('key1').value.trim());last=0};$('bal2').onchange=()=>LS.set('bal',balance());
-$('csel').onchange=chart;document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>page(b.dataset.p));
+$('csel').onchange=()=>{seq++;clearTimeout(cd);chart()};document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>page(b.dataset.p));
 $('bcopy').onclick=async()=>{const t=JSON.stringify(LOG);try{await navigator.clipboard.writeText(t);$('bmsg').textContent='Copied. Paste it somewhere safe.'}catch{$('btext').hidden=false;$('btext').value=t;$('bmsg').textContent='Copy the text below.'}};
 $('brest').onclick=()=>{const b=$('btext');if(b.hidden||!b.value.trim()){b.hidden=false;b.focus();$('bmsg').textContent='Paste your backup, then tap Restore again.';return}
  try{const a=JSON.parse(b.value);if(!Array.isArray(a)||a.some(t=>!/^[A-Z]{3}\/[A-Z]{3}$/.test(t.n)||![t.id,t.d,t.e,t.st,t.tg,t.o].every(Number.isFinite)||t.r!==undefined&&!Number.isFinite(t.r)))throw 0;const m=new Map([...LOG,...a].map(t=>[t.id,t]));LOG=[...m.values()];save();b.value='';b.hidden=true;$('bmsg').textContent='Restored.';draw()}catch{$('bmsg').textContent='That is not a valid backup.'}};
