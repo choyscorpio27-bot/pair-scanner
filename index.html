@@ -20,6 +20,11 @@ select option{color:#111;background:#fff}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style></head><body>
 
+<style>#tk{background:var(--k,#45403d);color:#fff;padding-block:18px 22px}#tk h1{font-size:clamp(60px,17vw,96px);line-height:.95}#tk p{margin:0 0 10px}#tk .tp{font-size:24px;font-weight:600;margin:2px 0 8px}#tk .tp span{font-size:16px;font-weight:400;display:inline-block}#tl{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}#tl button{background:#fff;color:#111;border:0;text-align:left;padding:10px 12px;font-weight:400}#tl span,#tl b,#tl i{display:block}#tl span,#tl i{font-size:14px;font-style:normal;color:#4a4542}#tl b{font-size:25px;line-height:1.25}#tl .ok{background:#ffe9a8}#tk .last{font-size:19px;border:2px solid #fff;border-radius:4px;padding:9px 12px}#tcheck{background:#fff;color:#111;border-color:#fff}#tk button:disabled{opacity:.6}#tk :focus-visible{outline-color:#fff}@media(min-width:800px){#tl{grid-template-columns:repeat(4,1fr)}}</style>
+<section class="band" id="tk"><div class="in"><div class="row" style="margin-bottom:12px"><button id="tcheck">Check pairs now</button><span id="tmsg" role="status"></span></div>
+<h1 id="th">Ready when you are</h1><div id="tb"><p>Tap Check pairs now to get your numbers.</p></div>
+<label class="row" style="margin-top:14px">My MT5 demo balance <select id="tbal"><option value="1000">$1,000</option><option value="3000">$3,000</option><option value="5000">$5,000</option><option value="10000">$10,000</option><option value="25000">$25,000</option><option value="50000">$50,000</option><option value="100000">$100,000</option></select></label>
+<p style="margin:10px 0 0;font-size:14px">Demo practice only. A trade can lose even when every check passes.</p></div></section>
 <style>
 #hero{background:var(--f,#c22f39);color:var(--on,#fff);transition:background .3s}
 #hero .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:center}
@@ -29,7 +34,7 @@ select option{color:#111;background:#fff}
 </style>
 <header class="band" id="hero"><div class="in"><div>
 <p id="name">Pair lean scanner</p>
-<h1 id="verdict" aria-live="polite">Scanning</h1>
+<h2 id="verdict" aria-live="polite">Scanning</h2>
 <p id="tally" style="margin-top:12px"></p></div>
 <div class="g"><svg id="gauge" viewBox="0 0 300 182" role="img" aria-label="Gauge from bearish to bullish">
 <g fill="none" stroke="currentColor" stroke-width="22"><path d="M30 150A120 120 0 0 1 270 150" opacity=".28"/><path id="arc" d=""/></g>
@@ -96,7 +101,7 @@ const sg=(x,t=0)=>x>t?1:x<-t?-1:0;
 
 function calc(k,name,made){
  const c=k.map(x=>x[3]),h=k.map(x=>x[1]),l=k.map(x=>x[2]),n=c.length,z=n-1,p=c[z];
- const dp=Math.min(5,Math.max(...k.slice(-50).flat().map(x=>(String(x).split('.')[1]||'').length))),f=x=>x.toFixed(dp);
+ const dp=Math.min(/JPY$/.test(name)?3:5,Math.max(...k.slice(-50).flat().map(x=>(String(x).split('.')[1]||'').length))),f=x=>x.toFixed(dp);
  const e20=ema(c,20),e50=ema(c,50),e100=ema(c,100);
  const d=c.slice(1).map((x,i)=>x-c[i]),g=wild(d.map(x=>Math.max(x,0)),14).at(-1),b=wild(d.map(x=>Math.max(-x,0)),14).at(-1);
  const rsi=g+b?100*g/(g+b):50;
@@ -187,7 +192,7 @@ const say=t=>$('msg').textContent=t;
 function csv(t,n){try{analyse(parse(t),n);say('Scan done. Scroll up for the result.');$('hero').scrollIntoView()}catch(e){say(e.message)}}
 $('csv').onchange=async e=>{const f=e.target.files[0];if(f)csv(await f.text(),f.name);e.target.value=''};
 $('go').onclick=()=>csv($('paste').value,'Pasted data');
-$('rr').onchange=()=>{plan();if(B.length){const c=S;score();explain();rank(B.indexOf(c));if(c.u)research(c)}};
+$('rr').onchange=()=>{plan();if(B.length){const c=S;score();explain();rank(B.indexOf(c));if(c.u){research(c);ticket(c)}}};
 document.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{demo(+b.dataset.d);say('');$('hero').scrollIntoView()});
 demo(-1);
 
@@ -275,7 +280,7 @@ function checks(s){
  ['Traps',!(s.dir>0?rs>70:rs<30)&&Math.sign(s.c[z]-s.e100[z])===s.dir&&s.atr[z]<1.5*s.ma,'it is not stretched, spiking or against the bigger trend'],['Entry',sg3,'an entry pattern appeared in the last 3 candles'],['Correlation',b===null?null:b*usd===s.dir,'the wider dollar move agrees']];
  s.ok=s.dir?s.ck.filter(q=>q[1]).length:0;s.rt=s.ok/s.ck.filter(q=>q[1]!==null).length;
 }
-function score(){B.forEach(s=>{if(!s.atr)prep(s)});B.forEach(checks);B.sort((a,b)=>!!b.dir-!!a.dir||b.rt-a.rt||b.ok-a.ok||Math.abs(b.net)-Math.abs(a.net)||b.adx-a.adx)}
+function score(){B.forEach(s=>{if(!s.atr)prep(s)});B.forEach(checks);B.sort((a,b)=>verdict(b).go-verdict(a).go||!!b.dir-!!a.dir||b.rt-a.rt||b.ok-a.ok||Math.abs(b.net)-Math.abs(a.net)||b.adx-a.adx)}
 
 function research(s){
  const box=$('res');if(!s.u){box.innerHTML='<p>Tap <b>Check pairs now</b> with your data key. The research needs real price history, so it does not run on samples.</p>';$('rt').textContent='Your research prompts';return}
@@ -311,12 +316,46 @@ $('trades').value=LS.get('trades')||'';$('trades').oninput=()=>{LS.set('trades',
 $('jadd').onclick=()=>{const r=parseFloat($('jr').value);if(!isFinite(r)||!$('jp').value.trim()){$('jm').textContent='Add a pair and a result in R, such as 2 or -1.';return}
  const d=new Date(),z=x=>String(x).padStart(2,'0'),cl=x=>x.replace(/[,;\t]/g,' ').trim();
  $('trades').value=($('trades').value.trim()+`\n${d.getFullYear()}-${z(d.getMonth()+1)}-${z(d.getDate())} ${z(d.getHours())}:${z(d.getMinutes())}, ${cl($('jp').value)}, ${$('js').value}, ${r}, ${cl($('jn').value)}`).trim();LS.set('trades',$('trades').value);$('jr').value=$('jn').value='';$('jm').textContent='Trade added.';journal()};
-journal();hook=research;research({});
+journal();// ---------- MT5 order card ----------
+function verdict(s){
+ const x=stat(test(s,'pull',+$('rr').value)),A=s.ck.filter(q=>q[1]!==null),trap=s.ck[3][1],no=[];
+ if(!s.dir)no.push('the readings are mixed');else{
+ if(s.rt<.7||A.length<4)no.push('too few checks pass');if(!trap)no.push('it is stretched, spiking or against the bigger trend');
+ if(x.n<30)no.push('too few past trades to judge');else if(x.a<=0)no.push('the strategy lost money on this pair in the past test')}
+ return{go:!no.length,no};
+}
+function usd(q){if(q==='USD')return 1;let b=B.find(x=>x.name===q+'/USD');if(b)return b.c.at(-1);b=B.find(x=>x.name==='USD/'+q);return b?1/b.c.at(-1):null}
+function ticket(s){
+ const T=$('tk'),b=$('tb');T.style.setProperty('--k','#45403d');
+ if(!s.u||!s.ck){$('th').textContent='Ready when you are';b.innerHTML='<p>Tap Check pairs now to get your numbers.</p>';return}
+ const v=verdict(s),best=B.find(x=>verdict(x).go);
+ if(!v.go||!s.lines){
+  $('th').textContent='DO NOT TRADE';
+  b.innerHTML=`<p class="tp">${esc(s.name)}</p><p>Reason: ${esc(v.no.join(', and ')||'no clear plan')}.</p>`+(best?`<button id="tgo">Show ${esc(best.name)} instead</button>`:'<p>No pair passes the rules right now. Check again later.</p>');
+  if(best)$('tgo').onclick=()=>{show(best);rank(B.indexOf(best))};return}
+ const buy=s.dir>0,[e,st,tg]=s.lines.map(x=>x[1]),d=Math.abs(e-st),r=usd(s.name.slice(4)),bal=+$('tbal').value,W=buy?'BUY':'SELL';
+ let lots=.01,loss=null;if(r){lots=Math.max(.01,Math.floor(bal*.01/(d*r*1e5)*100+1e-6)/100);loss=lots*1e5*d*r}
+ const rr=+$('rr').value,ny=new Date().toLocaleTimeString('en-GB',{timeZone:'America/New_York',hour:'2-digit',minute:'2-digit'}),news=ny>='08:00'&&ny<'09:00';
+ T.style.setProperty('--k',buy?'#0f7552':'#b52a35');
+ $('th').textContent=W;
+ const R=[['Pair',s.name.replace('/','')],['Volume',lots.toFixed(2)],['Stop: left box (SL)',s.f(st)],['Target: right box (TP)',s.f(tg)]];
+ b.innerHTML=`<p class="tp">${esc(s.name)} <span>price expected to go ${buy?'up':'down'}</span></p>`+(news?'<p><b>Wait a little.</b> Big US news often comes out at this hour.</p>':'')+
+ `<p style="margin-bottom:6px">Tap a number to copy it into MT5</p><div id="tl">${R.map(x=>`<button data-c="${esc(x[1])}"><span>${x[0]}</span><b>${esc(x[1])}</b><i>Tap to copy</i></button>`).join('')}</div>
+ <p class="last">Then tap <b>${buy?'BUY':'SELL'} BY MARKET</b> in MT5</p>
+ <p>Only if the MT5 price is between <b>${s.f(e-d*.25)}</b> and <b>${s.f(e+d*.25)}</b>.${loss===null?'':` You could lose about $${loss.toFixed(2)} or gain about $${(loss*rr).toFixed(2)}.${loss>bal*.0105?' This is more than 1% of your balance.':''}`}</p>
+ <div class="row"><b>Trade closed?</b><button data-r="${rr}">Hit target</button><button data-r="-1">Hit stop</button><span id="tm" role="status"></span></div>`;
+ b.querySelectorAll('[data-c]').forEach(q=>q.onclick=async()=>{const n=q.querySelector('i');try{await navigator.clipboard.writeText(q.dataset.c);n.textContent='Copied';q.classList.add('ok')}catch{n.textContent='Could not copy. Type it.'}setTimeout(()=>{n.textContent='Tap to copy';q.classList.remove('ok')},2000)});
+ b.querySelectorAll('[data-r]').forEach(q=>q.onclick=()=>{const D=new Date(),z=x=>String(x).padStart(2,'0');$('trades').value=($('trades').value.trim()+`\n${D.getFullYear()}-${z(D.getMonth()+1)}-${z(D.getDate())} ${z(D.getHours())}:${z(D.getMinutes())}, ${s.name}, Pullback, ${q.dataset.r}, site card`).trim();LS.set('trades',$('trades').value);journal();b.querySelectorAll('[data-r]').forEach(w=>w.disabled=true);$('tm').textContent='Saved.'});
+}
+$('tcheck').onclick=()=>check();
+setInterval(()=>{if(B.length&&Date.now()-last>18e5)$('tmsg').textContent='These numbers are old. Check pairs again before trading.'},2e4);
+$('tbal').value=LS.get('bal')||'1000';$('tbal').onchange=()=>{LS.set('bal',$('tbal').value);if(S)ticket(S)};
+
+hook=s=>{research(s);ticket(s)};research({});
 
 const low=a=>a.map(r=>r[0].replace(/^[A-Z](?=[a-z])/,c=>c.toLowerCase())).join(', ');
 function pick(){
- const rr=+$('rr').value,m=s=>stat(test(s,'pull',rr)),t=B[0],x=m(t),A=t.ck.filter(q=>q[1]!==null),trap=t.ck[3][1],go=t.rt>=.7&&A.length>=4&&trap&&x.n>=30&&x.a>0;
- const no=[];if(t.rt<.7||A.length<4)no.push('too few checks pass');if(!trap)no.push('it is stretched, spiking or against the bigger trend');if(x.n<30)no.push('too few past trades to judge');else if(x.a<=0)no.push('the strategy lost money on this pair in the past test');
+ const rr=+$('rr').value,m=s=>stat(test(s,'pull',rr)),t=B[0],{go,no}=verdict(t);
  return `<div class="pick" style="--p:${go?(t.dir>0?'#0f7552':'#c22f39'):'#55504d'}"><b>8. The Best Pair Selector</b><strong>${go?`Practise ${esc(t.name)}: ${t.dir>0?'buy':'sell'} idea`:'Wait'}</strong>${go?`It leads the list and clears every rule: at least 70% of checks, no trap warning, and a positive past test.`:`${esc(t.name)} leads the list, but ${no.join(', and ')}.`}</div>`+tab(['Top pairs','Lean','Checks','Past average'],B.slice(0,3).map(s=>{const y=m(s);return[s.name,s.dir>0?'Buy':s.dir<0?'Sell':'Mixed',s.dir?s.ok+' of '+s.ck.filter(q=>q[1]!==null).length:'-',y.n?sR(y.a)+' ('+y.n+')':'-']}))+'<p class="soft">Past average is per trade, with the number of past trades in brackets. A demo suggestion only, not financial advice.</p>';
 }
 function explain(){
@@ -336,10 +375,10 @@ function explain(){
 }
 function rank(n){
  $('rank').innerHTML=B.map((x,i)=>`<button data-i="${i}" class="${i===n?'on':''}" style="--c:${C[x.dir+1]};--w:${Math.max(3,100*x.ok/6)}%"><span>${i+1}</span><b>${esc(x.name)}</b><i></i><span>${x.dir?(x.dir>0?'Bullish ':'Bearish ')+x.ok+'/'+x.ck.filter(q=>q[1]!==null).length:'Mixed'}</span></button>`).join('');
- document.querySelectorAll('#rank button').forEach(b=>b.onclick=()=>{const i=+b.dataset.i;show(B[i]);rank(i);$('hero').scrollIntoView()});
+ document.querySelectorAll('#rank button').forEach(b=>b.onclick=()=>{const i=+b.dataset.i;show(B[i]);rank(i);$('tk').scrollIntoView()});
 }
 async function check(){
- const say=t=>$('bmsg').textContent=t,key=$('key1').value.trim(),ps=[...new Set($('pairs').value.toUpperCase().split(/[,\s]+/).filter(x=>/^[A-Z]{3,5}\/[A-Z]{3}$/.test(x)))].slice(0,8);
+ const say=t=>$('bmsg').textContent=$('tmsg').textContent=t,key=$('key1').value.trim(),ps=[...new Set($('pairs').value.toUpperCase().split(/[,\s]+/).filter(x=>/^[A-Z]{3,5}\/[A-Z]{3}$/.test(x)))].slice(0,8);
  if(run)return;
  if(!key){$('setup').open=true;$('key1').focus();return say('Add your free Twelve Data key first.')}
  if(!ps.length)return say('Choose at least one pair in Settings.');
