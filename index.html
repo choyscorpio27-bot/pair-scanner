@@ -1,12 +1,14 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><title>Pair scanner</title>
 <meta name="description" content="A demo trading coach: one tested rule, clear buy, sell or wait, numbers to copy into MT5, and a journal that scores itself.">
-<meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" type="image/png" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-180.png">
+<meta name="theme-color" content="#141211"><meta name="apple-mobile-web-app-title" content="Pair Scanner">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&family=Sofia+Sans+Condensed:wght@800&display=swap">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#141211);--ink:light-dark(#141211,#f5efec);--soft:light-dark(#5a5450,#b8aea9);--line:light-dark(#d8d3cf,#3a3330);--tile:light-dark(#f3f0ed,#211d1b);--buy:#0f7552;--sell:#b52a35;--wait:#45403d}
 *{box-sizing:border-box;min-width:0}html{scroll-behavior:auto}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Instrument Sans",system-ui,sans-serif;padding-bottom:84px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Instrument Sans",system-ui,sans-serif;padding:env(safe-area-inset-top) env(safe-area-inset-right) calc(84px + env(safe-area-inset-bottom)) env(safe-area-inset-left)}
 h1,h2{font-family:"Sofia Sans Condensed","Arial Narrow",sans-serif;font-weight:800;line-height:1.02;margin:0}
 h2{font-size:32px;margin-bottom:12px}h3{font-size:18px;margin:22px 0 6px}p{margin:0 0 12px;max-width:64ch}
 .in{max-width:680px;margin:auto;padding:20px 16px}
@@ -50,7 +52,11 @@ table{width:100%;border-collapse:collapse;font-size:15px}td,th{text-align:left;p
 
 <section id="p-news" hidden><div class="in"><h2>News check</h2><div id="nbox"></div></div></section>
 
-<section id="p-guide" hidden><div class="in"><h2>Settings</h2>
+<section id="p-guide" hidden><div class="in"><div id="app"><h2>Get the app</h2>
+<div id="appyes" hidden><p>Put this site on your phone with its own icon and full screen. It is free.</p><button class="solid" id="appgo">Install app</button></div>
+<div id="appno"><p>Put this site on your phone with its own icon and full screen. It is free.</p><ul style="padding-left:22px"><li><b>Android:</b> open this page in Chrome, tap the three dots, then <b>Add to Home screen</b>, then <b>Install</b>.</li><li><b>iPhone:</b> open this page in Safari, tap the Share button, then <b>Add to Home Screen</b>.</li></ul></div>
+<p class="soft" style="margin-top:10px" id="appnote">Before you install, tap Copy backup on the Forex page. If the app opens empty, paste your key again and use Restore.</p></div>
+<h2 style="margin-top:30px">Settings</h2>
 <label for="key1">Twelve Data key</label><input id="key1" type="password" autocomplete="off"><p class="soft">Free from <a href="https://twelvedata.com/register" style="color:inherit">twelvedata.com/register</a>. Saved only in this browser.</p>
 <label for="bal2">MT5 demo balance in dollars</label><input id="bal2" inputmode="numeric" value="1000"><p class="soft">Update it as your balance changes. Each forex trade risks 0.5% of it.</p>
 
@@ -508,7 +514,16 @@ const alLine=()=>AL===null?'':`<p style="margin:14px 0 0;font-size:15px">${AL&&A
 async function alerts(){try{const r=await fetch('https://api.github.com/repos/choyscorpio27-bot/pair-scanner/issues?state=all&labels=alert-status&per_page=5');if(!r.ok)throw 0;const q=(await r.json()).find(x=>x.user.login==='github-actions[bot]'),m=q&&/<!--state:(\{.*?\})-->/.exec(q.body),z=m&&JSON.parse(m[1]);AL=z?{ok:!!z.good,run:+z.run||0}:0}catch{AL=null}
  $('alst').innerHTML=AL===null?'Status could not be loaded right now.':!AL?'<b>Off.</b> Follow the steps below once.':!AL.ok?'<b>Problem:</b> the last price check failed. Check that the key in step 3 is right.':Date.now()-AL.run>864e5?`<b>Late:</b> the last check was ${day(AL.run)}.`:`<b>On.</b> Last check: ${day(AL.run)}.`;
  if(!mode&&D.length&&!pick)card();if(CD.length)ccard()}
-const toC=location.hash==='#crypto';page(toC?'crypto':'trade');loadNews();setInterval(loadNews,18e5);if(LS.get('key1')&&!toC){if(sty!=='swing')fcheck();else check()}alerts();
+// ---------- App: install button and newest version ----------
+const inApp=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;let ask=null;const born=Date.now();
+if(inApp)$('app').hidden=true;
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();ask=e;$('appyes').hidden=false;$('appno').hidden=true});
+addEventListener('appinstalled',()=>{ask=null;$('appyes').hidden=$('appno').hidden=true;$('appnote').textContent='Installed. Open Pair Scanner from your home screen.'});
+$('appgo').onclick=async()=>{if(!ask)return;const a=ask;ask=null;a.prompt();const c=await a.userChoice;if(c.outcome!=='accepted'){$('appyes').hidden=true;$('appno').hidden=false}};
+if('serviceWorker'in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&Date.now()-born>216e5&&!mode&&!fmode&&!/INPUT|TEXTAREA/.test(document.activeElement.tagName))location.reload()}); // an app can stay open for days
+addEventListener('hashchange',()=>{const h=location.hash;if(h==='#crypto')page('crypto');else if(h==='#app')page('guide');else if(h==='#swing'){if(sty==='swing')page('trade');else setSty('swing')}});
+const toC=location.hash==='#crypto';page(toC?'crypto':location.hash==='#app'?'guide':'trade');loadNews();setInterval(loadNews,18e5);if(LS.get('key1')&&!toC&&location.hash!=='#app'){if(sty!=='swing')fcheck();else check()}alerts();
 let lk='';setInterval(()=>{if(!D.length||mode||document.hidden)return;const k=blocks()+D.map(x=>status(x).t).join();if(lk&&k!==lk){card();list()}lk=k},3e4);
 setInterval(()=>{if(document.hidden||busy||!D.length||mode||sty!=='swing')return;if(Date.now()>nextCheckRaw()+12e4&&Date.now()-last>9e5&&!/closed/.test(blocks()))check()},3e4);
 }</script></body></html>
