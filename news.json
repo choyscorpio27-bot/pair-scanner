@@ -1,45 +1,247 @@
 {
   "updated": "2026-12-23T10:50:00Z",
   "events": [
-    {"t": "2026-12-23T13:30:00Z", "c": ["USD"], "n": "US inflation (PCE), GDP and durable goods"},
-    {"t": "2027-01-05T15:00:00Z", "c": ["USD"], "n": "US factory survey (ISM) and job openings"},
-    {"t": "2027-01-06T00:30:00Z", "c": ["AUD"], "n": "Australia inflation (CPI)"},
-    {"t": "2027-01-06T10:00:00Z", "c": ["EUR"], "n": "Euro area inflation, first estimate"},
-    {"t": "2027-01-07T15:00:00Z", "c": ["USD"], "n": "US services survey (ISM)"},
-    {"t": "2027-01-08T13:30:00Z", "c": ["USD", "CAD"], "n": "US jobs report and Canada jobs report"},
-    {"t": "2027-01-13T13:30:00Z", "c": ["USD"], "n": "US inflation (CPI)"},
-    {"t": "2027-01-14T13:30:00Z", "c": ["USD"], "n": "US producer prices (PPI)"},
-    {"t": "2027-01-18T13:30:00Z", "c": ["CAD"], "n": "Canada inflation (CPI)"},
-    {"t": "2027-01-20T07:00:00Z", "c": ["GBP"], "n": "UK inflation (CPI)"},
-    {"t": "2027-01-21T00:30:00Z", "c": ["AUD"], "n": "Australia jobs report"},
-    {"t": "2027-01-22T02:00:00Z", "m": 330, "c": ["JPY"], "n": "Bank of Japan rate decision (no fixed time) and press conference"},
-    {"t": "2027-01-27T00:30:00Z", "c": ["AUD"], "n": "Australia inflation (CPI)"},
-    {"t": "2027-01-27T14:45:00Z", "m": 60, "c": ["CAD"], "n": "Bank of Canada rate decision"},
-    {"t": "2027-01-27T19:00:00Z", "m": 60, "c": ["USD"], "n": "US Federal Reserve rate decision"},
-    {"t": "2027-01-28T13:30:00Z", "c": ["USD"], "n": "US inflation (PCE)"},
-    {"t": "2027-02-01T15:00:00Z", "c": ["USD"], "n": "US factory survey (ISM)"},
-    {"t": "2027-02-02T10:00:00Z", "c": ["EUR"], "n": "Euro area inflation, first estimate"},
-    {"t": "2027-02-04T12:00:00Z", "m": 60, "c": ["GBP"], "n": "Bank of England rate decision"},
-    {"t": "2027-02-04T13:15:00Z", "m": 90, "c": ["EUR"], "n": "European Central Bank rate decision"},
-    {"t": "2027-02-05T13:30:00Z", "c": ["USD", "CAD"], "n": "US jobs report and Canada jobs report"},
-    {"t": "2027-02-11T13:30:00Z", "c": ["USD"], "n": "US inflation (CPI)"},
-    {"t": "2027-02-16T13:30:00Z", "c": ["CAD"], "n": "Canada inflation (CPI)"},
-    {"t": "2027-02-17T07:00:00Z", "c": ["GBP"], "n": "UK inflation (CPI)"},
-    {"t": "2027-02-17T13:30:00Z", "c": ["USD"], "n": "US retail sales"},
-    {"t": "2027-02-18T00:30:00Z", "c": ["AUD"], "n": "Australia jobs report"},
-    {"t": "2027-02-25T13:30:00Z", "c": ["USD"], "n": "US inflation (PCE)"}
+    {
+      "t": "2026-12-23T13:30:00Z",
+      "c": [
+        "USD"
+      ],
+      "n": "US inflation (PCE), GDP and durable goods"
+    },
+    {
+      "t": "2027-01-05T15:00:00Z",
+      "c": [
+        "USD"
+      ],
+      "n": "US factory survey (ISM) and job openings"
+    },
+    {
+      "t": "2027-01-06T00:30:00Z",
+      "c": [
+        "AUD"
+      ],
+      "n": "Australia inflation (CPI)"
+    },
+    {
+      "t": "2027-01-06T10:00:00Z",
+      "c": [
+        "EUR"
+      ],
+      "n": "Euro area inflation, first estimate"
+    },
+    {
+      "t": "2027-01-07T15:00:00Z",
+      "c": [
+        "USD"
+      ],
+      "n": "US services survey (ISM)"
+    },
+    {
+      "t": "2027-01-08T13:30:00Z",
+      "c": [
+        "USD",
+        "CAD"
+      ],
+      "n": "US jobs report and Canada jobs report"
+    },
+    {
+      "t": "2027-01-13T13:30:00Z",
+      "c": [
+        "USD"
+      ],
+      "n": "US inflation (CPI)"
+    },
+    {
+      "t": "2027-01-14T13:30:00Z",
+      "c": [
+        "USD"
+      ],
+      "n": "US producer prices (PPI)"
+    },
+    {
+      "t": "2027-01-18T13:30:00Z",
+      "c": [
+        "CAD"
+      ],
+      "n": "Canada inflation (CPI)"
+    },
+    {
+      "t": "2027-01-20T07:00:00Z",
+      "c": [
+        "GBP"
+      ],
+      "n": "UK inflation (CPI)"
+    },
+    {
+      "t": "2027-01-21T00:30:00Z",
+      "c": [
+        "AUD"
+      ],
+      "n": "Australia jobs report"
+    },
+    {
+      "t": "2027-01-22T02:00:00Z",
+      "m": 330,
+      "c": [
+        "JPY"
+      ],
+      "n": "Bank of Japan rate decision (no fixed time) and press conference"
+    },
+    {
+      "t": "2027-01-27T00:30:00Z",
+      "c": [
+        "AUD"
+      ],
+      "n": "Australia inflation (CPI)"
+    },
+    {
+      "t": "2027-01-27T14:45:00Z",
+      "m": 60,
+      "c": [
+        "CAD"
+      ],
+      "n": "Bank of Canada rate decision"
+    },
+    {
+      "t": "2027-01-27T19:00:00Z",
+      "m": 60,
+      "c": [
+        "USD"
+      ],
+      "n": "US Federal Reserve rate decision"
+    },
+    {
+      "t": "2027-01-28T13:30:00Z",
+      "c": [
+        "USD"
+      ],
+      "n": "US inflation (PCE)"
+    },
+    {
+      "t": "2027-02-01T15:00:00Z",
+      "c": [
+        "USD"
+      ],
+      "n": "US factory survey (ISM)"
+    },
+    {
+      "t": "2027-02-02T10:00:00Z",
+      "c": [
+        "EUR"
+      ],
+      "n": "Euro area inflation, first estimate"
+    },
+    {
+      "t": "2027-02-04T12:00:00Z",
+      "m": 60,
+      "c": [
+        "GBP"
+      ],
+      "n": "Bank of England rate decision"
+    },
+    {
+      "t": "2027-02-04T13:15:00Z",
+      "m": 90,
+      "c": [
+        "EUR"
+      ],
+      "n": "European Central Bank rate decision"
+    },
+    {
+      "t": "2027-02-05T13:30:00Z",
+      "c": [
+        "USD",
+        "CAD"
+      ],
+      "n": "US jobs report and Canada jobs report"
+    },
+    {
+      "t": "2027-02-11T13:30:00Z",
+      "c": [
+        "USD"
+      ],
+      "n": "US inflation (CPI)"
+    },
+    {
+      "t": "2027-02-16T13:30:00Z",
+      "c": [
+        "CAD"
+      ],
+      "n": "Canada inflation (CPI)"
+    },
+    {
+      "t": "2027-02-17T07:00:00Z",
+      "c": [
+        "GBP"
+      ],
+      "n": "UK inflation (CPI)"
+    },
+    {
+      "t": "2027-02-17T13:30:00Z",
+      "c": [
+        "USD"
+      ],
+      "n": "US retail sales"
+    },
+    {
+      "t": "2027-02-18T00:30:00Z",
+      "c": [
+        "AUD"
+      ],
+      "n": "Australia jobs report"
+    },
+    {
+      "t": "2027-02-25T13:30:00Z",
+      "c": [
+        "USD"
+      ],
+      "n": "US inflation (PCE)"
+    }
   ],
   "tone": {
-    "USD": {"v": "strong", "why": "Close to its highest level in about 21 months as traders expect more US rate rises."},
-    "EUR": {"v": "weak", "why": "Near its lowest level in about 21 months against the dollar."},
-    "GBP": {"v": "weak", "why": "Near multi-month lows against the dollar after mixed UK data."},
-    "JPY": {"v": "mixed", "why": "Little changed in quiet trade. Japan raised its rate to 1.5% on December 18."}
+    "USD": {
+      "v": "strong",
+      "why": "Close to its highest level in about 21 months as traders expect more US rate rises."
+    },
+    "EUR": {
+      "v": "weak",
+      "why": "Near its lowest level in about 21 months against the dollar."
+    },
+    "GBP": {
+      "v": "weak",
+      "why": "Near multi-month lows against the dollar after mixed UK data."
+    },
+    "JPY": {
+      "v": "mixed",
+      "why": "Little changed in quiet trade. Japan raised its rate to 1.5% on December 18."
+    }
   },
   "caution": [],
   "brief": "Quiet holiday trading. Everyone is waiting for tonight's US inflation and growth figures at 9:30 PM Manila time. With few people trading, prices can jump more than usual.",
   "sources": [
-    {"n": "TMGM", "u": "https://www.tmgm.com/eng/analysis/market-news/article/forex-today-us-dollar-gathers-strength-as-pce-inflation-data-takes-centre-stage-202612230649"},
-    {"n": "FinScans", "u": "https://finscans.com/news/2026/12/23/us-dollar-hits-21-month-high-as-markets-price-in-fed-rate"},
-    {"n": "MacroSetup (Bank of Japan)", "u": "https://www.macrosetup.com/economic-calendar/boj-rate-decision"}
-  ]
+    {
+      "n": "TMGM",
+      "u": "https://www.tmgm.com/eng/analysis/market-news/article/forex-today-us-dollar-gathers-strength-as-pce-inflation-data-takes-centre-stage-202612230649"
+    },
+    {
+      "n": "FinScans",
+      "u": "https://finscans.com/news/2026/12/23/us-dollar-hits-21-month-high-as-markets-price-in-fed-rate"
+    },
+    {
+      "n": "MacroSetup (Bank of Japan)",
+      "u": "https://www.macrosetup.com/economic-calendar/boj-rate-decision"
+    },
+    {
+      "n": "CoinGabbar",
+      "u": "https://www.coingabbar.com/en/crypto-news-dec-23-market-signals-traders-are-watching-closely"
+    },
+    {
+      "n": "Bytes Europe",
+      "u": "https://www.byteseu.com/2607810/"
+    }
+  ],
+  "crypto": {
+    "v": "weak",
+    "why": "Bitcoin bounced to about $47,000 today, but it is still well below late November, when it was near $60,000."
+  }
 }
