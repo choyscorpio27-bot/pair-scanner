@@ -91,9 +91,10 @@ table{width:100%;border-collapse:collapse;font-size:15px}td,th{text-align:left;p
 <p class="soft">The chart buttons go from M1 (1 minute) to D1 (1 day). They only change the picture, not the signal. Short timeframes jump around a lot, so do not trade from them.</p>
 <h2 style="margin-top:30px">Swing trader: the rule</h2>
 <p><b>Buy</b> when a 4-hour candle closes above the highest price of the 20 candles before it. <b>Sell</b> when it closes below the lowest. The stop is twice the average candle size (ATR 14). The target is twice the stop distance.</p>
-<h3>Safety limits</h3>
-<ul style="padding-left:22px"><li>Risk 0.5% of the balance on each trade. On a small balance the smallest size can risk more, but never go over 1%.</li><li>No more than 2 trades open.</li><li>No second trade that is the same bet, such as selling the dollar twice.</li><li>Stop for the day after 2 losses.</li><li>No new trades from 2 hours before to 1 hour after big news for that currency. See the News page.</li><li>No new trades late on Friday or from December 23 to January 2.</li></ul>
-<p class="soft">The limit on open trades, the same-bet limit and the 2-loss limit were part of the 10-year test. The Friday, news and holiday limits are common sense and were not tested.</p>
+<h3>Safety limits for every forex and gold trade</h3>
+<p>These keep each loss small. They cannot tell you which trades will win.</p>
+<ul style="padding-left:22px"><li>Risk about 0.5% of the balance on each trade. If the smallest size would risk more than 1%, the site does not show the trade.</li><li>No more than 2 trades open, counting Scalper, Day trader, Swing and gold together.</li><li>No second trade that is the same bet, such as selling the dollar twice.</li><li>Stop for the day after 2 losses, in any style.</li><li>No new trades from 2 hours before to 1 hour after big news for that currency. See the News page.</li><li>No new trades late on Friday or from December 23 to January 2.</li></ul>
+<p class="soft">The limit on open trades, the same-bet limit and the 2-loss limit were part of the 10-year test, one style at a time. The Friday, news and holiday limits are common sense and were not tested.</p>
 
 <h2 style="margin-top:30px">Swing trader: what 10 years of prices showed</h2>
 <table><tr><th>Rule</th><th>Trades</th><th>Won</th><th>Average</th></tr><tr><td>Old card on this site, 1 hour</td><td>7,094</td><td>34%</td><td>-0.05R</td></tr><tr><td>New rule with limits, 4 hour</td><td>1,049</td><td>36%</td><td>+0.05R</td></tr></table>
@@ -175,7 +176,9 @@ function clean(j){const ti=x=>{const t=Date.parse(x);if(!Number.isFinite(t))thro
 async function loadNews(){try{NW=clean(await(await fetch('news.json?t='+Math.floor(Date.now()/6e5),{cache:'no-store'})).json());nbad=0}catch{nbad=1}if(!$('p-news').hidden)news();if(D.length&&!mode){card();list()}if(FD.length&&!fmode)fcard()}
 const nOld=()=>!NW||Date.now()-NW.at>3456e5; // over 4 days
 const inPair=(n,c)=>c.some(x=>n.split('/').includes(x));
-function hold(n,now=Date.now()){if(!NW)return null;
+function hold(n,now=Date.now()){
+ if(!NW)return nbad?{why:'The news check did not load. Check your internet, then tap Check now.',until:now,load:1}:null;
+ if(!NW.ev.length||NW.ev[NW.ev.length-1].t+AFTER<now)return{why:'The big-news calendar has run out and needs an update.',until:now,load:1};
  const e=NW.ev.find(e=>inPair(n,e.c)&&now>=e.t-BEFORE&&now<e.t+e.m+AFTER);if(e)return{why:`${e.n}, ${clock(e.t)}.`,until:e.t+e.m+AFTER};
  const c=NW.caution.find(x=>inPair(n,x.c)&&now<x.until);return c?{why:c.why,until:c.until}:null}
 function toneLine(n,d){if(nOld())return'News check is not up to date. Look at <a href="https://www.forexfactory.com/calendar" style="color:inherit">Forex Factory</a> for red news first.';
@@ -190,29 +193,32 @@ function news(){const b=$('nbox');if(!NW){b.innerHTML=`<p>${nbad?'The news file 
  <p class="soft" style="margin-top:12px">The site holds back new trades from 2 hours before to 1 hour after these, for pairs with that currency. News can hold a trade back, but it never changes a buy to a sell. This news rule has not been tested on past prices.</p>
  <p class="soft">Updated ${day(NW.at)}. Written by Claude from: ${NW.src.map(x=>`<a href="${esc(x.u)}" style="color:inherit">${esc(x.n)}</a>`).join(', ')||'no sources listed'}. It can miss things. For the full list, see <a href="https://www.forexfactory.com/calendar" style="color:inherit">Forex Factory</a>.</p>`}
 const opens=()=>LOG.filter(t=>t.r===undefined&&!t.practice);
+const short=()=>typeof FL==='undefined'?[]:FL.filter(t=>!t.practice); // scalper and day trader trades
+const allOpen=()=>[...opens(),...short().filter(t=>t.r===undefined)],lostToday=now=>[...LOG.filter(t=>!t.practice),...short()].filter(t=>t.r<0&&new Date(t.c).toDateString()===new Date(now).toDateString()).length;
 function blocks(now=Date.now()){
  const f=new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',weekday:'short',hour:'2-digit',minute:'2-digit',month:'numeric',day:'numeric',hourCycle:'h23'}).formatToParts(now),g=t=>f.find(x=>x.type===t).value,wd=g('weekday'),m=+g('hour')*60+ +g('minute'),mo=+g('month'),d=+g('day');
  if(wd==='Sat'||wd==='Sun'&&m<1020||wd==='Fri'&&m>=1020)return'The forex market is closed for the weekend.';
  if(mo===12&&d>=23||mo===1&&d<=2)return'Holiday period, December 23 to January 2. Few people are trading, so prices can jump. Proper trades start again after January 2.';
  if(wd==='Fri'&&m>=720)return'It is late on Friday. New trades could get caught by a weekend price jump.';
  if(nOld()&&m>=480&&m<560)return'Big US news often comes out at 8:30 AM New York time. Wait until '+clock(now+(560-m)*6e4)+'.';
- const today=new Date(now).toDateString();
- if(LOG.filter(t=>t.r<0&&!t.practice&&new Date(t.c).toDateString()===today).length>=2)return'You had 2 losses today. That is the daily limit. Come back tomorrow.';
- if(opens().length>=2)return'You already have 2 trades open. That is the limit.';
+ if(lostToday(now)>=2)return'You had 2 losses today. That is the daily limit. Come back tomorrow.';
+ if(allOpen().length>=2)return'You already have 2 trades open, counting all styles. That is the limit.';
  return'';
 }
 const past=x=>{const p=PAST[x.n];return(p[0]*p[2]+x.tm.n*x.tm.a)/(p[0]+x.tm.n)}; // past test: 10 years plus recent months
 function usd(q){if(q==='USD')return 1;let x=D.find(d=>d.n===q+'/USD');if(x)return x.now;x=D.find(d=>d.n==='USD/'+q);return x?1/x.now:null}
 function status(x){ // what to do with one pair
  if(!x.s.dir)return{t:'Wait'};const W=x.s.dir>0?'Buy':'Sell';
- if(opens().some(t=>t.n===x.n))return{t:'Already open'};
- const b=sameBet(x.n,x.s.dir,opens());if(b)return{t:W+' skipped',why:`It is the same bet as your open ${b.n} trade.`};
+ if(allOpen().some(t=>t.n===x.n))return{t:'Already open'};
+ const b=sameBet(x.n,x.s.dir,allOpen());if(b)return{t:W+' skipped',why:`It is the same bet as your open ${b.n} trade.`};
  if(x.n!==GOLD&&past(x)<=0)return{t:W+' skipped',why:'It did not pass the past test.'};
+ const z=tooBig(x,usd(x.n.slice(4)));if(z)return z;
  if(Math.abs(x.now-x.s.close)>x.s.risk*.25)return{t:W+' too late',why:'The price has already moved too far.'};
- const h=hold(x.n);if(h)return{t:W+' on hold',why:'Big news: '+h.why,hold:h};
+ const h=hold(x.n);if(h)return{t:W+' on hold',why:(h.load?'':'Big news: ')+h.why,hold:h};
  return{t:W+' signal',ok:1};
 }
-const fits=x=>{const r=usd(x.n.slice(4));return !r||unit(x.n)*x.s.risk*r<=balance()*.01?1:0};
+const tooBig=(x,r)=>!r?{t:'Skipped',why:'The size could not be checked because a price is missing.'}:unit(x.n)*x.s.risk*r>balance()*.01?{t:'Too big',why:'The smallest size risks more than 1% of your demo balance.',big:1}:null; // r: dollars per 1 of the second currency
+const fits=x=>tooBig(x,usd(x.n.slice(4)))?0:1;
 const nextCheck=()=>{let t=D.length?Math.max(...D.map(x=>x.next)):0;while(t&&t<=Date.now())t+=H4;return t+12e4};
 
 function readFx(j){
@@ -225,7 +231,7 @@ function steps(x,d,practice){
  const one=r?unit(n)*x.s.risk*r:null,lots=practice||!one?.01:Math.max(.01,Math.floor(want/one+1e-6)/100),loss=one?lots*100*one:null,W=d>0?'BUY':'SELL';
  const L=[['Open this pair',n.replace('/',''),1],['Volume (top row)',lots.toFixed(2),1],['Left box, stop (SL)',fx(n,st),1],['Right box, target (TP)',fx(n,tg),1],['Press this button',W+' BY MARKET',0]];
  return{e,st,tg,lots,loss,html:`<ol class="steps">${L.map((s,i)=>`<li><i>${i+1}</i><div><span>${s[0]}</span><b>${esc(s[1])}</b></div>${s[2]?`<button data-c="${esc(s[1])}" aria-label="Copy ${s[0]}">Copy</button>`:'<span></span>'}</li>`).join('')}</ol>
- <p>Only if the MT5 price is between <b>${fx(n,e-x.s.risk*.25)}</b> and <b>${fx(n,e+x.s.risk*.25)}</b>.</p>${loss?`<p>You could lose about <b>$${loss.toFixed(2)}</b> or gain about <b>$${(loss*2).toFixed(2)}</b>.${loss>balance()*.01&&!practice?` The smallest size risks ${(loss/balance()*100).toFixed(1)}% of your balance, more than the 1% maximum. Skip this one, or open a demo with a bigger balance.`:''}</p>`:''}`};
+ <p>Only if the MT5 price is between <b>${fx(n,e-x.s.risk*.25)}</b> and <b>${fx(n,e+x.s.risk*.25)}</b>.</p>${loss?`<p>You could lose about <b>$${loss.toFixed(2)}</b> or gain about <b>$${(loss*2).toFixed(2)}</b>.${loss>balance()*.01&&!practice?` The smallest size risks more than 1% of your balance.`:''}</p>`:''}`};
 }
 function wire(root,x,d,q,practice){
  root.querySelectorAll('[data-c]').forEach(b=>b.onclick=async()=>{try{await navigator.clipboard.writeText(b.dataset.c);b.textContent='Copied'}catch{b.textContent='Type it'}setTimeout(()=>b.textContent='Copy',1800)});
@@ -264,13 +270,16 @@ function card(){
  const stale=Date.now()>nextCheckRaw(),bl=blocks(),ok=D.filter(x=>status(x).ok).sort((a,b)=>fits(b)-fits(a)||past(b)-past(a));
  pick=!bl&&!stale&&ok[0]||null;
  if(pick){const d=pick.s.dir,W=d>0?'BUY':'SELL',q=steps(pick,d);C.style.setProperty('--k',d>0?'var(--buy)':'var(--sell)');
-  I.innerHTML=`<h1>${W} ${esc(pick.n)}</h1><p class="sub">Demo only. The price broke ${d>0?'above its 20-candle high, so the idea is that it keeps going up':'below its 20-candle low, so the idea is that it keeps going down'}. </p><p>${toneLine(pick.n,d)}</p><p>Copy these into MT5 in order.</p>${q.html}<div class="row"><button class="white" id="placed">I placed this trade</button><button id="chk">Check again</button><span id="msg" role="status"></span></div><p style="margin:14px 0 0;font-size:15px">${pick.n===GOLD?'This rule was tested on 9 years of gold prices, but the past does not promise the future.':'This pair passed the past test, but the past does not promise the future.'} About 2 of every 3 trades with this rule lose. The wins are twice as big, so it roughly breaks even.</p>`;
+  I.innerHTML=`<h1>${W} ${esc(pick.n)}</h1><p class="sub">Demo only. The price broke ${d>0?'above its 20-candle high, so the idea is that it keeps going up':'below its 20-candle low, so the idea is that it keeps going down'}. </p><p>${toneLine(pick.n,d)}</p><p>Copy these into MT5 in order.</p>${q.html}${safe(q.loss)}<div class="row"><button class="white" id="placed">I placed this trade</button><button id="chk">Check again</button><span id="msg" role="status"></span></div><p style="margin:14px 0 0;font-size:15px">${pick.n===GOLD?'This rule was tested on 9 years of gold prices, but the past does not promise the future.':'This pair passed the past test, but the past does not promise the future.'} About 2 of every 3 trades with this rule lose. The wins are twice as big, so it roughly breaks even.</p>`;
   wire(I,pick,d,q);bind();return}
- const hd=D.map(x=>({x,s:status(x)})).find(q=>q.s.hold),nh=!bl&&hd?`There is a ${hd.x.s.dir>0?'buy':'sell'} signal on ${hd.x.n}, but big news is close: ${hd.s.hold.why} Check again after ${clock(hd.s.hold.until)}.`:'';
- const w=ok.length&&bl?`There is a ${ok[0].s.dir>0?'buy':'sell'} signal on ${ok[0].n}, but now is not a good time.`:'';
- I.innerHTML=`<h1>WAIT</h1><p class="sub">${stale?'A new candle has finished, so these results are old. Tap Check now.':bl?esc(w+' '+bl):nh?esc(nh):MK==='gold'?'No trade right now. Gold has not broken out of its range.':'No trade right now. No pair has a good signal that also passed the past test.'}</p>${stale||/closed|Holiday/.test(bl)?'':`<p>Next check: <b>${clock(nextCheck())}</b></p>`}${again}${goldNote(D)}<p style="margin:18px 0 8px">Just want to learn the MT5 buttons?</p><button id="prac">Practise a trade</button>${alLine()}`;
+ const hd=D.map(x=>({x,s:status(x)})).find(q=>q.s.hold),nh=!bl&&hd?`There is a ${hd.x.s.dir>0?'buy':'sell'} signal on ${hd.x.n}, ${holdTxt(hd.s.hold)}${hd.s.hold.load?'':` Check again after ${clock(hd.s.hold.until)}.`}`:'';
+ const bg=D.find(x=>status(x).big),w=ok.length&&bl?`There is a ${ok[0].s.dir>0?'buy':'sell'} signal on ${ok[0].n}, but now is not a good time.`:'';
+ I.innerHTML=`<h1>WAIT</h1><p class="sub">${stale?'A new candle has finished, so these results are old. Tap Check now.':bl?esc(w+' '+bl):nh?esc(nh):bg?esc(bigText(bg)):MK==='gold'?'No trade right now. Gold has not broken out of its range.':'No trade right now. No pair has a good signal that also passed the past test.'}</p>${stale||/closed|Holiday/.test(bl)?'':`<p>Next check: <b>${clock(nextCheck())}</b></p>`}${again}${goldNote(D)}<p style="margin:18px 0 8px">Just want to learn the MT5 buttons?</p><button id="prac">Practise a trade</button>${alLine()}`;
  bind();$('prac').onclick=()=>{const x=D[0],c=x.k;mode={n:x.n,d:x.now>=c[c.length-20][3]?1:-1};card();scrollTo(0,0)};
 }
+const holdTxt=h=>h.load?'but it is on hold. '+h.why:'but big news is close: '+h.why;
+const safe=loss=>`<p class="note"><b>Safety checks passed.</b> It risks $${loss.toFixed(2)}, or ${(loss/balance()*100).toFixed(1)}% of your $${balance().toLocaleString('en-US')} demo. ${nOld()?'The big-news calendar is clear, but the daily news check is old.':'No big news is close.'} You are within your limits. <b>It can still lose</b>, so always set the stop.</p>`;
+const bigText=x=>`There is a ${x.s.dir>0?'buy':'sell'} signal on ${x.n}, but it is too big for your $${balance().toLocaleString('en-US')} demo. The smallest size would risk more than 1%.`;
 function goldNote(L){const x=MK==='gold'&&L[0],b=balance();if(!x||x.s.risk<=b*.01)return'';const m=Math.ceil(x.s.risk/5)*500;
  return`<p class="note" style="margin:14px 0 0"><b>Your demo balance is small for gold.</b> The smallest gold trade (0.01) risks about $${x.s.risk.toFixed(0)} right now. That is ${(x.s.risk/b*100).toFixed(1)}% of $${b.toLocaleString('en-US')}, and the limit is 1%. Open a demo with at least $${m.toLocaleString('en-US')}, then change the balance in the Guide.</p>`}
 const nextCheckRaw=()=>D.length?Math.max(...D.map(x=>x.next)):0;
@@ -326,7 +335,7 @@ function journal(){
 function draw(){card();openbox();list();journal();if(!$('p-chart').hidden)chart()}
 function page(p){const sw=p==='trade'&&sty==='swing';for(const q of['trade','chart','journal'])$('p-'+q).hidden=!sw;for(const q of['style','backup'])$('p-'+q).hidden=p!=='trade';for(const q of['crypto','news','guide'])$('p-'+q).hidden=q!==p;$('p-fast').hidden=p!=='trade'||sw;$('sty').value=sty;document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-current',b.dataset.p===p));scrollTo(0,0);if(p==='trade'){if(sw)draw();else fdraw()}if(p==='news')news();if(p==='crypto'){cdraw();cload()}}
 async function check(){
- const say=t=>{if($('msg'))$('msg').textContent=t};if(busy)return;const key=LS.get('key1');if(!key)return;
+ const say=t=>{if($('msg'))$('msg').textContent=t};if(busy)return;if(!NW)loadNews();const key=LS.get('key1');if(!key)return;
  const mk=MK,N=syms().length,wait=Math.ceil(need(N)/1e3);if(wait>0)return say(`Please wait ${wait} seconds. The free plan has a limit.`);
  busy=1;last=Date.now();spend(N);say(mk==='gold'?'Checking gold.':'Checking 8 pairs.');let err='';
  try{let j;try{j=await(await fetch('https://api.twelvedata.com/time_series?'+new URLSearchParams({symbol:syms().join(','),interval:'4h',outputsize:1500,timezone:'UTC',apikey:key}))).json()}catch{throw Error('Could not reach the price service. Check your internet and try again.')}
@@ -443,13 +452,14 @@ function fusd(q){if(q==='USD')return 1;let x=fxd(q+'/USD');if(x)return x.now;x=f
 function fblock(now=Date.now()){
  const c=nyc(now);if(!fin1(now-Q15)){const s=fnext(now),e=nyc(s-Q15);const a=s-(e.m-180)*6e4;return{t:`${fday(c)||/Sat|Sun/.test(c.wd)?'':'The market is quiet or closed for the holiday. '}${FS().name} signals come between ${tm(a)} and ${tm(a+(FS().end-180)*6e4)} your time, on weekdays.`,next:s}}
  if(nOld()&&c.m>=480&&c.m<560)return{t:'Big US news often comes out at 8:30 AM New York time. Wait until '+tm(now+(560-c.m)*6e4)+'.'};
- const d=new Date(now).toDateString();if(FL.filter(t=>t.r<0&&!t.practice&&new Date(t.c).toDateString()===d).length>=2)return{t:'You had 2 losses today. That is the daily limit. Come back tomorrow.'};
- if(fopens().length>=2)return{t:'You already have 2 trades open. That is the limit.'};return null}
+ if(lostToday(now)>=2)return{t:'You had 2 losses today. That is the daily limit. Come back tomorrow.'};
+ if(allOpen().length>=2)return{t:'You already have 2 trades open, counting all styles. That is the limit.'};return null}
 function fstat(x){if(!x.s.dir)return{t:'Wait'};const W=x.s.dir>0?'Buy':'Sell';
  if(x.s.risk/pip(x.n)<fmin(x.n))return{t:'Too quiet',why:'It broke out, but it is moving too little to cover the cost.'};
- if(fopens().some(t=>t.n===x.n))return{t:'Already open'};const b=sameBet(x.n,x.s.dir,fopens());if(b)return{t:W+' skipped',why:`It is the same bet as your open ${b.n} trade.`};
+ if(allOpen().some(t=>t.n===x.n))return{t:'Already open'};const b=sameBet(x.n,x.s.dir,allOpen());if(b)return{t:W+' skipped',why:`It is the same bet as your open ${b.n} trade.`};
+ const z=tooBig(x,fusd(x.n.slice(4)));if(z)return z;
  if(Math.abs(x.now-x.s.close)>x.s.risk*.15)return{t:W+' too late',why:'The price has already moved too far.'};
- const h=hold(x.n);if(h)return{t:W+' on hold',why:'Big news: '+h.why,hold:h};return{t:W+' signal',ok:1}}
+ const h=hold(x.n);if(h)return{t:W+' on hold',why:(h.load?'':'Big news: ')+h.why,hold:h};return{t:W+' signal',ok:1}}
 const fstale=()=>!FD.length||Date.now()>=Math.max(...FD.map(x=>x.last))+2*Q15;
 const fpick=()=>fstale()||fblock()?null:FD.filter(x=>fin1(x.last)&&fstat(x).ok).sort((a,b)=>b.s.risk/pip(b.n)-a.s.risk/pip(a.n))[0]||null;
 function readFast(j){const out=[],bad=[];if(MK==='gold'&&j.values)j={[GOLD]:j};for(const n of syms()){try{const raw=j[n].values.map(v=>({u:utc(v.datetime),o:+v.open,h:+v.high,l:+v.low,c:+v.close})).reverse(),fin=raw.filter(v=>v.u+Q15<=Date.now());if(fin.length<120||raw.some(v=>!(v.c>0&&v.u)))throw 0;
@@ -457,8 +467,8 @@ function readFast(j){const out=[],bad=[];if(MK==='gold'&&j.values)j={[GOLD]:j};f
 function fsteps(x,d,practice){
  const n=x.n,risk=practice?Math.max(x.s.risk,fmin(n)*pip(n)):x.s.risk,e=practice?x.now:x.s.close,st=e-d*risk,tg=e+d*risk,r=fusd(n.slice(4)),one=r?unit(n)*risk*r:null,lots=practice||!one?.01:Math.max(.01,Math.floor(balance()*.005/one+1e-6)/100),loss=one?lots*100*one:null,by=practice?Date.now()+FS().hold:x.last+Q15+FS().hold;
  const L=[['Open this pair',n.replace('/',''),1],['Volume (top row)',lots.toFixed(2),1],['Left box, stop (SL)',fx(n,st),1],['Right box, target (TP)',fx(n,tg),1],['Press this button',(d>0?'BUY':'SELL')+' BY MARKET',0],['Close it yourself by',tm(by),0]];
- return{e,st,tg,lots,by,html:`<ol class="steps">${L.map((s,i)=>`<li><i>${i+1}</i><div><span>${s[0]}</span><b>${esc(s[1])}</b></div>${s[2]?`<button data-c="${esc(s[1])}" aria-label="Copy ${s[0]}">Copy</button>`:'<span></span>'}</li>`).join('')}</ol>
- <p>Only if the MT5 price is between <b>${fx(n,e-risk*.15)}</b> and <b>${fx(n,e+risk*.15)}</b>.</p>${loss?`<p>The most you should lose or gain is about <b>$${loss.toFixed(2)}</b>. Most of these trades end at the time limit, for less than that.${loss>balance()*.01&&!practice?` The smallest size risks ${(loss/balance()*100).toFixed(1)}% of your balance, more than the 1% maximum. Skip this one, or use a demo with a bigger balance.`:''}</p>`:''}`}}
+ return{e,st,tg,lots,by,loss,html:`<ol class="steps">${L.map((s,i)=>`<li><i>${i+1}</i><div><span>${s[0]}</span><b>${esc(s[1])}</b></div>${s[2]?`<button data-c="${esc(s[1])}" aria-label="Copy ${s[0]}">Copy</button>`:'<span></span>'}</li>`).join('')}</ol>
+ <p>Only if the MT5 price is between <b>${fx(n,e-risk*.15)}</b> and <b>${fx(n,e+risk*.15)}</b>.</p>${loss?`<p>The most you should lose or gain is about <b>$${loss.toFixed(2)}</b>. Most of these trades end at the time limit, for less than that.${loss>balance()*.01&&!practice?` The smallest size risks more than 1% of your balance.`:''}</p>`:''}`}}
 function fwire(I,x,d,q,practice){I.querySelectorAll('[data-c]').forEach(b=>b.onclick=async()=>{try{await navigator.clipboard.writeText(b.dataset.c);b.textContent='Copied'}catch{b.textContent='Type it'}setTimeout(()=>b.textContent='Copy',1800)});
  $('fplaced').onclick=()=>{FL.push({id:Date.now(),n:x.n,d,e:q.e,st:q.st,tg:q.tg,lots:q.lots,o:Date.now(),by:q.by,y:sty==='scalp'?'scalp':'day',...(practice?{practice:1}:{})});fsave();fmode=null;fdraw();$('fopen').scrollIntoView()}}
 function fcard(){
@@ -470,10 +480,10 @@ function fcard(){
  if(fmode){const x=fxd(fmode.n),q=fsteps(x,fmode.d,1);I.innerHTML=`<h1>Practice ${fmode.d>0?'BUY':'SELL'}</h1><p class="sub">${esc(x.n)}. For learning the steps only. This is not a signal and does not count in your score.</p>${q.html}<div class="row"><button class="white" id="fplaced">I placed this trade</button><button id="fback">Back</button></div>`;fwire(I,x,fmode.d,q,1);$('fback').onclick=()=>{fmode=null;fcard()};return}
  const x=fpick();
  if(x){const d=x.s.dir,W=d>0?'BUY':'SELL',q=fsteps(x,d);C.style.setProperty('--k',d>0?'var(--buy)':'var(--sell)');document.title=`${W} ${x.n}`;
-  I.innerHTML=`<h1>${W} ${esc(x.n)}</h1><p class="sub">${FS().name} signal, demo only. The price broke ${d>0?'above its highest':'below its lowest'} point of the last 24 hours. Good until ${tm(x.last+2*Q15)}.</p><p>${toneLine(x.n,d)}</p>${q.html}<div class="row"><button class="white" id="fplaced">I placed this trade</button><button id="fchk">Check again</button><span id="fmsg" role="status"></span></div><p style="margin:14px 0 0;font-size:15px">In 9 years of past ${MK==='gold'?'gold ':''}prices, this rule ${fpast()}. Use it to practise, not to make money.</p>`;
+  I.innerHTML=`<h1>${W} ${esc(x.n)}</h1><p class="sub">${FS().name} signal, demo only. The price broke ${d>0?'above its highest':'below its lowest'} point of the last 24 hours. Good until ${tm(x.last+2*Q15)}.</p><p>${toneLine(x.n,d)}</p>${q.html}${safe(q.loss)}<div class="row"><button class="white" id="fplaced">I placed this trade</button><button id="fchk">Check again</button><span id="fmsg" role="status"></span></div><p style="margin:14px 0 0;font-size:15px">In 9 years of past ${MK==='gold'?'gold ':''}prices, this rule ${fpast()}. Use it to practise, not to make money.</p>`;
   fwire(I,x,d,q);bind();const id=x.n+x.last;if(id!==fsaid){fsaid=id;try{navigator.vibrate&&navigator.vibrate([200,100,200])}catch{}}return}
- const bl=fblock(),hd=FD.filter(z=>fin1(z.last)).map(z=>({z,s:fstat(z)})).find(q=>q.s.hold);
- I.innerHTML=`<h1>WAIT</h1><p class="sub">${bl?esc(bl.t):fstale()?'A new 15-minute candle has finished, so these results are old. Tap Check now.':hd?esc(`There is a ${hd.z.s.dir>0?'buy':'sell'} signal on ${hd.z.n}, but big news is close: ${hd.s.hold.why}`):MK==='gold'?'Gold has not broken out of its 24-hour range with enough movement.':'No pair has broken out of its 24-hour range with enough movement.'}</p>${bl&&bl.next?`<p>Next chance: <b>${clock(bl.next)}</b></p>`:bl?'':'<p>Keep this page open. It checks again every 15 minutes.</p>'}${again('white')}${goldNote(FD)}<p style="margin:18px 0 8px">Just want to learn the steps?</p><button id="fprac">Practise a trade</button>`;
+ const bl=fblock(),bg=FD.find(z=>fin1(z.last)&&fstat(z).big),hd=FD.filter(z=>fin1(z.last)).map(z=>({z,s:fstat(z)})).find(q=>q.s.hold);
+ I.innerHTML=`<h1>WAIT</h1><p class="sub">${bl?esc(bl.t):fstale()?'A new 15-minute candle has finished, so these results are old. Tap Check now.':hd?esc(`There is a ${hd.z.s.dir>0?'buy':'sell'} signal on ${hd.z.n}, ${holdTxt(hd.s.hold)}`):bg?esc(bigText(bg)):MK==='gold'?'Gold has not broken out of its 24-hour range with enough movement.':'No pair has broken out of its 24-hour range with enough movement.'}</p>${bl&&bl.next?`<p>Next chance: <b>${clock(bl.next)}</b></p>`:bl?'':'<p>Keep this page open. It checks again every 15 minutes.</p>'}${again('white')}${goldNote(FD)}<p style="margin:18px 0 8px">Just want to learn the steps?</p><button id="fprac">Practise a trade</button>`;
  bind();$('fprac').onclick=()=>{const z=fxd($('fsel').value)||FD[0];fmode={n:z.n,d:z.now>=z.raw[Math.max(0,z.raw.length-20)].c?1:-1};fcard();scrollTo(0,0)}}
 function ftime(t){const x=fxd(t.n),l=t.by-Date.now(),R=x?t.d*(x.now-t.e)/Math.abs(t.e-t.st):0;let s='';
  if(x)for(const c of x.raw){if(c.u<t.o)continue;if(t.d>0?c.l<=t.st:c.h>=t.st){s='The price has reached your stop. Check MT5, then tap Hit stop.';break}if(t.d>0?c.h>=t.tg:c.l<=t.tg){s='The price has reached your target. Check MT5, then tap Hit target.';break}}
@@ -508,7 +518,7 @@ function fscore(){const me=sty==='scalp'?'scalp':'day',mine=FL.filter(t=>fst(t)=
  const A=mine.filter(t=>t.r!==undefined).sort((p,q)=>q.c-p.c);$('fhist').innerHTML=A.length?`<table><tr><th>Closed</th><th>Trade</th><th>Result</th></tr>${A.slice(0,60).map(t=>`<tr><td>${new Date(t.c).toLocaleString([],{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})}</td><td>${t.d>0?'Buy':'Sell'} ${esc(t.n)}${t.practice?' (practice)':''}</td><td>${t.r>0?'+':''}${t.r}R</td></tr>`).join('')}</table>`:''}
 function fdraw(){fcard();fopenbox();flist();fscore();if(!$('p-fast').hidden)fchart()}
 async function fcheck(){
- clearTimeout(ftm);ftm=0;const key=LS.get('key1');if(!key||fbusy||$('p-fast').hidden)return;
+ clearTimeout(ftm);ftm=0;const key=LS.get('key1');if(!key||fbusy||$('p-fast').hidden)return;if(!NW&&nbad)loadNews();
  const mk=MK,N=syms().length,w=need(N);if(w>0){fmsg=`Loading in ${Math.ceil(w/1e3)} seconds. The free plan allows 8 price checks a minute.`;ftm=setTimeout(fcheck,Math.min(w,1000));if($('fmsg'))$('fmsg').textContent=fmsg;else if(!fmode)fcard();return}
  fbusy=1;fat=Date.now();spend(N);fmsg=mk==='gold'?'Checking gold.':'Checking 8 pairs.';if($('fmsg'))$('fmsg').textContent=fmsg;fmsg='';
  try{let j;try{j=await(await fetch('https://api.twelvedata.com/time_series?'+new URLSearchParams({symbol:syms().join(','),interval:'15min',outputsize:300,timezone:'UTC',apikey:key}))).json()}catch{throw Error('Could not reach the price service. Check your internet and try again.')}
