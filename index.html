@@ -17,8 +17,8 @@ button{cursor:pointer;font-weight:600}button:disabled{opacity:.5}input,textarea{
 nav{position:fixed;inset:auto 0 0;background:var(--bg);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(4,1fr);padding-bottom:env(safe-area-inset-bottom)}
 nav button{border:0;border-radius:0;min-height:62px;padding:4px;border-top:4px solid transparent}nav [aria-current=true]{border-top-color:var(--ink)}
 table{width:100%;border-collapse:collapse;font-size:15px}td,th{text-align:left;padding:8px 8px 8px 0;border-top:1px solid var(--line);vertical-align:top}th{border:0;color:var(--soft)}
-#card,#ccard{background:var(--k,var(--wait));color:#fff}#card h1,#ccard h1{font-size:clamp(50px,15vw,84px)}#card .sub,#ccard .sub{font-size:19px;margin:6px 0 14px}
-#card .white,#ccard .white{background:#fff;color:#141211;border-color:#fff}
+#card,#ccard,#fcard{background:var(--k,var(--wait));color:#fff}#card h1,#ccard h1,#fcard h1{font-size:clamp(50px,15vw,84px)}#card .sub,#ccard .sub,#fcard .sub{font-size:19px;margin:6px 0 14px}
+#card .white,#ccard .white,#fcard .white{background:#fff;color:#141211;border-color:#fff}
 .steps{list-style:none;margin:0 0 14px;padding:0;background:#fff;color:#141211;border-radius:8px}
 .steps li{display:grid;grid-template-columns:30px minmax(0,1fr) auto;gap:8px;align-items:center;padding:10px 12px;border-top:1px solid #ddd8d4}.steps li:first-child{border:0}
 .steps i{font-style:normal;font-weight:600;color:#6a635f}.steps span{display:block;font-size:15px;color:#4f4945}.steps b{font-size:23px;line-height:1.2}.steps button{min-width:84px;padding:6px 10px}
@@ -26,18 +26,23 @@ table{width:100%;border-collapse:collapse;font-size:15px}td,th{text-align:left;p
 .pr{display:grid;grid-template-columns:88px minmax(0,1fr) auto;gap:10px;width:100%;text-align:left;border:0;border-top:1px solid var(--line);border-radius:0;padding:12px 0;align-items:center;font-weight:400}
 .bar{height:10px;background:var(--tile);position:relative}.bar i{position:absolute;top:-3px;width:4px;height:16px;background:var(--ink)}
 .tr{background:var(--tile);border-radius:8px;padding:14px;margin-bottom:12px}
-#cbox,#ccbox{background:#161616;color:#eee}#tfs{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;margin-bottom:12px}#tfs button{padding:0;font-size:15px;border-color:#666}#tfs [aria-pressed=true]{background:#fff;color:#141211;border-color:#fff}#csel option,#csel2 option{color:#111;background:#fff}#svg{width:100%;height:420px;display:block}#csvg{width:100%;height:400px;display:block}
+#cbox,#ccbox,#fbox{background:#161616;color:#eee}#ftfs{grid-template-columns:repeat(3,minmax(0,1fr))}#tfs{grid-template-columns:repeat(7,minmax(0,1fr))}#tfs,#ftfs{display:grid;gap:5px;margin-bottom:12px}#tfs button,#ftfs button{padding:0;font-size:15px;border-color:#666}#tfs [aria-pressed=true],#ftfs [aria-pressed=true]{background:#fff;color:#141211;border-color:#fff}#csel option,#csel2 option,#fsel option{color:#111;background:#fff}#svg{width:100%;height:420px;display:block}#csvg,#fsvg{width:100%;height:400px;display:block}
+#sty{display:grid;grid-template-columns:1fr 1fr;gap:8px}#sty button{line-height:1.25;padding:8px}#sty small{display:block;font-weight:400;font-size:15px}#sty [aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .big{font:800 42px/1 "Sofia Sans Condensed","Arial Narrow",sans-serif}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head><body>
 <main>
+<section id="p-style"><div class="in" style="padding-top:12px;padding-bottom:12px"><div id="sty" role="group" aria-label="Trading style"><button data-s="fast">Fast<small>up to 2 hours</small></button><button data-s="swing">Swing<small>a few days</small></button></div></div></section>
+<section id="p-fast" hidden><div id="fcard"><div class="in" id="fcin"></div></div>
+<div id="fbox"><div class="in"><h2 id="fct">Chart</h2><label class="row" id="fpickl" style="margin-bottom:12px">Show pair <select id="fsel" style="flex:1"></select></label><div id="ftfs" role="group" aria-label="Chart timeframe"></div><svg id="fsvg" role="img" aria-label="Fast candlestick chart"></svg><p id="fnote" style="font-size:15px;color:#bbb;margin:10px 0 0"></p></div></div>
+<div class="in"><div id="fopen"></div><h2>All pairs</h2><div id="flist"></div><h2 style="margin-top:28px">Your fast test</h2><div id="fscore"></div><div id="fhist"></div></div></section>
 <section id="p-trade"><div id="card"><div class="in" id="cardin"></div></div>
 <div id="p-chart"><div id="cbox"><div class="in"><h2 id="ctitle">Chart</h2><label class="row" id="cpick" style="margin-bottom:12px">Show pair <select id="csel" style="flex:1"></select></label><div id="tfs" role="group" aria-label="Chart timeframe"></div><svg id="svg" role="img" aria-label="Candlestick chart"></svg><p id="cnote" style="font-size:15px;color:#bbb;margin:10px 0 0"></p></div></div></div>
 <div class="in"><div id="openbox"></div><h2>All pairs</h2><div id="list"></div><p class="soft" id="stamp" role="status"></p></div></section>
 
-<section id="p-journal"><div class="in"><h2>Your demo test</h2><div id="score"></div><h3>Closed trades</h3><div id="hist"></div>
-<details id="old" hidden><summary style="min-height:44px">Older entries, before the new rule</summary><p class="soft">Kept for your records. They are not counted in the test.</p><pre id="oldt" style="white-space:pre-wrap;font-size:14px"></pre></details>
-<h3>Backup</h3><p class="soft">Forex and crypto trades are saved only in this browser. Copy a backup now and then.</p><div class="row"><button id="bcopy">Copy backup</button><button id="brest">Restore</button><span id="bmsg" role="status"></span></div><textarea id="btext" rows="4" hidden style="margin-top:10px" aria-label="Paste backup here"></textarea></div></section>
+<section id="p-journal"><div class="in"><h2>Your swing test</h2><div id="score"></div><h3>Closed trades</h3><div id="hist"></div>
+<details id="old" hidden><summary style="min-height:44px">Older entries, before the new rule</summary><p class="soft">Kept for your records. They are not counted in the test.</p><pre id="oldt" style="white-space:pre-wrap;font-size:14px"></pre></details></div></section>
+<section id="p-backup"><div class="in" style="padding-top:0"><h3>Backup</h3><p class="soft">Forex and crypto trades are saved only in this browser. Copy a backup now and then.</p><div class="row"><button id="bcopy">Copy backup</button><button id="brest">Restore</button><span id="bmsg" role="status"></span></div><textarea id="btext" rows="4" hidden style="margin-top:10px" aria-label="Paste backup here"></textarea></div></section>
 
 <section id="p-crypto" hidden><div id="ccard"><div class="in" id="ccin"></div></div>
 <div id="ccbox"><div class="in"><h2 id="cct">Chart</h2><label class="row" id="cpick2" style="margin-bottom:12px">Show coin <select id="csel2" style="flex:1"></select></label><svg id="csvg" role="img" aria-label="Daily price chart"></svg><p id="ccn" style="font-size:15px;color:#bbb;margin:10px 0 0"></p></div></div>
@@ -47,26 +52,35 @@ table{width:100%;border-collapse:collapse;font-size:15px}td,th{text-align:left;p
 
 <section id="p-guide" hidden><div class="in"><h2>Settings</h2>
 <label for="key1">Twelve Data key</label><input id="key1" type="password" autocomplete="off"><p class="soft">Free from <a href="https://twelvedata.com/register" style="color:inherit">twelvedata.com/register</a>. Saved only in this browser.</p>
-<label for="bal2">MT5 demo balance in dollars</label><input id="bal2" inputmode="numeric" value="1000"><p class="soft">Update it as your balance changes. Each trade risks 0.5% of it.</p>
+<label for="bal2">MT5 demo balance in dollars</label><input id="bal2" inputmode="numeric" value="1000"><p class="soft">Update it as your balance changes. Each forex trade risks 0.5% of it.</p>
 
 <h2 style="margin-top:30px">Email alerts</h2>
 <p id="alst" role="status">Checking status.</p>
 <p>GitHub can check prices for you, even when this site is closed, and email you when there is a trade. It uses the same rules as this site. Set it up once:</p>
 <ol style="padding-left:22px"><li>Open <a href="https://github.com/choyscorpio27-bot/pair-scanner/settings/secrets/actions/new" style="color:inherit">this GitHub page</a> and sign in.</li><li>In <b>Name</b>, type <b>TWELVE_DATA_KEY</b></li><li>In <b>Secret</b>, paste your Twelve Data key.</li><li>Tap <b>Add secret</b>.</li></ol>
 <p>GitHub keeps the key hidden. You then get an email that says your alerts are working.</p>
-<ul style="padding-left:22px"><li>Forex is checked after each 4-hour candle, and crypto after 8 AM Manila time. GitHub can run late, sometimes by hours, or skip a check.</li><li>Always open the site before you trade. It knows your open trades and has the latest price. If it says WAIT, do not trade.</li><li>Real alerts come from <b>github-actions</b>. Ignore any other message that says it is from this site.</li><li>GitHub pauses the checks if this site has no updates for 60 days.</li></ul>
+<ul style="padding-left:22px"><li>Forex alerts are for Swing only. They are checked after each 4-hour candle, and crypto after 8 AM Manila time. GitHub can run late, sometimes by hours, or skip a check.</li><li>Always open the site before you trade. It knows your open trades and has the latest price. If it says WAIT, do not trade.</li><li>Real alerts come from <b>github-actions</b>. Ignore any other message that says it is from this site.</li><li>GitHub pauses the checks if this site has no updates for 60 days.</li></ul>
 
-<h2 style="margin-top:30px">Forex: how to use it</h2>
+<h2 style="margin-top:30px">Fast or Swing?</h2>
+<p>Choose the style at the top of the Forex page. The site remembers it.</p>
+<table><tr><th></th><th>Fast</th><th>Swing</th></tr><tr><td>Between</td><td>Scalper and day trader</td><td>Swing trader</td></tr><tr><td>A trade lasts</td><td>Up to 2 hours</td><td>About 3.5 days</td></tr><tr><td>Trades</td><td>About 2 a day</td><td>About 2 a week</td></tr><tr><td>Past result</td><td>-0.008R a trade</td><td>+0.05R a trade</td></tr><tr><td>Email alerts</td><td>No, they would come too late</td><td>Yes</td></tr></table>
+<h3>How Fast works</h3>
+<ol style="padding-left:22px"><li>Open the Forex page in the afternoon or evening and keep it open. It checks every 15 minutes.</li><li>If it says BUY or SELL, copy the steps into MT5 straight away. A signal lasts 15 minutes at most.</li><li>Tap <b>I placed this trade</b>.</li><li>If it has not hit the stop or target after 2 hours, close it in MT5 yourself and save the closing price.</li></ol>
+<p><b>The rule:</b> a 15-minute candle closes above the highest or below the lowest price of the 24 hours before it. The stop is 5 times the average candle size, and the target is the same distance. If the stop would be under 40 pips, the pair is too quiet and is skipped. Signals come only from candles that start between 3 and 10 AM New York time.</p>
+<p><b>Fast trading lost in testing.</b> About 2,500 fast rules and settings were tried on real prices from November 2012 to March 2022, and none made money in the older years at a normal cost of 1.5 pips. The 40-pip limit was added afterwards because it cut the loss. With all limits, the Fast rule made 5,129 trades and won 47%, with 12 losses in a row at worst. Costs decide everything: at 1 pip it broke even, and at 2 pips it lost twice as much.</p>
+<p class="soft">M1 and M5 were not tested, because no price history was available for them.</p>
+
+<h2 style="margin-top:30px">Swing: how to use it</h2>
 <ol style="padding-left:22px"><li>Open the site around the check time shown on the Forex page.</li><li>If it says WAIT, close it. Nothing to do.</li><li>If it says BUY or SELL, copy the steps into MT5 in order.</li><li>Tap <b>I placed this trade</b>, then leave the trade alone. It usually takes a few days.</li><li>When it closes, tap how it ended.</li></ol>
 
 <p class="soft">The chart buttons go from M1 (1 minute) to D1 (1 day). They only change the picture, not the signal. Short timeframes jump around a lot, so do not trade from them.</p>
-<h2 style="margin-top:30px">Forex: the rule</h2>
+<h2 style="margin-top:30px">Swing: the rule</h2>
 <p><b>Buy</b> when a 4-hour candle closes above the highest price of the 20 candles before it. <b>Sell</b> when it closes below the lowest. The stop is twice the average candle size (ATR 14). The target is twice the stop distance.</p>
 <h3>Safety limits</h3>
 <ul style="padding-left:22px"><li>Risk 0.5% of the balance on each trade. On a small balance the smallest size can risk more, but never go over 1%.</li><li>No more than 2 trades open.</li><li>No second trade that is the same bet, such as selling the dollar twice.</li><li>Stop for the day after 2 losses.</li><li>No new trades from 2 hours before to 1 hour after big news for that currency. See the News page.</li><li>No new trades late on Friday or from December 23 to January 2.</li></ul>
 <p class="soft">The limit on open trades, the same-bet limit and the 2-loss limit were part of the 10-year test. The Friday, news and holiday limits are common sense and were not tested.</p>
 
-<h2 style="margin-top:30px">Forex: what 10 years of prices showed</h2>
+<h2 style="margin-top:30px">Swing: what 10 years of prices showed</h2>
 <table><tr><th>Rule</th><th>Trades</th><th>Won</th><th>Average</th></tr><tr><td>Old card on this site, 1 hour</td><td>7,094</td><td>34%</td><td>-0.05R</td></tr><tr><td>New rule with limits, 4 hour</td><td>1,049</td><td>36%</td><td>+0.05R</td></tr></table>
 <p style="margin-top:12px"><b>The new rule roughly breaks even. It is not proven to make money.</b> +0.05R is too small to tell apart from luck, and overnight fees are not included. Use it to learn on demo.</p>
 <ul style="padding-left:22px"><li>Longest losing run: 11 trades.</li><li>Worst drop: 28 times the amount risked on one trade.</li><li>About 2 trades a week, lasting about 3.5 days each.</li></ul>
@@ -142,7 +156,7 @@ function clean(j){const ti=x=>{const t=Date.parse(x);if(!Number.isFinite(t))thro
  return{at:ti(j.updated),ev:(j.events||[]).map(e=>({t:ti(e.t),m:Math.min(720,Math.max(0,+e.m||0))*6e4,c:cs(e.c),n:tx(e.n,120)})).filter(e=>e.c.length).sort((a,b)=>a.t-b.t),
  tone:Object.fromEntries(CUR.filter(c=>j.tone&&j.tone[c]&&['strong','weak','mixed'].includes(j.tone[c].v)).map(c=>[c,{v:j.tone[c].v,why:tx(j.tone[c].why,220)}])),
  crypto:j.crypto&&['strong','weak','mixed'].includes(j.crypto.v)?{v:j.crypto.v,why:tx(j.crypto.why,260)}:null,caution:(j.caution||[]).map(x=>({c:cs(x.c),until:Math.min(ti(x.until),ti(j.updated)+1728e5),why:tx(x.why,200)})).filter(x=>x.c.length),brief:tx(j.brief,900),src:(j.sources||[]).filter(x=>/^https:\/\//.test(x.u)).slice(0,8).map(x=>({n:tx(x.n,60),u:String(x.u)}))}}
-async function loadNews(){try{NW=clean(await(await fetch('news.json?t='+Math.floor(Date.now()/6e5),{cache:'no-store'})).json());nbad=0}catch{nbad=1}if(!$('p-news').hidden)news();if(D.length&&!mode){card();list()}}
+async function loadNews(){try{NW=clean(await(await fetch('news.json?t='+Math.floor(Date.now()/6e5),{cache:'no-store'})).json());nbad=0}catch{nbad=1}if(!$('p-news').hidden)news();if(D.length&&!mode){card();list()}if(FD.length&&!fmode)fcard()}
 const nOld=()=>!NW||Date.now()-NW.at>3456e5; // over 4 days
 const inPair=(n,c)=>c.some(x=>n.split('/').includes(x));
 function hold(n,now=Date.now()){if(!NW)return null;
@@ -288,7 +302,7 @@ function journal(){
  const o=LS.get('trades');$('old').hidden=!o;$('oldt').textContent=o||'';
 }
 function draw(){card();openbox();list();journal();if(!$('p-chart').hidden)chart()}
-function page(p){for(const q of['trade','chart','journal','crypto','news','guide'])$('p-'+q).hidden=['crypto','news','guide'].includes(q)?q!==p:p!=='trade';document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-current',b.dataset.p===p));scrollTo(0,0);if(p==='trade')draw();if(p==='news')news();if(p==='crypto'){cdraw();cload()}}
+function page(p){const sw=p==='trade'&&sty==='swing';for(const q of['trade','chart','journal'])$('p-'+q).hidden=!sw;for(const q of['style','backup'])$('p-'+q).hidden=p!=='trade';for(const q of['crypto','news','guide'])$('p-'+q).hidden=q!==p;$('p-fast').hidden=p!=='trade'||sw;document.querySelectorAll('#sty button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.s===sty));document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-current',b.dataset.p===p));scrollTo(0,0);if(p==='trade'){if(sw)draw();else fdraw()}if(p==='news')news();if(p==='crypto'){cdraw();cload()}}
 async function check(){
  const say=t=>{if($('msg'))$('msg').textContent=t};if(busy)return;const key=LS.get('key1');if(!key)return;
  const wait=Math.ceil(need(8)/1e3);if(wait>0)return say(`Please wait ${wait} seconds. The free plan has a limit.`);
@@ -305,9 +319,9 @@ async function check(){
 $('key1').value=LS.get('key1')||'';$('bal2').value=LS.get('bal')||'1000';
 $('key1').onchange=()=>{LS.set('key1',$('key1').value.trim());last=0};$('bal2').onchange=()=>LS.set('bal',balance());
 $('csel').onchange=()=>{seq++;clearTimeout(cd);chart()};document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>page(b.dataset.p));
-$('bcopy').onclick=async()=>{const t=JSON.stringify({f:LOG,c:CL});try{await navigator.clipboard.writeText(t);$('bmsg').textContent='Copied. Paste it somewhere safe.'}catch{$('btext').hidden=false;$('btext').value=t;$('bmsg').textContent='Copy the text below.'}};
+$('bcopy').onclick=async()=>{const t=JSON.stringify({f:LOG,c:CL,s:FL});try{await navigator.clipboard.writeText(t);$('bmsg').textContent='Copied. Paste it somewhere safe.'}catch{$('btext').hidden=false;$('btext').value=t;$('bmsg').textContent='Copy the text below.'}};
 $('brest').onclick=()=>{const b=$('btext');if(b.hidden||!b.value.trim()){b.hidden=false;b.focus();$('bmsg').textContent='Paste your backup, then tap Restore again.';return}
- try{const j=JSON.parse(b.value),a=Array.isArray(j)?j:j.f,c=Array.isArray(j)?[]:j.c;if(!Array.isArray(c)||c.some(t=>!COINS.includes(t.n)||![t.id,t.e,t.s,t.tg,t.amt,t.o,t.od].every(Number.isFinite)||t.r!==undefined&&![t.r,t.pl,t.c].every(Number.isFinite)))throw 0;if(!Array.isArray(a)||a.some(t=>!/^[A-Z]{3}\/[A-Z]{3}$/.test(t.n)||![t.id,t.d,t.e,t.st,t.tg,t.o].every(Number.isFinite)||t.r!==undefined&&!Number.isFinite(t.r)))throw 0;const m=new Map([...LOG,...a].map(t=>[t.id,t]));LOG=[...m.values()];save();CL=[...new Map([...CL,...c].map(t=>[t.id,t])).values()];csave();b.value='';b.hidden=true;$('bmsg').textContent='Restored.';draw()}catch{$('bmsg').textContent='That is not a valid backup.'}};
+ try{const j=JSON.parse(b.value),a=Array.isArray(j)?j:j.f,c=Array.isArray(j)?[]:j.c,f=j.s||[];if(!Array.isArray(f)||f.some(t=>!PAIRS.includes(t.n)||![t.id,t.d,t.e,t.st,t.tg,t.o,t.by].every(Number.isFinite)||t.r!==undefined&&![t.r,t.c].every(Number.isFinite)))throw 0;if(!Array.isArray(c)||c.some(t=>!COINS.includes(t.n)||![t.id,t.e,t.s,t.tg,t.amt,t.o,t.od].every(Number.isFinite)||t.r!==undefined&&![t.r,t.pl,t.c].every(Number.isFinite)))throw 0;if(!Array.isArray(a)||a.some(t=>!/^[A-Z]{3}\/[A-Z]{3}$/.test(t.n)||![t.id,t.d,t.e,t.st,t.tg,t.o].every(Number.isFinite)||t.r!==undefined&&!Number.isFinite(t.r)))throw 0;const m=new Map([...LOG,...a].map(t=>[t.id,t]));LOG=[...m.values()];save();CL=[...new Map([...CL,...c].map(t=>[t.id,t])).values()];csave();FL=[...new Map([...FL,...f].map(t=>[t.id,t])).values()];fsave();b.value='';b.hidden=true;$('bmsg').textContent='Restored.';draw();fdraw()}catch{$('bmsg').textContent='That is not a valid backup.'}};
 const ro=new ResizeObserver(()=>{if(!$('p-chart').hidden)chart()});ro.observe($('svg'));
 // ---------- Crypto: pretend trades only, buy only, daily prices ----------
 const COINS=['BTC','ETH','BNB','XRP','ADA','DOGE','LTC','LINK'],CNAME={BTC:'Bitcoin',ETH:'Ethereum',BNB:'BNB',XRP:'XRP',ADA:'Cardano',DOGE:'Dogecoin',LTC:'Litecoin',LINK:'Chainlink'},FEE=.005,DAY=864e5,START=1000;
@@ -384,13 +398,113 @@ async function cload(force){
  cbusy=0;cdraw();
 }
 $('csel2').onchange=cchart;const ro2=new ResizeObserver(()=>{if(!$('p-crypto').hidden)cchart()});ro2.observe($('csvg'));
+// ---------- Fast style: 15-minute breakouts, closed within 2 hours. Demo practice, own score ----------
+const Q15=9e5,HOLDT=72e5,MINP=40,FTF={M1:['1min',6e4],M5:['5min',3e5],M15:['15min',Q15]};
+/*FLOGIC*/
+function fsig(k){ // k: finished 15-minute candles [open,high,low,close], oldest first
+ const n=k.length;let a=0;for(let i=1;i<n;i++){const t=Math.max(k[i][1]-k[i][2],Math.abs(k[i][1]-k[i-1][3]),Math.abs(k[i][2]-k[i-1][3]));a=i<15?a+t/14:(a*13+t)/14}
+ const p=k.slice(-97,-1),q=k.slice(-96),hi=Math.max(...p.map(x=>x[1])),lo=Math.min(...p.map(x=>x[2])),c=k[n-1][3];
+ return{dir:c>hi?1:c<lo?-1:0,close:c,risk:5*a,nhi:Math.max(...q.map(x=>x[1])),nlo:Math.min(...q.map(x=>x[2]))}}
+/*FEND*/
+let FL=[],FD=[],fat=0,fbusy=0,ftm=0,fmsg='',fmode=null,ftf='M15',fseq=0,fcd=0,fsaid='';
+let sty=location.hash==='#swing'?'swing':LS.get('style')==='swing'?'swing':'fast';
+try{FL=JSON.parse(LS.get('flog')||'[]');if(!Array.isArray(FL))FL=[]}catch{}
+const fsave=()=>LS.set('flog',JSON.stringify(FL)),fxd=n=>FD.find(x=>x.n===n),fopens=()=>FL.filter(t=>t.r===undefined&&!t.practice),tm=t=>new Date(t).toLocaleTimeString([],{hour:'numeric',minute:'2-digit'});
+const NYF=new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',weekday:'short',hour:'2-digit',minute:'2-digit',month:'numeric',day:'numeric',hourCycle:'h23'});
+const nyc=t=>{const f=NYF.formatToParts(t),g=k=>f.find(x=>x.type===k).value;return{wd:g('weekday'),m:+g('hour')*60+ +g('minute'),mo:+g('month'),d:+g('day')}};
+const fday=c=>!/Sat|Sun/.test(c.wd)&&!(c.mo===12&&(c.d===24||c.d===25)||c.mo===1&&c.d===1),fin1=u=>{const c=nyc(u);return fday(c)&&c.m>=180&&c.m<600}; // candle starts 3 to 10 AM New York
+function fnext(t=Date.now()){let u=Math.ceil(t/Q15)*Q15;for(let i=0;i<900&&!fin1(u-Q15);i++)u+=Q15;return u}
+function fusd(q){if(q==='USD')return 1;let x=fxd(q+'/USD');if(x)return x.now;x=fxd('USD/'+q);return x?1/x.now:null}
+function fblock(now=Date.now()){
+ const c=nyc(now);if(!fin1(now-Q15)){const s=fnext(now),e=nyc(s-Q15);const a=s-(e.m-180)*6e4;return{t:`${fday(c)||/Sat|Sun/.test(c.wd)?'':'The market is quiet or closed for the holiday. '}Fast trades start between ${tm(a)} and ${tm(a+252e5)} your time, on weekdays.`,next:s}}
+ if(nOld()&&c.m>=480&&c.m<560)return{t:'Big US news often comes out at 8:30 AM New York time. Wait until '+tm(now+(560-c.m)*6e4)+'.'};
+ const d=new Date(now).toDateString();if(FL.filter(t=>t.r<0&&!t.practice&&new Date(t.c).toDateString()===d).length>=2)return{t:'You had 2 fast losses today. That is the daily limit. Come back tomorrow.'};
+ if(fopens().length>=2)return{t:'You already have 2 fast trades open. That is the limit.'};return null}
+function fstat(x){if(!x.s.dir)return{t:'Wait'};const W=x.s.dir>0?'Buy':'Sell';
+ if(x.s.risk/pip(x.n)<MINP)return{t:'Too quiet',why:'It broke out, but it is moving too little to cover the cost.'};
+ if(fopens().some(t=>t.n===x.n))return{t:'Already open'};const b=sameBet(x.n,x.s.dir,fopens());if(b)return{t:W+' skipped',why:`It is the same bet as your open ${b.n} trade.`};
+ if(Math.abs(x.now-x.s.close)>x.s.risk*.15)return{t:W+' too late',why:'The price has already moved too far.'};
+ const h=hold(x.n);if(h)return{t:W+' on hold',why:'Big news: '+h.why,hold:h};return{t:W+' signal',ok:1}}
+const fstale=()=>!FD.length||Date.now()>=Math.max(...FD.map(x=>x.last))+2*Q15;
+const fpick=()=>fstale()||fblock()?null:FD.filter(x=>fin1(x.last)&&fstat(x).ok).sort((a,b)=>b.s.risk/pip(b.n)-a.s.risk/pip(a.n))[0]||null;
+function readFast(j){const out=[],bad=[];for(const n of PAIRS){try{const raw=j[n].values.map(v=>({u:utc(v.datetime),o:+v.open,h:+v.high,l:+v.low,c:+v.close})).reverse(),fin=raw.filter(v=>v.u+Q15<=Date.now());if(fin.length<120||raw.some(v=>!(v.c>0&&v.u)))throw 0;
+ out.push({n,raw,now:raw[raw.length-1].c,last:fin[fin.length-1].u,s:fsig(fin.map(v=>[v.o,v.h,v.l,v.c]))})}catch{bad.push(n)}}return{out,bad}}
+function fsteps(x,d,practice){
+ const n=x.n,risk=practice?Math.max(x.s.risk,MINP*pip(n)):x.s.risk,e=practice?x.now:x.s.close,st=e-d*risk,tg=e+d*risk,r=fusd(n.slice(4)),one=r?1e3*risk*r:null,lots=practice||!one?.01:Math.max(.01,Math.floor(balance()*.005/one+1e-6)/100),loss=one?lots*100*one:null,by=practice?Date.now()+HOLDT:x.last+Q15+HOLDT;
+ const L=[['Open this pair',n.replace('/',''),1],['Volume (top row)',lots.toFixed(2),1],['Left box, stop (SL)',fx(n,st),1],['Right box, target (TP)',fx(n,tg),1],['Press this button',(d>0?'BUY':'SELL')+' BY MARKET',0],['Close it yourself by',tm(by),0]];
+ return{e,st,tg,lots,by,html:`<ol class="steps">${L.map((s,i)=>`<li><i>${i+1}</i><div><span>${s[0]}</span><b>${esc(s[1])}</b></div>${s[2]?`<button data-c="${esc(s[1])}" aria-label="Copy ${s[0]}">Copy</button>`:'<span></span>'}</li>`).join('')}</ol>
+ <p>Only if the MT5 price is between <b>${fx(n,e-risk*.15)}</b> and <b>${fx(n,e+risk*.15)}</b>.</p>${loss?`<p>The most you should lose or gain is about <b>$${loss.toFixed(2)}</b>. Most fast trades end at the time limit, for less than that.${loss>balance()*.01&&!practice?` The smallest size risks ${(loss/balance()*100).toFixed(1)}% of your balance, more than the 1% maximum. Skip this one.`:''}</p>`:''}`}}
+function fwire(I,x,d,q,practice){I.querySelectorAll('[data-c]').forEach(b=>b.onclick=async()=>{try{await navigator.clipboard.writeText(b.dataset.c);b.textContent='Copied'}catch{b.textContent='Type it'}setTimeout(()=>b.textContent='Copy',1800)});
+ $('fplaced').onclick=()=>{FL.push({id:Date.now(),n:x.n,d,e:q.e,st:q.st,tg:q.tg,lots:q.lots,o:Date.now(),by:q.by,...(practice?{practice:1}:{})});fsave();fmode=null;fdraw();$('fopen').scrollIntoView()}}
+function fcard(){
+ const C=$('fcard'),I=$('fcin');C.style.removeProperty('--k');document.title='Pair scanner';
+ if(!LS.get('key1')){I.innerHTML='<h1>Set up first</h1><p class="sub">Paste your free Twelve Data key to get live prices.</p><input id="fk0" type="password" autocomplete="off" aria-label="Twelve Data key" style="margin-bottom:10px"><button class="white" id="fkgo">Save and check</button><p style="margin-top:12px">No key yet? Get one at <a href="https://twelvedata.com/register" style="color:#fff">twelvedata.com/register</a>.</p>';
+  $('fkgo').onclick=()=>{const v=$('fk0').value.trim();if(v){LS.set('key1',v);$('key1').value=v;fdraw();fcheck()}};return}
+ const again=w=>`<div class="row"><button class="${w}" id="fchk">Check now</button><span id="fmsg" role="status"></span></div>`,bind=()=>{$('fchk').onclick=()=>fcheck();$('fmsg').textContent=fmsg};
+ if(!FD.length){I.innerHTML=`<h1>${fbusy||ftm?'Loading':'Ready'}</h1><p class="sub">Checking 8 pairs for a fast trade.</p>${again('white')}`;bind();return}
+ if(fmode){const x=fxd(fmode.n),q=fsteps(x,fmode.d,1);I.innerHTML=`<h1>Practice ${fmode.d>0?'BUY':'SELL'}</h1><p class="sub">${esc(x.n)}. For learning the steps only. This is not a signal and does not count in your score.</p>${q.html}<div class="row"><button class="white" id="fplaced">I placed this trade</button><button id="fback">Back</button></div>`;fwire(I,x,fmode.d,q,1);$('fback').onclick=()=>{fmode=null;fcard()};return}
+ const x=fpick();
+ if(x){const d=x.s.dir,W=d>0?'BUY':'SELL',q=fsteps(x,d);C.style.setProperty('--k',d>0?'var(--buy)':'var(--sell)');document.title=`${W} ${x.n}`;
+  I.innerHTML=`<h1>${W} ${esc(x.n)}</h1><p class="sub">Fast trade, demo only. The price broke ${d>0?'above its highest':'below its lowest'} point of the last 24 hours. Good until ${tm(x.last+2*Q15)}.</p><p>${toneLine(x.n,d)}</p>${q.html}<div class="row"><button class="white" id="fplaced">I placed this trade</button><button id="fchk">Check again</button><span id="fmsg" role="status"></span></div><p style="margin:14px 0 0;font-size:15px">In 9 years of past prices, this rule won 47% of the time and lost a little after costs. Use it to practise, not to make money.</p>`;
+  fwire(I,x,d,q);bind();const id=x.n+x.last;if(id!==fsaid){fsaid=id;try{navigator.vibrate&&navigator.vibrate([200,100,200])}catch{}}return}
+ const bl=fblock(),hd=FD.filter(z=>fin1(z.last)).map(z=>({z,s:fstat(z)})).find(q=>q.s.hold);
+ I.innerHTML=`<h1>WAIT</h1><p class="sub">${bl?esc(bl.t):fstale()?'A new 15-minute candle has finished, so these results are old. Tap Check now.':hd?esc(`There is a ${hd.z.s.dir>0?'buy':'sell'} signal on ${hd.z.n}, but big news is close: ${hd.s.hold.why}`):'No pair has broken out of its 24-hour range with enough movement.'}</p>${bl&&bl.next?`<p>Next chance: <b>${clock(bl.next)}</b></p>`:bl?'':'<p>Keep this page open. It checks again every 15 minutes.</p>'}${again('white')}<p style="margin:18px 0 8px">Just want to learn the steps?</p><button id="fprac">Practise a fast trade</button>`;
+ bind();$('fprac').onclick=()=>{const z=fxd($('fsel').value)||FD[0];fmode={n:z.n,d:z.now>=z.raw[Math.max(0,z.raw.length-20)].c?1:-1};fcard();scrollTo(0,0)}}
+function ftime(t){const x=fxd(t.n),l=t.by-Date.now(),R=x?t.d*(x.now-t.e)/Math.abs(t.e-t.st):0;let s='';
+ if(x)for(const c of x.raw){if(c.u<t.o)continue;if(t.d>0?c.l<=t.st:c.h>=t.st){s='The price has reached your stop. Check MT5, then tap Hit stop.';break}if(t.d>0?c.h>=t.tg:c.l<=t.tg){s='The price has reached your target. Check MT5, then tap Hit target.';break}}
+ return s||(l<=0?`Time is up. Close it in MT5 now, then tap Closed on time.`:`Close it by ${tm(t.by)}, in ${l>354e4?Math.floor(Math.ceil(l/6e4)/60)+' h ':''}${Math.ceil(l/6e4)%60} min.${x?` Price ${fx(t.n,x.now)}, about ${R>=0?'+':''}${R.toFixed(1)}R.`:''}`)}
+function fopenbox(){const O=FL.filter(t=>t.r===undefined);
+ $('fopen').innerHTML=(opens().length?`<p class="soft">You also have ${opens().length} open swing trade${opens().length>1?'s':''}. Tap Swing above to see ${opens().length>1?'them':'it'}.</p>`:'')+(O.length?'<h2>Open fast trades</h2>'+O.map(t=>`<div class="tr"><b>${t.d>0?'Buy':'Sell'} ${esc(t.n)}</b>${t.practice?' (practice)':''}<br><span class="soft">Stop ${fx(t.n,t.st)}, target ${fx(t.n,t.tg)}</span><p style="margin:8px 0" data-t="${t.id}">${esc(ftime(t))}</p><div class="row"><button data-x="${t.id}" data-r="e">Closed on time</button><button data-x="${t.id}" data-r="1">Hit target</button><button data-x="${t.id}" data-r="-1">Hit stop</button><button data-x="${t.id}" data-r="d">Remove</button></div><div class="row" id="fe${t.id}" hidden style="margin-top:10px"><label>Closing price in MT5 <input id="fv${t.id}" inputmode="decimal" style="width:130px"></label><button data-x="${t.id}" data-r="v">Save</button></div></div>`).join(''):'');
+ $('fopen').querySelectorAll('[data-x]').forEach(b=>b.onclick=()=>{const t=FL.find(q=>q.id==b.dataset.x),r=b.dataset.r;
+  if(r==='e'){$('fe'+t.id).hidden=false;$('fv'+t.id).focus();return}
+  if(r==='d'){if(b.textContent==='Remove'){b.textContent='Tap again to remove';return}FL=FL.filter(q=>q!==t)}
+  else if(r==='v'){const p=parseFloat($('fv'+t.id).value),R=t.d*(p-t.e)/Math.abs(t.e-t.st);if(!isFinite(R)||Math.abs(R)>3){$('fv'+t.id).value='';$('fv'+t.id).placeholder='Check price';return}t.r=+R.toFixed(2);t.c=Date.now()}
+  else{t.r=+r;t.c=Date.now()}fsave();fdraw()})}
+function flist(){$('flist').innerHTML=FD.length?FD.map(x=>{const s=fstat(x),a=x.s.nlo,b=x.s.nhi,p=Math.max(0,Math.min(100,100*(x.now-a)/(b-a))),up=(b-x.now)/pip(x.n),dn=(x.now-a)/pip(x.n);
+  return`<button class="pr" data-n="${esc(x.n)}"><b>${esc(x.n)}</b><span><span class="bar" style="display:block"><i style="left:calc(${p}% - 2px)"></i></span><span class="soft">${esc(s.why||(x.s.dir?'':up<dn?`${Math.max(0,up).toFixed(0)} pips below its high`:`${Math.max(0,dn).toFixed(0)} pips above its low`))}</span></span><b>${esc(s.t)}</b></button>`}).join('')+'<p class="soft" style="margin-top:8px">The mark shows where the price sits between its 24-hour low and high. Tap a pair for its chart.</p>':'<p class="soft">Pairs appear here after the first check.</p>';
+ $('flist').querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>{$('fsel').value=b.dataset.n;fchart();$('fbox').scrollIntoView()})}
+async function floadTf(){clearTimeout(fcd);const n=$('fsel').value,t=ftf,id=++fseq,key=LS.get('key1'),c=CC[n+t];if(t==='M15'||!n||!key||$('p-fast').hidden)return;if(c&&Date.now()-c.at<FTF[t][1])return;
+ const w=need(1);if(w>0){$('fnote').textContent=`Loading ${t} in ${Math.ceil(w/1e3)} seconds. The free plan allows 8 price checks a minute.`;fcd=setTimeout(floadTf,Math.min(w,1000));return}
+ spend(1);let err='';try{const j=await(await fetch('https://api.twelvedata.com/time_series?'+new URLSearchParams({symbol:n,interval:FTF[t][0],outputsize:80,timezone:'UTC',apikey:key}))).json();if(j.status==='error'||!Array.isArray(j.values))throw 0;const k=j.values.map(v=>[+v.open,+v.high,+v.low,+v.close,utc(v.datetime)]).reverse();if(k.length<5||k.some(v=>!(v[3]>0&&v[4])))throw 0;CC[n+t]={k,at:Date.now()}}catch{err='Could not load this timeframe. Try again in a minute.'}
+ if(id!==fseq)return;fchart(1);if(err)$('fnote').textContent=err}
+function fchart(noload){const x=fxd($('fsel').value),v=$('fsvg');$('fpickl').hidden=$('ftfs').hidden=!x;v.style.display=x?'block':'none';if(!x){$('fct').textContent='Chart';$('fnote').textContent='The chart appears here after the first check.';return}
+ $('ftfs').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===ftf));$('fct').textContent=x.n+' '+ftf;const W=v.clientWidth,H=400,F=376,main=ftf==='M15',cc=CC[x.n+ftf];if(!W)return;v.setAttribute('viewBox',`0 0 ${W} ${H}`);if(!main&&!cc){v.innerHTML='';if(noload!==1)floadTf();return}
+ const n=W<560?45:90,k=(main?x.raw.map(c=>[c.o,c.h,c.l,c.c,c.u]):cc.k).slice(-n),t=FL.find(q=>q.r===undefined&&q.n===x.n),sg=!t&&fpick()===x,G='#1fa67a',R='#e5484d',hi=Math.max(...k.map(c=>c[1])),lo=Math.min(...k.map(c=>c[2])),d=x.s.dir;
+ let ls=t?[[t.d>0?'Bought':'Sold',t.e,'#6b6b6b'],['Stop',t.st,'#c22f39'],['Target',t.tg,'#178a64']]:sg?[[d>0?'Buy':'Sell',x.s.close,'#6b6b6b'],['Stop',x.s.close-d*x.s.risk,'#c22f39'],['Target',x.s.close+d*x.s.risk,'#178a64']]:[['24h high',x.s.nhi,'#178a64'],['24h low',x.s.nlo,'#c22f39'],['Now',x.now,'#6b6b6b']];
+ if(!main)ls=[...ls.filter(l=>l[0]!=='Now'&&l[1]<=hi&&l[1]>=lo),['Now',k[k.length-1][3],'#6b6b6b']];
+ const al=[hi,lo,...ls.map(l=>l[1])],M=Math.max(...al),m=Math.min(...al),pd=(M-m)*.07||1e-5,Y=p=>(M+pd-p)/(M-m+2*pd)*F,pw=W-78,w=pw*.74/n,X=i=>w*(i+.5);
+ let g=k.map((c,i)=>{const q=c[3]>=c[0]?G:R,a=Y(Math.max(c[0],c[3])),b=Y(Math.min(c[0],c[3]));return`<path d="M${X(i)} ${Y(c[1])}V${Y(c[2])}" stroke="${q}"/><rect x="${X(i)-w*.36}" y="${a}" width="${w*.72}" height="${Math.max(1.5,b-a)}" fill="${q}"/>`}).join('');
+ for(const i of[Math.floor(n*.2),Math.floor(n*.75)])if(k[i])g+=`<text x="${X(i)}" y="${H-6}" text-anchor="middle" fill="#aaa">${tm(k[i][4])}</text>`;
+ const ps=ls.map(l=>({l,y:Y(l[1])})).sort((a,b)=>a.y-b.y);for(let i=1;i<ps.length;i++)if(ps[i].y-ps[i-1].y<24)ps[i].y=ps[i-1].y+24;const ov=ps[ps.length-1].y-(F-11);if(ov>0){ps[ps.length-1].y-=ov;for(let i=ps.length-2;i>=0;i--)ps[i].y=Math.min(ps[i].y,ps[i+1].y-24)}
+ g+=ps.map(({l,y})=>{const tw=l[0].length*7.6+14;return`<path d="M0 ${Y(l[1])}H${pw}" stroke="${l[2]}" stroke-dasharray="4 4"/><rect x="${pw-tw-4}" y="${y-11}" width="${tw}" height="22" rx="3" fill="${l[2]}"/><text x="${pw-tw/2-4}" y="${y+5}" text-anchor="middle" fill="#fff">${l[0]}</text><rect x="${pw}" y="${y-11}" width="78" height="22" fill="${l[2]}"/><text x="${pw+6}" y="${y+5}" fill="#fff">${fx(x.n,l[1])}</text>`}).join('');
+ v.setAttribute('font-size','13.5');v.innerHTML=g;$('fnote').textContent=!main?`${ftf} is for viewing only. Fast signals come from M15.`:t?`Your open trade. ${ftime(t)}`:sg?'Red is the stop and green is the target.':'Each candle is 15 minutes. A close above the green line or below the red line is a breakout.';if(!main&&noload!==1)floadTf()}
+function fscore(){const T=FL.filter(t=>t.r!==undefined&&!t.practice),n=T.length,a=n?T.reduce((x,t)=>x+t.r,0)/n:0;
+ $('fscore').innerHTML=`<div class="row" style="gap:22px;margin-bottom:12px;flex-wrap:nowrap"><div><div class="big">${n}</div>of 50 trades</div><div><div class="big">${n?Math.round(100*T.filter(t=>t.r>0).length/n)+'%':'-'}</div>won</div><div><div class="big">${n?(a>0?'+':'')+a.toFixed(2)+'R':'-'}</div>average</div></div><p>${n<50?'Fast trades are counted here only, apart from your swing test. Past prices suggest about 47% won and a small loss.':a<=0?'As in the past test, fast trading is not making money. Do not use real money.':'Good so far, but 50 trades can still be luck. Past prices say this rule loses a little.'}</p>`;
+ const A=FL.filter(t=>t.r!==undefined).sort((p,q)=>q.c-p.c);$('fhist').innerHTML=A.length?`<table><tr><th>Closed</th><th>Trade</th><th>Result</th></tr>${A.slice(0,60).map(t=>`<tr><td>${new Date(t.c).toLocaleString([],{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})}</td><td>${t.d>0?'Buy':'Sell'} ${esc(t.n)}${t.practice?' (practice)':''}</td><td>${t.r>0?'+':''}${t.r}R</td></tr>`).join('')}</table>`:''}
+function fdraw(){fcard();fopenbox();flist();fscore();if(!$('p-fast').hidden)fchart()}
+async function fcheck(){
+ clearTimeout(ftm);ftm=0;const key=LS.get('key1');if(!key||fbusy||$('p-fast').hidden)return;
+ const w=need(8);if(w>0){fmsg=`Loading in ${Math.ceil(w/1e3)} seconds. The free plan allows 8 price checks a minute.`;ftm=setTimeout(fcheck,Math.min(w,1000));if($('fmsg'))$('fmsg').textContent=fmsg;else if(!fmode)fcard();return}
+ fbusy=1;fat=Date.now();spend(8);fmsg='Checking 8 pairs.';if($('fmsg'))$('fmsg').textContent=fmsg;fmsg='';
+ try{let j;try{j=await(await fetch('https://api.twelvedata.com/time_series?'+new URLSearchParams({symbol:PAIRS.join(','),interval:'15min',outputsize:300,timezone:'UTC',apikey:key}))).json()}catch{throw Error('Could not reach the price service. Check your internet and try again.')}
+  if(j.status==='error')throw Error(j.code===401?'That key was not accepted. Fix it in the Guide tab.':j.code===429?'The free limit is used up. Try again in a few minutes.':'The price service could not answer. Try again later.');
+  const{out,bad}=readFast(j);if(!out.length)throw Error('No prices came back. Try again later.');
+  FD=out;const c=$('fsel').value,x=fpick();$('fsel').innerHTML=FD.map(z=>`<option>${z.n}</option>`).join('');$('fsel').value=x?x.n:c&&fxd(c)?c:fxd('GBP/JPY')?'GBP/JPY':FD[0].n;fmsg=`Checked ${tm(fat)}.${bad.length?' No data for '+bad.join(', ')+'.':''}`}
+ catch(e){fmsg=e.message}
+ fbusy=0;if(fmode||[...$('fopen').querySelectorAll('[id^=fe]')].some(e=>!e.hidden)){flist();fchart();if($('fmsg'))$('fmsg').textContent=fmsg}else fdraw()}
+function setSty(s){sty=s;LS.set('style',s);fmode=null;page('trade');if(!LS.get('key1'))return;if(s==='fast'){if(fstale())fcheck()}else if(!D.length)setTimeout(()=>{if(sty==='swing'&&!D.length)check()},need(8)+100)}
+document.querySelectorAll('#sty button').forEach(b=>b.onclick=()=>setSty(b.dataset.s));
+$('ftfs').innerHTML=Object.keys(FTF).map(t=>`<button data-t="${t}">${t}</button>`).join('');$('ftfs').querySelectorAll('button').forEach(b=>b.onclick=()=>{ftf=b.dataset.t;fseq++;clearTimeout(fcd);fchart()});
+$('fsel').onchange=()=>{fseq++;clearTimeout(fcd);fchart()};const ro3=new ResizeObserver(()=>{if(!$('p-fast').hidden)fchart()});ro3.observe($('fsvg'));
+setInterval(()=>{if(document.hidden||$('p-fast').hidden)return;$('fopen').querySelectorAll('[data-t]').forEach(p=>{const t=FL.find(q=>q.id==p.dataset.t);if(t)p.textContent=ftime(t)});
+ if(!FD.length||fmode||fbusy||ftm)return;const live=FL.some(t=>t.r===undefined)||fin1(Date.now()-Q15);if(live&&Date.now()>Math.max(...FD.map(x=>x.last))+2*Q15+15e3&&Date.now()-fat>18e4)fcheck();else{const k=(fpick()||{n:''}).n+(fblock()||{t:''}).t;if(fcard.k!==undefined&&fcard.k!==k){fcard();flist()}fcard.k=k}},2e4);
 // ---------- Email alerts: status only. The checker is alerts/check.mjs in this repository ----------
 let AL=null; // null unknown, 0 not set up, or {ok,run}
 const alLine=()=>AL===null?'':`<p style="margin:14px 0 0;font-size:15px">${AL&&AL.ok&&Date.now()-AL.run<864e5?'Email alerts are on. You will get an email when there is a trade.':AL?'Email alerts have a problem. See the Guide.':'Want an email when there is a trade? See Email alerts in the Guide.'}</p>`;
 async function alerts(){try{const r=await fetch('https://api.github.com/repos/choyscorpio27-bot/pair-scanner/issues?state=all&labels=alert-status&per_page=5');if(!r.ok)throw 0;const q=(await r.json()).find(x=>x.user.login==='github-actions[bot]'),m=q&&/<!--state:(\{.*?\})-->/.exec(q.body),z=m&&JSON.parse(m[1]);AL=z?{ok:!!z.good,run:+z.run||0}:0}catch{AL=null}
  $('alst').innerHTML=AL===null?'Status could not be loaded right now.':!AL?'<b>Off.</b> Follow the steps below once.':!AL.ok?'<b>Problem:</b> the last price check failed. Check that the key in step 3 is right.':Date.now()-AL.run>864e5?`<b>Late:</b> the last check was ${day(AL.run)}.`:`<b>On.</b> Last check: ${day(AL.run)}.`;
  if(!mode&&D.length&&!pick)card();if(CD.length)ccard()}
-const toC=location.hash==='#crypto';page(toC?'crypto':'trade');loadNews();setInterval(loadNews,18e5);if(LS.get('key1')&&!toC)check();alerts();
+const toC=location.hash==='#crypto';page(toC?'crypto':'trade');loadNews();setInterval(loadNews,18e5);if(LS.get('key1')&&!toC){if(sty==='fast')fcheck();else check()}alerts();
 let lk='';setInterval(()=>{if(!D.length||mode||document.hidden)return;const k=blocks()+D.map(x=>status(x).t).join();if(lk&&k!==lk){card();list()}lk=k},3e4);
-setInterval(()=>{if(document.hidden||busy||!D.length||mode)return;if(Date.now()>nextCheckRaw()+12e4&&Date.now()-last>9e5&&!/closed/.test(blocks()))check()},3e4);
+setInterval(()=>{if(document.hidden||busy||!D.length||mode||sty!=='swing')return;if(Date.now()>nextCheckRaw()+12e4&&Date.now()-last>9e5&&!/closed/.test(blocks()))check()},3e4);
 }</script></body></html>
