@@ -14,7 +14,7 @@ button,input,select,textarea{font:inherit;color:inherit;background:transparent;b
 button{cursor:pointer;font-weight:600}button:disabled{opacity:.5}input,textarea{width:100%}.solid{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 :focus-visible{outline:3px solid #3d7be0;outline-offset:2px}[hidden]{display:none!important}
 .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.soft{color:var(--soft);font-size:15px}
-nav{position:fixed;inset:auto 0 0;background:var(--bg);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(2,1fr);padding-bottom:env(safe-area-inset-bottom)}
+nav{position:fixed;inset:auto 0 0;background:var(--bg);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(3,1fr);padding-bottom:env(safe-area-inset-bottom)}
 nav button{border:0;border-radius:0;min-height:62px;padding:4px;border-top:4px solid transparent}nav [aria-current=true]{border-top-color:var(--ink)}
 table{width:100%;border-collapse:collapse;font-size:15px}td,th{text-align:left;padding:8px 8px 8px 0;border-top:1px solid var(--line);vertical-align:top}th{border:0;color:var(--soft)}
 #card{background:var(--k,var(--wait));color:#fff}#card h1{font-size:clamp(50px,15vw,84px)}#card .sub{font-size:19px;margin:6px 0 14px}
@@ -39,6 +39,8 @@ table{width:100%;border-collapse:collapse;font-size:15px}td,th{text-align:left;p
 <details id="old" hidden><summary style="min-height:44px">Older entries, before the new rule</summary><p class="soft">Kept for your records. They are not counted in the test.</p><pre id="oldt" style="white-space:pre-wrap;font-size:14px"></pre></details>
 <h3>Backup</h3><p class="soft">Trades are saved only in this browser. Copy a backup now and then.</p><div class="row"><button id="bcopy">Copy backup</button><button id="brest">Restore</button><span id="bmsg" role="status"></span></div><textarea id="btext" rows="4" hidden style="margin-top:10px" aria-label="Paste backup here"></textarea></div></section>
 
+<section id="p-news" hidden><div class="in"><h2>News check</h2><div id="nbox"></div></div></section>
+
 <section id="p-guide" hidden><div class="in"><h2>Settings</h2>
 <label for="key1">Twelve Data key</label><input id="key1" type="password" autocomplete="off"><p class="soft">Free from <a href="https://twelvedata.com/register" style="color:inherit">twelvedata.com/register</a>. Saved only in this browser.</p>
 <label for="bal2">MT5 demo balance in dollars</label><input id="bal2" inputmode="numeric" value="1000"><p class="soft">Update it as your balance changes. Each trade risks 0.5% of it.</p>
@@ -50,7 +52,7 @@ table{width:100%;border-collapse:collapse;font-size:15px}td,th{text-align:left;p
 <h2 style="margin-top:30px">The rule</h2>
 <p><b>Buy</b> when a 4-hour candle closes above the highest price of the 20 candles before it. <b>Sell</b> when it closes below the lowest. The stop is twice the average candle size (ATR 14). The target is twice the stop distance.</p>
 <h3>Safety limits</h3>
-<ul style="padding-left:22px"><li>Risk 0.5% of the balance on each trade. On a small balance the smallest size can risk more, but never go over 1%.</li><li>No more than 2 trades open.</li><li>No second trade that is the same bet, such as selling the dollar twice.</li><li>Stop for the day after 2 losses.</li><li>No new trades late on Friday, at US news hour, or from December 23 to January 2.</li></ul>
+<ul style="padding-left:22px"><li>Risk 0.5% of the balance on each trade. On a small balance the smallest size can risk more, but never go over 1%.</li><li>No more than 2 trades open.</li><li>No second trade that is the same bet, such as selling the dollar twice.</li><li>Stop for the day after 2 losses.</li><li>No new trades from 2 hours before to 1 hour after big news for that currency. See the News page.</li><li>No new trades late on Friday or from December 23 to January 2.</li></ul>
 <p class="soft">The limit on open trades, the same-bet limit and the 2-loss limit were part of the 10-year test. The Friday, news and holiday limits are common sense and were not tested.</p>
 
 <h2 style="margin-top:30px">What 10 years of prices showed</h2>
@@ -74,7 +76,7 @@ table{width:100%;border-collapse:collapse;font-size:15px}td,th{text-align:left;p
 <p class="soft" style="margin-top:12px">Tested on EUR/USD, GBP/USD, USD/JPY, AUD/USD, USD/CAD, USD/CHF, EUR/JPY and GBP/JPY, November 2012 to March 2022, with 1.5 pips cost per trade. The old card test and prompt results also include EUR/GBP and AUD/JPY. More than 100 rule and exit combinations were tried, so even small gains may be luck. Past results do not predict the future.</p>
 <p class="soft">R means the amount you risked. +2R is a win of twice your risk, and -1R is a full loss. For learning only, not financial advice.</p></div></section>
 </main>
-<nav aria-label="Pages"><button data-p="trade">Trade</button><button data-p="guide">Guide</button></nav>
+<nav aria-label="Pages"><button data-p="trade">Trade</button><button data-p="news">News</button><button data-p="guide">Guide</button></nav>
 <script>{
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
 const LS={get:k=>{try{return localStorage.getItem('pls-'+k)}catch{return null}},set:(k,v)=>{try{localStorage.setItem('pls-'+k,v)}catch{}}};
@@ -109,13 +111,36 @@ function replay(k,pipSize){ // k: finished candles, oldest first. Same rule, one
 const sameBet=(n,d,o)=>o.find(t=>bets(t.n,t.d).some(x=>bets(n,d).includes(x)));
 /*END*/
 
+// ---------- News: can hold a trade back, never creates or flips one ----------
+let NW=null,nbad=0;const CUR=['USD','EUR','GBP','JPY','AUD','CAD','CHF'],BEFORE=72e5,AFTER=36e5;
+function clean(j){const ti=x=>{const t=Date.parse(x);if(!Number.isFinite(t))throw 0;return t},cs=c=>(Array.isArray(c)?c:[]).filter(x=>CUR.includes(x)),tx=(x,n)=>String(x||'').slice(0,n);
+ return{at:ti(j.updated),ev:(j.events||[]).map(e=>({t:ti(e.t),m:Math.min(720,Math.max(0,+e.m||0))*6e4,c:cs(e.c),n:tx(e.n,120)})).filter(e=>e.c.length).sort((a,b)=>a.t-b.t),
+ tone:Object.fromEntries(CUR.filter(c=>j.tone&&j.tone[c]&&['strong','weak','mixed'].includes(j.tone[c].v)).map(c=>[c,{v:j.tone[c].v,why:tx(j.tone[c].why,220)}])),
+ caution:(j.caution||[]).map(x=>({c:cs(x.c),until:Math.min(ti(x.until),ti(j.updated)+1728e5),why:tx(x.why,200)})).filter(x=>x.c.length),brief:tx(j.brief,900),src:(j.sources||[]).filter(x=>/^https:\/\//.test(x.u)).slice(0,8).map(x=>({n:tx(x.n,60),u:String(x.u)}))}}
+async function loadNews(){try{NW=clean(await(await fetch('news.json?t='+Math.floor(Date.now()/6e5),{cache:'no-store'})).json());nbad=0}catch{nbad=1}if(!$('p-news').hidden)news();if(D.length&&!mode){card();list()}}
+const nOld=()=>!NW||Date.now()-NW.at>3456e5; // over 4 days
+const inPair=(n,c)=>c.some(x=>n.split('/').includes(x));
+function hold(n,now=Date.now()){if(!NW)return null;
+ const e=NW.ev.find(e=>inPair(n,e.c)&&now>=e.t-BEFORE&&now<e.t+e.m+AFTER);if(e)return{why:`${e.n}, ${clock(e.t)}.`,until:e.t+e.m+AFTER};
+ const c=NW.caution.find(x=>inPair(n,x.c)&&now<x.until);return c?{why:c.why,until:c.until}:null}
+function toneLine(n,d){if(nOld())return'News check is not up to date. Look at <a href="https://www.forexfactory.com/calendar" style="color:inherit">Forex Factory</a> for red news first.';
+ const[a,b]=n.split('/'),v=c=>({strong:1,weak:-1}[NW.tone[c]?.v]||0),z=Math.sign(v(a)-v(b)),t=c=>`${c} ${NW.tone[c]?.v||'no clear news'}`;
+ return`News: ${t(a)}, ${t(b)}. ${!z?'It does not lean either way.':z===d?'It agrees with this trade.':'<b>It leans against this trade</b>, so skipping it is fine.'}`}
+const day=t=>new Date(t).toLocaleString([],{weekday:'short',month:'short',day:'numeric',hour:'numeric',minute:'2-digit'});
+function news(){const b=$('nbox');if(!NW){b.innerHTML=`<p>${nbad?'The news file could not be loaded.':'Loading.'} You can check <a href="https://www.forexfactory.com/calendar" style="color:inherit">Forex Factory</a> for red news.</p>`;return}
+ const now=Date.now(),E=NW.ev.filter(e=>e.t+e.m+AFTER>now).slice(0,14);
+ b.innerHTML=`${nOld()?'<p class="note"><b>This news is old.</b> Check Forex Factory yourself until it updates.</p>':''}<p>${esc(NW.brief)}</p>${NW.caution.filter(c=>c.until>now).map(c=>`<p class="note"><b>Avoid ${c.c.join(' and ')} until ${day(c.until)}.</b> ${esc(c.why)}</p>`).join('')}
+ <h3>What the news says about each currency</h3><table>${CUR.filter(c=>NW.tone[c]).map(c=>`<tr><td><b>${c}</b></td><td><b>${NW.tone[c].v[0].toUpperCase()+NW.tone[c].v.slice(1)}</b><br>${esc(NW.tone[c].why)}</td></tr>`).join('')||'<tr><td>Nothing clear today.</td></tr>'}</table>
+ <h3>Big news coming up, in your time</h3><table>${E.map(e=>`<tr><td style="width:38%">${day(e.t)}</td><td><b>${e.c.join(', ')}</b><br>${esc(e.n)}</td></tr>`).join('')||'<tr><td>No big news listed.</td></tr>'}</table>
+ <p class="soft" style="margin-top:12px">The site holds back new trades from 2 hours before to 1 hour after these, for pairs with that currency. News can hold a trade back, but it never changes a buy to a sell. This news rule has not been tested on past prices.</p>
+ <p class="soft">Updated ${day(NW.at)}. Written by Claude from: ${NW.src.map(x=>`<a href="${esc(x.u)}" style="color:inherit">${esc(x.n)}</a>`).join(', ')||'no sources listed'}. It can miss things. For the full list, see <a href="https://www.forexfactory.com/calendar" style="color:inherit">Forex Factory</a>.</p>`}
 const opens=()=>LOG.filter(t=>t.r===undefined&&!t.practice);
 function blocks(now=Date.now()){
  const f=new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',weekday:'short',hour:'2-digit',minute:'2-digit',month:'numeric',day:'numeric',hourCycle:'h23'}).formatToParts(now),g=t=>f.find(x=>x.type===t).value,wd=g('weekday'),m=+g('hour')*60+ +g('minute'),mo=+g('month'),d=+g('day');
  if(wd==='Sat'||wd==='Sun'&&m<1020||wd==='Fri'&&m>=1020)return'The forex market is closed for the weekend.';
  if(mo===12&&d>=23||mo===1&&d<=2)return'Holiday period, December 23 to January 2. Few people are trading, so prices can jump. Proper trades start again after January 2.';
  if(wd==='Fri'&&m>=720)return'It is late on Friday. New trades could get caught by a weekend price jump.';
- if(m>=480&&m<560)return'Big US news often comes out at 8:30 AM New York time. Wait until '+clock(now+(560-m)*6e4)+'.';
+ if(nOld()&&m>=480&&m<560)return'Big US news often comes out at 8:30 AM New York time. Wait until '+clock(now+(560-m)*6e4)+'.';
  const today=new Date(now).toDateString();
  if(LOG.filter(t=>t.r<0&&!t.practice&&new Date(t.c).toDateString()===today).length>=2)return'You had 2 losses today. That is the daily limit. Come back tomorrow.';
  if(opens().length>=2)return'You already have 2 trades open. That is the limit.';
@@ -129,6 +154,7 @@ function status(x){ // what to do with one pair
  const b=sameBet(x.n,x.s.dir,opens());if(b)return{t:W+' skipped',why:`It is the same bet as your open ${b.n} trade.`};
  if(past(x)<=0)return{t:W+' skipped',why:'It did not pass the past test.'};
  if(Math.abs(x.now-x.s.close)>x.s.risk*.25)return{t:W+' too late',why:'The price has already moved too far.'};
+ const h=hold(x.n);if(h)return{t:W+' on hold',why:'Big news: '+h.why,hold:h};
  return{t:W+' signal',ok:1};
 }
 const fits=x=>{const r=usd(x.n.slice(4));return !r||1e3*x.s.risk*r<=balance()*.01?1:0};
@@ -174,15 +200,17 @@ function card(){
  const stale=Date.now()>nextCheckRaw(),bl=blocks(),ok=D.filter(x=>status(x).ok).sort((a,b)=>fits(b)-fits(a)||past(b)-past(a));
  pick=!bl&&!stale&&ok[0]||null;
  if(pick){const d=pick.s.dir,W=d>0?'BUY':'SELL',q=steps(pick,d);C.style.setProperty('--k',d>0?'var(--buy)':'var(--sell)');
-  I.innerHTML=`<h1>${W} ${esc(pick.n)}</h1><p class="sub">Demo only. The price broke ${d>0?'above its 20-candle high, so the idea is that it keeps going up':'below its 20-candle low, so the idea is that it keeps going down'}. </p><p>Copy these into MT5 in order.</p>${q.html}<div class="row"><button class="white" id="placed">I placed this trade</button><button id="chk">Check again</button><span id="msg" role="status"></span></div><p style="margin:14px 0 0;font-size:15px">This pair passed the past test, but the past does not promise the future. About 2 of every 3 trades with this rule lose. The wins are twice as big, so it roughly breaks even.</p>`;
+  I.innerHTML=`<h1>${W} ${esc(pick.n)}</h1><p class="sub">Demo only. The price broke ${d>0?'above its 20-candle high, so the idea is that it keeps going up':'below its 20-candle low, so the idea is that it keeps going down'}. </p><p>${toneLine(pick.n,d)}</p><p>Copy these into MT5 in order.</p>${q.html}<div class="row"><button class="white" id="placed">I placed this trade</button><button id="chk">Check again</button><span id="msg" role="status"></span></div><p style="margin:14px 0 0;font-size:15px">This pair passed the past test, but the past does not promise the future. About 2 of every 3 trades with this rule lose. The wins are twice as big, so it roughly breaks even.</p>`;
   wire(I,pick,d,q);bind();return}
+ const hd=D.map(x=>({x,s:status(x)})).find(q=>q.s.hold),nh=!bl&&hd?`There is a ${hd.x.s.dir>0?'buy':'sell'} signal on ${hd.x.n}, but big news is close: ${hd.s.hold.why} Check again after ${clock(hd.s.hold.until)}.`:'';
  const w=ok.length&&bl?`There is a ${ok[0].s.dir>0?'buy':'sell'} signal on ${ok[0].n}, but now is not a good time.`:'';
- I.innerHTML=`<h1>WAIT</h1><p class="sub">${stale?'A new candle has finished, so these results are old. Tap Check now.':bl?esc(w+' '+bl):'No trade right now. No pair has a good signal that also passed the past test.'}</p>${stale||/closed|Holiday/.test(bl)?'':`<p>Next check: <b>${clock(nextCheck())}</b></p>`}${again}<p style="margin:18px 0 8px">Just want to learn the MT5 buttons?</p><button id="prac">Practise a trade</button>`;
+ I.innerHTML=`<h1>WAIT</h1><p class="sub">${stale?'A new candle has finished, so these results are old. Tap Check now.':bl?esc(w+' '+bl):nh?esc(nh):'No trade right now. No pair has a good signal that also passed the past test.'}</p>${stale||/closed|Holiday/.test(bl)?'':`<p>Next check: <b>${clock(nextCheck())}</b></p>`}${again}<p style="margin:18px 0 8px">Just want to learn the MT5 buttons?</p><button id="prac">Practise a trade</button>`;
  bind();$('prac').onclick=()=>{const x=D[0],c=x.k;mode={n:x.n,d:x.now>=c[c.length-20][3]?1:-1};card();scrollTo(0,0)};
 }
 const nextCheckRaw=()=>D.length?Math.max(...D.map(x=>x.next)):0;
+const nx=n=>{const e=NW&&NW.ev.find(e=>inPair(n,e.c)&&e.t>Date.now()&&e.t-Date.now()<864e5);return e?` Big news ahead: ${e.n}, ${clock(e.t)}. Keep your stop where it is.`:''};
 function hint(t){const x=D.find(z=>z.n===t.n);if(!x)return'';const R=x.raw.filter(c=>c.u>=t.o);for(const c of R){const s=t.d>0?c.l<=t.st:c.h>=t.st,g=t.d>0?c.h>=t.tg:c.l<=t.tg;if(s)return'The price has reached your stop. Check MT5, then tap how it ended.';if(g)return'The price has reached your target. Check MT5, then tap how it ended.'}
- const r=t.d*(x.now-t.e)/Math.abs(t.e-t.st);return`Price now ${fx(t.n,x.now)}, about ${r>=0?'+':''}${r.toFixed(1)}R. Leave it alone until it closes.`}
+ const r=t.d*(x.now-t.e)/Math.abs(t.e-t.st);return`Price now ${fx(t.n,x.now)}, about ${r>=0?'+':''}${r.toFixed(1)}R. Leave it alone until it closes.${nx(t.n)}`}
 function openbox(){
  const O=LOG.filter(t=>t.r===undefined);
  $('openbox').innerHTML=O.length?'<h2>Open trades</h2>'+O.map(t=>`<div class="tr"><b>${t.d>0?'Buy':'Sell'} ${esc(t.n)}</b>${t.practice?' (practice)':''}<br><span class="soft">Stop ${fx(t.n,t.st)}, target ${fx(t.n,t.tg)}</span><p style="margin:8px 0">${esc(hint(t))}</p><div class="row"><button data-x="${t.id}" data-r="2">Hit target</button><button data-x="${t.id}" data-r="-1">Hit stop</button><button data-x="${t.id}" data-r="e">Closed early</button><button data-x="${t.id}" data-r="d">Remove</button></div><div class="row" id="e${t.id}" hidden style="margin-top:10px"><label>Closing price <input id="v${t.id}" inputmode="decimal" style="width:130px"></label><button data-x="${t.id}" data-r="v">Save</button></div></div>`).join(''):'';
@@ -230,7 +258,7 @@ function journal(){
  const o=LS.get('trades');$('old').hidden=!o;$('oldt').textContent=o||'';
 }
 function draw(){card();openbox();list();journal();if(!$('p-chart').hidden)chart()}
-function page(p){for(const q of['trade','chart','journal','guide'])$('p-'+q).hidden=(q==='guide')!==(p==='guide');document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-current',b.dataset.p===p));scrollTo(0,0);if(p==='trade')draw()}
+function page(p){for(const q of['trade','chart','journal','news','guide'])$('p-'+q).hidden=['news','guide'].includes(q)?q!==p:p!=='trade';document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-current',b.dataset.p===p));scrollTo(0,0);if(p==='trade')draw();if(p==='news')news()}
 async function check(){
  const say=t=>{if($('msg'))$('msg').textContent=t};if(busy)return;const key=LS.get('key1');if(!key)return;
  const wait=Math.ceil(need(8)/1e3);if(wait>0)return say(`Please wait ${wait} seconds. The free plan has a limit.`);
@@ -253,6 +281,7 @@ $('bcopy').onclick=async()=>{const t=JSON.stringify(LOG);try{await navigator.cli
 $('brest').onclick=()=>{const b=$('btext');if(b.hidden||!b.value.trim()){b.hidden=false;b.focus();$('bmsg').textContent='Paste your backup, then tap Restore again.';return}
  try{const a=JSON.parse(b.value);if(!Array.isArray(a)||a.some(t=>!/^[A-Z]{3}\/[A-Z]{3}$/.test(t.n)||![t.id,t.d,t.e,t.st,t.tg,t.o].every(Number.isFinite)||t.r!==undefined&&!Number.isFinite(t.r)))throw 0;const m=new Map([...LOG,...a].map(t=>[t.id,t]));LOG=[...m.values()];save();b.value='';b.hidden=true;$('bmsg').textContent='Restored.';draw()}catch{$('bmsg').textContent='That is not a valid backup.'}};
 const ro=new ResizeObserver(()=>{if(!$('p-chart').hidden)chart()});ro.observe($('svg'));
-page('trade');if(LS.get('key1'))check();
+page('trade');loadNews();setInterval(loadNews,18e5);if(LS.get('key1'))check();
+let lk='';setInterval(()=>{if(!D.length||mode||document.hidden)return;const k=blocks()+D.map(x=>status(x).t).join();if(lk&&k!==lk){card();list()}lk=k},3e4);
 setInterval(()=>{if(document.hidden||busy||!D.length||mode)return;if(Date.now()>nextCheckRaw()+12e4&&Date.now()-last>9e5&&!/closed/.test(blocks()))check()},3e4);
 }</script></body></html>
