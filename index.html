@@ -79,7 +79,7 @@ table{width:100%;border-collapse:collapse;font-size:15px}td,th{text-align:left;p
 <p class="soft">Many scalpers use M1 or M5. Those were not tested, because no price history was available, so signals come from M15.</p>
 
 <h2 style="margin-top:30px">Gold</h2>
-<p>Choose <b>Gold</b> under Market at the top of the Forex page. It uses the same three styles, and has its own scores. In MT5 it is called <b>XAUUSD</b>. Some brokers call it GOLD.</p>
+<p>Choose <b>Gold</b> under Market at the top of the Forex page, or tap <b>XAU/USD</b> in the list of pairs. It uses the same three styles, and has its own scores. In MT5 it is called <b>XAUUSD</b>. Some brokers call it GOLD.</p>
 <p><b>Use a bigger demo balance.</b> The smallest gold trade is 0.01 lot, or 1 ounce, so every $1 move in gold is $1 for you. A normal stop can be roughly $30 to $80 away now. On a $1,000 demo that is 3% to 8% of your money on one trade. The site tells you when your balance is too small.</p>
 <table><tr><th>Past gold prices</th><th>Trades</th><th>Won</th><th>Average</th></tr><tr><td>Scalper</td><td>519</td><td>46%</td><td>-0.017R</td></tr><tr><td>Day trader</td><td>135</td><td>47%</td><td>Too few to judge</td></tr><tr><td>Swing trader</td><td>521</td><td>35%, wins are twice as big</td><td>+0.008R</td></tr></table>
 <p style="margin-top:12px">None of them is proven to make money. Scalper skips gold when the stop is under $7, and Day trader when it is under $12. Without those limits, both lost.</p>
@@ -128,7 +128,7 @@ table{width:100%;border-collapse:collapse;font-size:15px}td,th{text-align:left;p
 <p>What it did well was stay out of trouble. The pretend account's worst drop was 9%. Someone who just held Bitcoin from 2021 saw a 77% drop along the way.</p>
 <h3>If you ever think about real crypto</h3>
 <ul style="padding-left:22px"><li>Use only apps on the Bangko Sentral list, such as Coins.ph, PDAX or Maya. The SEC has warned against Binance, Bybit, OKX and others.</li><li>Never send crypto to someone who promises profit, and never share your recovery phrase.</li><li>Use only money you can afford to lose completely.</li></ul>
-<p class="soft">Tested on daily closing prices from Coin Metrics, with 0.5% cost to buy and 0.5% to sell. More than 60 rules and settings were tried, so some of the result may be luck. The live prices come from Twelve Data and can differ a little. Past results do not predict the future.</p></div></section>
+<p class="soft">Tested on daily closing prices from Coin Metrics, with 0.5% cost to buy and 0.5% to sell. More than 60 rules and settings were tried, so some of the result may be luck. The live prices come from Twelve Data and can differ a little. Past results do not predict the future.</p><p class="soft" id="ver"></p></div></section>
 </main>
 <nav aria-label="Pages"><button data-p="trade">Forex</button><button data-p="crypto">Crypto</button><button data-p="news">News</button><button data-p="guide">Guide</button></nav>
 <script>{
@@ -231,7 +231,11 @@ function wire(root,x,d,q,practice){
  root.querySelectorAll('[data-c]').forEach(b=>b.onclick=async()=>{try{await navigator.clipboard.writeText(b.dataset.c);b.textContent='Copied'}catch{b.textContent='Type it'}setTimeout(()=>b.textContent='Copy',1800)});
  $('placed').onclick=()=>{LOG.push({id:Date.now(),n:x.n,d,e:q.e,st:q.st,tg:q.tg,lots:q.lots,o:Date.now(),...(practice?{practice:1}:{})});save();mode=null;draw();$('openbox').scrollIntoView()};
 }
-let mode=null;
+let mode=null,want='';
+function fill(id,L,n){$(id).innerHTML=[...(MK==='gold'?PAIRS:L.map(x=>x.n)),GOLD].map(q=>`<option value="${q}">${q}${q===GOLD?' (gold)':''}</option>`).join('');$(id).value=L.some(x=>x.n===n)?n:L.length?L[0].n:''}
+const other=n=>{if((n===GOLD)===(MK==='gold'))return false;want=n;setMk(n===GOLD?'gold':'fx');return true}; // picked something from the other market
+const goRow=()=>MK==='gold'?'<button class="pr" data-m="fx"><b>Currencies</b><span class="soft">All 8 pairs</span><b>Open</b></button>':'<button class="pr" data-m="gold"><b>XAU/USD</b><span class="soft">Gold. Tap to check it.</span><b>Open</b></button>';
+const wireGo=id=>$(id).querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>setMk(b.dataset.m));
 let used=[],tf='H4',seq=0,cd=0;const TF={M1:['1min',6e4],M5:['5min',3e5],M15:['15min',9e5],M30:['30min',18e5],H1:['1h',36e5],H4:['4h',H4],D1:['1day',864e5]},CC={};
 const need=n=>{const t=Date.now();used=used.filter(u=>t-u<61e3).sort((a,b)=>a-b);const k=used.length+n-8;return k>0?used[k-1]+61e3-t:0};
 const spend=n=>{for(let i=0;i<n;i++)used.push(Date.now())};
@@ -284,7 +288,7 @@ function openbox(){
 }
 function list(){
  $('list').innerHTML=D.length?D.map(x=>{const s=status(x),a=x.s.nlo,b=x.s.nhi,p=Math.max(0,Math.min(100,100*(x.now-a)/(b-a))),up=(b-x.now)/pip(x.n),dn=(x.now-a)/pip(x.n);
-  return`<button class="pr" data-n="${esc(x.n)}"><b>${esc(x.n)}</b><span><span class="bar" style="display:block"><i style="left:calc(${p}% - 2px)"></i></span><span class="soft">${esc(s.why||(x.s.dir?'':up<dn?`${gap(x.n,b-x.now)} below its high`:`${gap(x.n,x.now-a)} above its low`))}</span></span><b style="color:${s.ok?(x.s.dir>0?'light-dark(#0f7552,#4cc79a)':'light-dark(#b52a35,#ff7f88)'):'inherit'}">${esc(s.t)}</b></button>`}).join('')+'<p class="soft" style="margin-top:8px">The mark shows where the price sits between its 20-candle low and high. A close outside is a signal. Tap a pair for its chart.</p>':'<p class="soft">Pairs appear here after the first check.</p>';
+  return`<button class="pr" data-n="${esc(x.n)}"><b>${esc(x.n)}</b><span><span class="bar" style="display:block"><i style="left:calc(${p}% - 2px)"></i></span><span class="soft">${esc(s.why||(x.s.dir?'':up<dn?`${gap(x.n,b-x.now)} below its high`:`${gap(x.n,x.now-a)} above its low`))}</span></span><b style="color:${s.ok?(x.s.dir>0?'light-dark(#0f7552,#4cc79a)':'light-dark(#b52a35,#ff7f88)'):'inherit'}">${esc(s.t)}</b></button>`}).join('')+goRow()+'<p class="soft" style="margin-top:8px">The mark shows where the price sits between its 20-candle low and high. A close outside is a signal. Tap a pair for its chart.</p>':goRow()+'<p class="soft">The rest appear here after the first check.</p>';wireGo('list');
  $('list').querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>{$('csel').value=b.dataset.n;chart();$('p-chart').scrollIntoView()});
 }
 function chart(noload){
@@ -329,14 +333,14 @@ async function check(){
   if(j.status==='error')throw Error(j.code===401?'That key was not accepted. Fix it in the Guide tab.':j.code===429?'The free limit is used up. Try again in a few minutes.':'The price service could not answer. Try again later.');
   if(MK!==mk){busy=0;if(sty==='swing'&&!D.length)check();return}const{out,bad}=readFx(j);
   if(!out.length)throw Error('No prices came back. Try again later.');
-  D=out;const c=$('csel').value;$('csel').innerHTML=D.map(x=>`<option>${x.n}</option>`).join('');if(c&&D.some(x=>x.n===c))$('csel').value=c;mode=null;
+  D=out;const c=$('csel').value;fill('csel',D,want||c);want='';mode=null;
   $('stamp').textContent=`Checked ${clock(Date.now())}.${bad.length?' No data for '+bad.join(', ')+'.':''}`;
  }catch(e){err=e.message}
  busy=0;draw();if(err&&$('msg'))$('msg').textContent=err;else if(pick){$('csel').value=pick.n;chart()}
 }
 $('key1').value=LS.get('key1')||'';$('bal2').value=LS.get('bal')||'1000';
 $('key1').onchange=()=>{LS.set('key1',$('key1').value.trim());last=0};$('bal2').onchange=()=>LS.set('bal',balance());
-$('csel').onchange=()=>{seq++;clearTimeout(cd);chart()};document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>page(b.dataset.p));
+$('csel').onchange=()=>{if(other($('csel').value))return;seq++;clearTimeout(cd);chart()};document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>page(b.dataset.p));
 $('bcopy').onclick=async()=>{const t=JSON.stringify({f:LOG,c:CL,s:FL});try{await navigator.clipboard.writeText(t);$('bmsg').textContent='Copied. Paste it somewhere safe.'}catch{$('btext').hidden=false;$('btext').value=t;$('bmsg').textContent='Copy the text below.'}};
 $('brest').onclick=()=>{const b=$('btext');if(b.hidden||!b.value.trim()){b.hidden=false;b.focus();$('bmsg').textContent='Paste your backup, then tap Restore again.';return}
  try{const j=JSON.parse(b.value),a=Array.isArray(j)?j:j.f,c=Array.isArray(j)?[]:j.c,f=j.s||[];if(!Array.isArray(f)||f.some(t=>!(PAIRS.includes(t.n)||t.n===GOLD)||![t.id,t.d,t.e,t.st,t.tg,t.o,t.by].every(Number.isFinite)||t.r!==undefined&&![t.r,t.c].every(Number.isFinite)))throw 0;if(!Array.isArray(c)||c.some(t=>!COINS.includes(t.n)||![t.id,t.e,t.s,t.tg,t.amt,t.o,t.od].every(Number.isFinite)||t.r!==undefined&&![t.r,t.pl,t.c].every(Number.isFinite)))throw 0;if(!Array.isArray(a)||a.some(t=>!/^[A-Z]{3}\/[A-Z]{3}$/.test(t.n)||![t.id,t.d,t.e,t.st,t.tg,t.o].every(Number.isFinite)||t.r!==undefined&&!Number.isFinite(t.r)))throw 0;const m=new Map([...LOG,...a].map(t=>[t.id,t]));LOG=[...m.values()];save();CL=[...new Map([...CL,...c].map(t=>[t.id,t])).values()];csave();FL=[...new Map([...FL,...f].map(t=>[t.id,t])).values()];fsave();b.value='';b.hidden=true;$('bmsg').textContent='Restored.';draw();fdraw()}catch{$('bmsg').textContent='That is not a valid backup.'}};
@@ -482,7 +486,7 @@ function fopenbox(){const O=FL.filter(t=>t.r===undefined);
   else if(r==='v'){const p=parseFloat($('fv'+t.id).value),R=t.d*(p-t.e)/Math.abs(t.e-t.st);if(!isFinite(R)||Math.abs(R)>3){$('fv'+t.id).value='';$('fv'+t.id).placeholder='Check price';return}t.r=+R.toFixed(2);t.c=Date.now()}
   else{t.r=+r;t.c=Date.now()}fsave();fdraw()})}
 function flist(){$('flist').innerHTML=FD.length?FD.map(x=>{const s=fstat(x),a=x.s.nlo,b=x.s.nhi,p=Math.max(0,Math.min(100,100*(x.now-a)/(b-a))),up=(b-x.now)/pip(x.n),dn=(x.now-a)/pip(x.n);
-  return`<button class="pr" data-n="${esc(x.n)}"><b>${esc(x.n)}</b><span><span class="bar" style="display:block"><i style="left:calc(${p}% - 2px)"></i></span><span class="soft">${esc(s.why||(x.s.dir?'':up<dn?`${gap(x.n,b-x.now)} below its high`:`${gap(x.n,x.now-a)} above its low`))}</span></span><b>${esc(s.t)}</b></button>`}).join('')+'<p class="soft" style="margin-top:8px">The mark shows where the price sits between its 24-hour low and high. Tap a pair for its chart.</p>':'<p class="soft">Pairs appear here after the first check.</p>';
+  return`<button class="pr" data-n="${esc(x.n)}"><b>${esc(x.n)}</b><span><span class="bar" style="display:block"><i style="left:calc(${p}% - 2px)"></i></span><span class="soft">${esc(s.why||(x.s.dir?'':up<dn?`${gap(x.n,b-x.now)} below its high`:`${gap(x.n,x.now-a)} above its low`))}</span></span><b>${esc(s.t)}</b></button>`}).join('')+goRow()+'<p class="soft" style="margin-top:8px">The mark shows where the price sits between its 24-hour low and high. Tap a pair for its chart.</p>':goRow()+'<p class="soft">The rest appear here after the first check.</p>';wireGo('flist');
  $('flist').querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>{$('fsel').value=b.dataset.n;fchart();$('fbox').scrollIntoView()})}
 async function floadTf(){clearTimeout(fcd);const n=$('fsel').value,t=ftf,id=++fseq,key=LS.get('key1'),c=CC[n+t];if(t==='M15'||!n||!key||$('p-fast').hidden)return;if(c&&Date.now()-c.at<FTF[t][1])return;
  const w=need(1);if(w>0){$('fnote').textContent=`Loading ${t} in ${Math.ceil(w/1e3)} seconds. The free plan allows 8 price checks a minute.`;fcd=setTimeout(floadTf,Math.min(w,1000));return}
@@ -510,17 +514,17 @@ async function fcheck(){
  try{let j;try{j=await(await fetch('https://api.twelvedata.com/time_series?'+new URLSearchParams({symbol:syms().join(','),interval:'15min',outputsize:300,timezone:'UTC',apikey:key}))).json()}catch{throw Error('Could not reach the price service. Check your internet and try again.')}
   if(j.status==='error')throw Error(j.code===401?'That key was not accepted. Fix it in the Guide tab.':j.code===429?'The free limit is used up. Try again in a few minutes.':'The price service could not answer. Try again later.');
   if(MK!==mk){fbusy=0;fcheck();return}const{out,bad}=readFast(j);if(!out.length)throw Error('No prices came back. Try again later.');
-  FD=out;const c=$('fsel').value,x=fpick();$('fsel').innerHTML=FD.map(z=>`<option>${z.n}</option>`).join('');$('fsel').value=x?x.n:c&&fxd(c)?c:fxd('GBP/JPY')?'GBP/JPY':FD[0].n;fmsg=`Checked ${tm(fat)}.${bad.length?' No data for '+bad.join(', ')+'.':''}`}
+  FD=out;const c=$('fsel').value,x=fpick();fill('fsel',FD,want||(x?x.n:c&&fxd(c)?c:'GBP/JPY'));want='';fmsg=`Checked ${tm(fat)}.${bad.length?' No data for '+bad.join(', ')+'.':''}`}
  catch(e){fmsg=e.message}
  fbusy=0;if(fmode||[...$('fopen').querySelectorAll('[id^=fe]')].some(e=>!e.hidden)){flist();fchart();if($('fmsg'))$('fmsg').textContent=fmsg}else fdraw()}
 function setSty(s){sty=s;LS.set('style',s);fmode=null;fset();page('trade');if(!LS.get('key1'))return;if(s!=='swing'){if(fstale())fcheck();else{const x=fpick();if(x)$('fsel').value=x.n;fchart()}}else if(!D.length)setTimeout(()=>{if(sty==='swing'&&!D.length)check()},need(syms().length)+100)}
 const DS={fx:[[],[]],gold:[[],[]]};
-function setMk(m){DS[MK]=[D,FD];MK=m;LS.set('mk',m);[D,FD]=DS[m];mode=fmode=pick=null;seq++;fseq++;fsaid='';
- $('csel').innerHTML=D.map(x=>`<option>${x.n}</option>`).join('');$('fsel').innerHTML=FD.map(x=>`<option>${x.n}</option>`).join('');fmsg='';$('stamp').textContent='';setSty(sty)}
+function setMk(m){DS[MK]=[D,FD];MK=m;LS.set('mk',m);$('mkt').value=m;[D,FD]=DS[m];mode=fmode=pick=null;seq++;fseq++;fsaid='';
+ fill('csel',D,want);fill('fsel',FD,want);if(sty==='swing'?D.length:FD.length)want='';fmsg='';$('stamp').textContent='';setSty(sty)}
 $('mkt').value=MK;$('mkt').onchange=()=>setMk($('mkt').value);
 $('sty').onchange=()=>setSty($('sty').value);
 $('ftfs').innerHTML=Object.keys(FTF).map(t=>`<button data-t="${t}">${t}</button>`).join('');$('ftfs').querySelectorAll('button').forEach(b=>b.onclick=()=>{ftf=b.dataset.t;fseq++;clearTimeout(fcd);fchart()});
-$('fsel').onchange=()=>{fseq++;clearTimeout(fcd);fchart()};const ro3=new ResizeObserver(()=>{if(!$('p-fast').hidden)fchart()});ro3.observe($('fsvg'));
+$('fsel').onchange=()=>{if(other($('fsel').value))return;fseq++;clearTimeout(fcd);fchart()};const ro3=new ResizeObserver(()=>{if(!$('p-fast').hidden)fchart()});ro3.observe($('fsvg'));
 setInterval(()=>{if(document.hidden||$('p-fast').hidden)return;$('fopen').querySelectorAll('[data-t]').forEach(p=>{const t=FL.find(q=>q.id==p.dataset.t);if(t)p.textContent=ftime(t)});
  if(!FD.length||fmode||fbusy||ftm)return;const live=FL.some(t=>t.r===undefined)||fin1(Date.now()-Q15);if(live&&Date.now()>Math.max(...FD.map(x=>x.last))+2*Q15+15e3&&Date.now()-fat>18e4)fcheck();else{const k=(fpick()||{n:''}).n+(fblock()||{t:''}).t;if(fcard.k!==undefined&&fcard.k!==k){fcard();flist()}fcard.k=k}},2e4);
 // ---------- Email alerts: status only. The checker is alerts/check.mjs in this repository ----------
@@ -536,6 +540,11 @@ addEventListener('beforeinstallprompt',e=>{e.preventDefault();ask=e;$('appyes').
 addEventListener('appinstalled',()=>{ask=null;$('appyes').hidden=$('appno').hidden=true;$('appnote').textContent='Installed. Open Pair Scanner from your home screen.'});
 $('appgo').onclick=async()=>{if(!ask)return;const a=ask;ask=null;a.prompt();const c=await a.userChoice;if(c.outcome!=='accepted'){$('appyes').hidden=true;$('appno').hidden=false}};
 if('serviceWorker'in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
+let seen=0;async function newest(){ // if the site was updated since this copy, load the new one
+ if(Date.now()-seen<12e4)return;seen=Date.now();try{const t=Date.parse((await fetch('./',{method:'HEAD',cache:'no-store'})).headers.get('last-modified'));if(!(t>Date.parse(document.lastModified)+2e3)||mode||fmode||/INPUT|TEXTAREA/.test(document.activeElement.tagName))return;
+  if(sessionStorage.getItem('pls-up')===String(t))return;sessionStorage.setItem('pls-up',t);location.reload()}catch{}}
+newest();$('ver').textContent='Site version: '+day(Date.parse(document.lastModified))+'.';
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)newest()});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&Date.now()-born>216e5&&!mode&&!fmode&&!/INPUT|TEXTAREA/.test(document.activeElement.tagName))location.reload()}); // an app can stay open for days
 addEventListener('hashchange',()=>{const h=location.hash;if(h==='#crypto')page('crypto');else if(h==='#app')page('guide');else if(h==='#swing'){sty='swing';$('mkt').value='fx';setMk('fx')}});
 const toC=location.hash==='#crypto';page(toC?'crypto':location.hash==='#app'?'guide':'trade');loadNews();setInterval(loadNews,18e5);if(LS.get('key1')&&!toC&&location.hash!=='#app'){if(sty!=='swing')fcheck();else check()}alerts();
