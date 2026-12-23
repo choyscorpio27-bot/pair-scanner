@@ -8,7 +8,7 @@ const[OWNER,NAME]=REPO.split('/'),SITE=`https://${OWNER}.github.io/${NAME}/`,H4=
 // ---------- The rules come straight from the site, so alerts and site cannot disagree ----------
 const html=readFileSync('index.html','utf8'),cut=(a,b)=>{const i=html.indexOf(a),j=html.indexOf(b,i);if(i<0||j<0)throw Error('Could not find the rules in index.html');return html.slice(i,j)};
 const S=new Function('LS','$','esc',`${cut('const PAIRS=','\nfunction steps(')}\n${cut('const utc=','\n')}\n${cut('const COINS=','\nfunction ccard(')}
-return{PAIRS,COINS,CNAME,readFx,readCx,signal,blocks,status,past,fits,sameBet,toneLine,clean,cready,cplan,fx,cp,clock,setD:d=>{D=d},setNews:n=>{NW=n}}`)({get:()=>null,set(){}},()=>({value:'1000'}),x=>x);
+return{PAIRS,COINS,CNAME,readFx,readCx,signal,blocks,status,past,fits,sameBet,toneLine,clean,cready,cplan,fx,cp,clock,setD:d=>{D=d},setNews:n=>{NW=n}}`)({get:()=>null,set(){}},()=>({value:'10000'}),x=>x);
 try{S.setNews(S.clean(JSON.parse(readFileSync('news.json','utf8'))))}catch{console.log('news.json could not be read')}
 
 const gh=async(path,method='GET',body)=>{const r=await fetch(`${API}/repos/${REPO}/${path}`,{method,headers:{authorization:`Bearer ${TOKEN}`,accept:'application/vnd.github+json','x-github-api-version':'2022-11-28'},body:body&&JSON.stringify(body)});if(!r.ok)throw Error(`GitHub ${method} ${path.split('?')[0]}: ${r.status}`);return r.json()};
