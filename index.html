@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <title>Pair lean scanner</title>
-<meta name="description" content="Checks forex pairs and ranks them with seven research steps, with a plain explanation."><meta name="robots" content="noindex">
+<meta name="description" content="Checks forex pairs and ranks them with eight research steps, with a plain explanation."><meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&family=Sofia+Sans+Condensed:wght@800&display=swap">
 <style>
@@ -51,8 +51,8 @@ select option{color:#111;background:#fff}
 <label style="grid-column:1/-1">Pairs, up to 8<input id="pairs" value="EUR/USD, GBP/USD, USD/JPY, AUD/USD, USD/CAD, USD/CHF, NZD/USD, EUR/JPY"></label></div>
 <p class="soft">Get a free key at <a href="https://twelvedata.com/register" style="color:inherit">twelvedata.com/register</a>. It is saved only in this browser and sent only to Twelve Data. Never type it into the website's code.</p></details>
 </div></section>
-<style>#rs{background:var(--bg)}#res details,#jr0{border-top:1px solid var(--line);padding:4px 0}#res summary{font-size:18px}#res summary span{display:block;font-size:16px;font-weight:400;color:var(--soft);padding-bottom:8px}table{width:100%;border-collapse:collapse;margin:6px 0 14px;font-size:15px}th,td{text-align:left;padding:7px 8px 7px 0;border-top:1px solid var(--line);vertical-align:top}tr:first-child th{border-top:0;font-size:14px;color:var(--soft);font-weight:600}.jf{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:10px 0}@media(max-width:640px){.jf{grid-template-columns:1fr 1fr}table{font-size:14px}}</style>
-<section class="band" id="rs"><div class="in"><h2 id="rt">Your seven research prompts</h2><div id="res"></div>
+<style>.pick{background:var(--p,#55504d);color:#fff;padding:16px 18px;border-radius:4px;margin-bottom:12px}.pick b,.pick strong{display:block}.pick b{font-size:14px;font-weight:600}.pick strong{font-size:28px;line-height:1.15;margin:4px 0 6px}#rs{background:var(--bg)}#res details,#jr0{border-top:1px solid var(--line);padding:4px 0}#res summary{font-size:18px}#res summary span{display:block;font-size:16px;font-weight:400;color:var(--soft);padding-bottom:8px}table{width:100%;border-collapse:collapse;margin:6px 0 14px;font-size:15px}th,td{text-align:left;padding:7px 8px 7px 0;border-top:1px solid var(--line);vertical-align:top}tr:first-child th{border-top:0;font-size:14px;color:var(--soft);font-weight:600}.jf{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:10px 0}@media(max-width:640px){.jf{grid-template-columns:1fr 1fr}table{font-size:14px}}</style>
+<section class="band" id="rs"><div class="in"><h2 id="rt">Your research prompts</h2><div id="res"></div>
 <details id="jr0" open><summary style="font-size:18px">7. The Trading Journal Intelligence Analyst</summary>
 <div class="jf"><label>Pair<input id="jp" placeholder="EUR/USD"></label><label>Setup<select id="js" style="width:100%"><option>Pullback</option><option>Breakout retest</option><option>Confirmation</option><option>Other</option></select></label><label>Result in R<input id="jr" inputmode="text" placeholder="2 or -1"></label><label>Note<input id="jn" placeholder="late entry"></label></div>
 <div class="row"><button id="jadd">Add trade</button><span id="jm" role="status"></span></div>
@@ -266,7 +266,7 @@ function checks(s){
 function score(){B.forEach(s=>{if(!s.atr)prep(s)});B.forEach(checks);B.sort((a,b)=>!!b.dir-!!a.dir||b.rt-a.rt||b.ok-a.ok||Math.abs(b.net)-Math.abs(a.net)||b.adx-a.adx)}
 
 function research(s){
- const box=$('res');if(!s.u){box.innerHTML='<p>Tap <b>Check pairs now</b> with your data key. The research needs real price history, so it does not run on samples.</p>';$('rt').textContent='Your seven research prompts';return}
+ const box=$('res');if(!s.u){box.innerHTML='<p>Tap <b>Check pairs now</b> with your data key. The research needs real price history, so it does not run on samples.</p>';$('rt').textContent='Your research prompts';return}
  $('rt').textContent='Research on '+s.name;
  const rr=+$('rr').value,T=test(s,'pull',rr),all=stat(T),E=edges(s),H=['','Trades','Won','Average'],M=[];
  const good=E.filter(e=>e.v==='Promising');
@@ -302,9 +302,14 @@ $('jadd').onclick=()=>{const r=parseFloat($('jr').value);if(!isFinite(r)||!$('jp
 journal();hook=research;research({});
 
 const low=a=>a.map(r=>r[0].replace(/^[A-Z](?=[a-z])/,c=>c.toLowerCase())).join(', ');
+function pick(){
+ const rr=+$('rr').value,m=s=>stat(test(s,'pull',rr)),t=B[0],x=m(t),A=t.ck.filter(q=>q[1]!==null),trap=t.ck[3][1],go=t.rt>=.7&&A.length>=4&&trap&&x.n>=30&&x.a>0;
+ const no=[];if(t.rt<.7||A.length<4)no.push('too few checks pass');if(!trap)no.push('it is stretched, spiking or against the bigger trend');if(x.n<30)no.push('too few past trades to judge');else if(x.a<=0)no.push('the strategy lost money on this pair in the past test');
+ return `<div class="pick" style="--p:${go?(t.dir>0?'#0f7552':'#c22f39'):'#55504d'}"><b>8. The Best Pair Selector</b><strong>${go?`Practise ${esc(t.name)}: ${t.dir>0?'buy':'sell'} idea`:'Wait'}</strong>${go?`It leads the list and clears every rule: at least 70% of checks, no trap warning, and a positive past test.`:`${esc(t.name)} leads the list, but ${no.join(', and ')}.`}</div>`+tab(['Top pairs','Lean','Checks','Past average'],B.slice(0,3).map(s=>{const y=m(s);return[s.name,s.dir>0?'Buy':s.dir<0?'Sell':'Mixed',s.dir?s.ok+' of '+s.ck.filter(q=>q[1]!==null).length:'-',y.n?sR(y.a)+' ('+y.n+')':'-']}))+'<p class="soft">Past average is per trade, with the number of past trades in brackets. A demo suggestion only, not financial advice.</p>';
+}
 function explain(){
  const t=B[0],w=$('why');
- if(!t.dir){$('bt').textContent='No clear pair right now';w.innerHTML='<p>Every pair has mixed readings. Waiting is a valid choice.</p>';return}
+ if(!t.dir){$('bt').textContent='No clear pair right now';w.innerHTML='<div class="pick"><b>8. The Best Pair Selector</b><strong>Wait</strong>Every pair has mixed readings, so there is no best pair now. Check again later.</div>';return}
  const side=t.dir>0?'bullish':'bearish',yes=t.R.filter(r=>r[1]===t.dir),no=t.R.filter(r=>r[1]===-t.dir),mid=t.R.filter(r=>!r[1]);
  $('bt').textContent=`${t.name} ranks first: ${side}`;
  const A=t.ck.filter(q=>q[1]!==null),Y=A.filter(q=>q[1]),X=A.filter(q=>!q[1]),L=[`<b>Why it ranks first:</b> it passes ${Y.length} of ${A.length} research checks${Y.length?': '+Y.map(q=>q[2]).join('; '):''}.`,...(X.length?[`<b>Checks it fails:</b> ${X.map(q=>q[0].toLowerCase()).join(', ')}.`]:[]),
@@ -315,7 +320,7 @@ function explain(){
  if(t.dir>0&&t.rsi>70||t.dir<0&&t.rsi<30)L.push(`<b>Careful:</b> RSI is ${t.rsi.toFixed(0)}, so the move is stretched and could snap back.`);
  const c=t.name.split('/'),same=B.slice(1).filter(x=>x.dir&&x.name.split('/').some(y=>c.includes(y))).map(x=>x.name).slice(0,3);
  if(same.length)L.push(`<b>Linked pairs:</b> ${same.join(', ')} share a currency with it. Trading them together can be one bet repeated.`);
- w.innerHTML='<ul style="padding-left:20px;margin:0">'+L.map(x=>`<li>${x.replace(/&(?!#)/g,'&amp;')}</li>`).join('')+'</ul>';
+ w.innerHTML=pick()+'<ul style="padding-left:20px;margin:0">'+L.map(x=>`<li>${x.replace(/&(?!#)/g,'&amp;')}</li>`).join('')+'</ul>';
 }
 function rank(n){
  $('rank').innerHTML=B.map((x,i)=>`<button data-i="${i}" class="${i===n?'on':''}" style="--c:${C[x.dir+1]};--w:${Math.max(3,100*x.ok/6)}%"><span>${i+1}</span><b>${esc(x.name)}</b><i></i><span>${x.dir?(x.dir>0?'Bullish ':'Bearish ')+x.ok+'/'+x.ck.filter(q=>q[1]!==null).length:'Mixed'}</span></button>`).join('');
