@@ -49,6 +49,13 @@ table{width:100%;border-collapse:collapse;font-size:15px}td,th{text-align:left;p
 <label for="key1">Twelve Data key</label><input id="key1" type="password" autocomplete="off"><p class="soft">Free from <a href="https://twelvedata.com/register" style="color:inherit">twelvedata.com/register</a>. Saved only in this browser.</p>
 <label for="bal2">MT5 demo balance in dollars</label><input id="bal2" inputmode="numeric" value="1000"><p class="soft">Update it as your balance changes. Each trade risks 0.5% of it.</p>
 
+<h2 style="margin-top:30px">Email alerts</h2>
+<p id="alst" role="status">Checking status.</p>
+<p>GitHub can check prices for you, even when this site is closed, and email you when there is a trade. It uses the same rules as this site. Set it up once:</p>
+<ol style="padding-left:22px"><li>Open <a href="https://github.com/choyscorpio27-bot/pair-scanner/settings/secrets/actions/new" style="color:inherit">this GitHub page</a> and sign in.</li><li>In <b>Name</b>, type <b>TWELVE_DATA_KEY</b></li><li>In <b>Secret</b>, paste your Twelve Data key.</li><li>Tap <b>Add secret</b>.</li></ol>
+<p>GitHub keeps the key hidden. You then get an email that says your alerts are working.</p>
+<ul style="padding-left:22px"><li>Forex is checked after each 4-hour candle, and crypto after 8 AM Manila time. GitHub can run late, sometimes by hours, or skip a check.</li><li>Always open the site before you trade. It knows your open trades and has the latest price. If it says WAIT, do not trade.</li><li>Real alerts come from <b>github-actions</b>. Ignore any other message that says it is from this site.</li><li>GitHub pauses the checks if this site has no updates for 60 days.</li></ul>
+
 <h2 style="margin-top:30px">Forex: how to use it</h2>
 <ol style="padding-left:22px"><li>Open the site around the check time shown on the Forex page.</li><li>If it says WAIT, close it. Nothing to do.</li><li>If it says BUY or SELL, copy the steps into MT5 in order.</li><li>Tap <b>I placed this trade</b>, then leave the trade alone. It usually takes a few days.</li><li>When it closes, tap how it ended.</li></ol>
 
@@ -178,6 +185,11 @@ function status(x){ // what to do with one pair
 const fits=x=>{const r=usd(x.n.slice(4));return !r||1e3*x.s.risk*r<=balance()*.01?1:0};
 const nextCheck=()=>{let t=D.length?Math.max(...D.map(x=>x.next)):0;while(t&&t<=Date.now())t+=H4;return t+12e4};
 
+function readFx(j){
+  const out=[],bad=[];
+  for(const n of PAIRS){try{const raw=j[n].values.map(v=>({u:Date.parse(v.datetime.replace(' ','T')+'Z'),o:+v.open,h:+v.high,l:+v.low,c:+v.close})).reverse();if(raw.length<100||raw.some(v=>!(v.c>0&&v.u)))throw 0;
+   const fin=raw.filter(v=>v.u+H4<=Date.now()),k=fin.map(v=>[v.o,v.h,v.l,v.c]),L=raw[raw.length-1];out.push({n,raw,k,now:L.c,next:L.u+H4<=Date.now()?L.u+2*H4:L.u+H4,s:signal(k),tm:replay(k,pip(n))})}catch{bad.push(n)}}
+  return{out,bad}}
 function steps(x,d,practice){
  const n=x.n,e=practice?x.now:x.s.close,st=e-d*x.s.risk,tg=e+d*x.s.risk*2,r=usd(n.slice(4)),want=balance()*.005;
  const one=r?1e3*x.s.risk*r:null,lots=practice||!one?.01:Math.max(.01,Math.floor(want/one+1e-6)/100),loss=one?lots*100*one:null,W=d>0?'BUY':'SELL';
@@ -222,7 +234,7 @@ function card(){
   wire(I,pick,d,q);bind();return}
  const hd=D.map(x=>({x,s:status(x)})).find(q=>q.s.hold),nh=!bl&&hd?`There is a ${hd.x.s.dir>0?'buy':'sell'} signal on ${hd.x.n}, but big news is close: ${hd.s.hold.why} Check again after ${clock(hd.s.hold.until)}.`:'';
  const w=ok.length&&bl?`There is a ${ok[0].s.dir>0?'buy':'sell'} signal on ${ok[0].n}, but now is not a good time.`:'';
- I.innerHTML=`<h1>WAIT</h1><p class="sub">${stale?'A new candle has finished, so these results are old. Tap Check now.':bl?esc(w+' '+bl):nh?esc(nh):'No trade right now. No pair has a good signal that also passed the past test.'}</p>${stale||/closed|Holiday/.test(bl)?'':`<p>Next check: <b>${clock(nextCheck())}</b></p>`}${again}<p style="margin:18px 0 8px">Just want to learn the MT5 buttons?</p><button id="prac">Practise a trade</button>`;
+ I.innerHTML=`<h1>WAIT</h1><p class="sub">${stale?'A new candle has finished, so these results are old. Tap Check now.':bl?esc(w+' '+bl):nh?esc(nh):'No trade right now. No pair has a good signal that also passed the past test.'}</p>${stale||/closed|Holiday/.test(bl)?'':`<p>Next check: <b>${clock(nextCheck())}</b></p>`}${again}<p style="margin:18px 0 8px">Just want to learn the MT5 buttons?</p><button id="prac">Practise a trade</button>${alLine()}`;
  bind();$('prac').onclick=()=>{const x=D[0],c=x.k;mode={n:x.n,d:x.now>=c[c.length-20][3]?1:-1};card();scrollTo(0,0)};
 }
 const nextCheckRaw=()=>D.length?Math.max(...D.map(x=>x.next)):0;
@@ -283,9 +295,7 @@ async function check(){
  busy=1;last=Date.now();spend(8);say('Checking 8 pairs.');let err='';
  try{let j;try{j=await(await fetch('https://api.twelvedata.com/time_series?'+new URLSearchParams({symbol:PAIRS.join(','),interval:'4h',outputsize:1500,timezone:'UTC',apikey:key}))).json()}catch{throw Error('Could not reach the price service. Check your internet and try again.')}
   if(j.status==='error')throw Error(j.code===401?'That key was not accepted. Fix it in the Guide tab.':j.code===429?'The free limit is used up. Try again in a few minutes.':'The price service could not answer. Try again later.');
-  const out=[],bad=[];
-  for(const n of PAIRS){try{const raw=j[n].values.map(v=>({u:Date.parse(v.datetime.replace(' ','T')+'Z'),o:+v.open,h:+v.high,l:+v.low,c:+v.close})).reverse();if(raw.length<100||raw.some(v=>!(v.c>0&&v.u)))throw 0;
-   const fin=raw.filter(v=>v.u+H4<=Date.now()),k=fin.map(v=>[v.o,v.h,v.l,v.c]),L=raw[raw.length-1];out.push({n,raw,k,now:L.c,next:L.u+H4<=Date.now()?L.u+2*H4:L.u+H4,s:signal(k),tm:replay(k,pip(n))})}catch{bad.push(n)}}
+  const{out,bad}=readFx(j);
   if(!out.length)throw Error('No prices came back. Try again later.');
   D=out;const c=$('csel').value;$('csel').innerHTML=D.map(x=>`<option>${x.n}</option>`).join('');if(c&&D.some(x=>x.n===c))$('csel').value=c;mode=null;
   $('stamp').textContent=`Checked ${clock(Date.now())}.${bad.length?' No data for '+bad.join(', ')+'.':''}`;
@@ -318,6 +328,11 @@ const cstale=()=>!CD.length||Math.floor(Date.now()/DAY)>Math.floor(cat/DAY);
 function cplan(x,practice){const e=x.now,s=practice?e*.85:x.s.L,V=cval(),amt=practice?100:Math.min(V*.01/((e-s)/e),V*.25,ccash());return{e,s,tg:e+2*(e-s),amt}}
 function cadd(x,practice){const q=cplan(x,practice);if(!(q.amt>=1))return;CL.push({id:Date.now(),n:x.n,...q,o:Date.now(),od:x.last,...(practice?{practice:1}:{})});csave();cdraw();$('copen').scrollIntoView()}
 function cready(x){return x.s.buy&&!creal().some(t=>t.n===x.n)&&x.now>x.s.L*1.02&&Math.abs(x.now-x.s.c)<=(x.s.c-x.s.L)*.25}
+function readCx(j){
+  const today=Math.floor(Date.now()/DAY)*DAY,out=[],bad=[];
+  for(const n of COINS){try{const raw=j[n+'/USD'].values.map(v=>({u:utc(v.datetime),o:+v.open,h:+v.high,l:+v.low,c:+v.close})).reverse(),fin=raw.filter(v=>v.u<today);if(fin.length<210||raw.some(v=>!(v.c>0&&v.u))||today-fin[fin.length-1].u>2*DAY)throw 0;out.push({n,raw,fin,now:raw[raw.length-1].c,last:fin[fin.length-1].u})}catch{bad.push(n)}}
+  if(out.length&&out[0].n==='BTC'){const b=out[0].fin.map(v=>v.c);out.forEach(x=>x.s=csig(x.fin.map(v=>v.c),b));}
+  return{out,bad}}
 function ccard(){
  const C=$('ccard'),I=$('ccin');C.style.removeProperty('--k');
  if(!LS.get('key1')){I.innerHTML='<h1>Set up first</h1><p class="sub">Add your Twelve Data key on the Forex page. The same key works here.</p><button class="white" id="cgo">Go to Forex</button>';$('cgo').onclick=()=>page('trade');return}
@@ -332,7 +347,7 @@ function ccard(){
   <div class="row"><button class="white" id="cbuy">Start pretend trade</button><button id="cchk">Check again</button><span id="cmsg" role="status"></span></div><p style="margin:14px 0 0;font-size:15px">Nothing to type anywhere else. The site watches the price and closes it for you when you open this page.</p>`;
   fin();$('cbuy').onclick=()=>cadd(x);return}
  const late=CD.find(q=>q.s.buy&&!creal().some(t=>t.n===q.n)),why=cstale()?'A new day has finished, so these results are old. Tap Check now.':full?'You already have 3 pretend trades open. That is the limit.':!b.up?`Bitcoin closed at $${cp(b.c)}, which is ${gap.toFixed(0)}% below its 200-day average of $${cp(b.avg)}. That means a weak market, so this rule stays out of every coin.`:late?`${late.n} broke out, but its price has already moved too far from the signal. Do not chase it.`:'Bitcoin is in an uptrend, but no coin has a new breakout to buy today.';
- I.innerHTML=`${done}<h1>WAIT</h1><p class="sub">${why}</p><p>Next check: <b>${clock((Math.floor(Date.now()/DAY)+1)*DAY+3e5)}</b></p>${again}<p style="margin:18px 0 8px">Want to see how it works?</p><button id="cprac">Practise with $100 of Bitcoin</button>`;
+ I.innerHTML=`${done}<h1>WAIT</h1><p class="sub">${why}</p><p>Next check: <b>${clock((Math.floor(Date.now()/DAY)+1)*DAY+3e5)}</b></p>${again}<p style="margin:18px 0 8px">Want to see how it works?</p><button id="cprac">Practise with $100 of Bitcoin</button>${alLine()}`;
  fin();$('cprac').onclick=()=>cadd(CD[0],1);
 }
 function copenbox(){const O=copen();$('copen').innerHTML=O.length?'<h2>Open pretend trades</h2>'+O.map(t=>{const x=cx(t.n),p=x?cPL(t,x.now):0,w=x?Math.max(0,Math.min(100,100*(x.now-t.s)/(t.tg-t.s))):0;
@@ -359,10 +374,9 @@ async function cload(force){
  cbusy=1;spend(8);cmsg='Checking 8 coins.';ccard();cmsg='';
  try{let j;try{j=await(await fetch('https://api.twelvedata.com/time_series?'+new URLSearchParams({symbol:COINS.map(c=>c+'/USD').join(','),interval:'1day',outputsize:300,timezone:'UTC',apikey:key}))).json()}catch{throw Error('Could not reach the price service. Check your internet and try again.')}
   if(j.status==='error')throw Error(j.code===401?'That key was not accepted. Fix it in the Guide tab.':j.code===429?'The free limit is used up. Try again in a few minutes.':'The price service could not answer. Try again later.');
-  const today=Math.floor(Date.now()/DAY)*DAY,out=[],bad=[];
-  for(const n of COINS){try{const raw=j[n+'/USD'].values.map(v=>({u:utc(v.datetime),o:+v.open,h:+v.high,l:+v.low,c:+v.close})).reverse(),fin=raw.filter(v=>v.u<today);if(fin.length<210||raw.some(v=>!(v.c>0&&v.u))||today-fin[fin.length-1].u>2*DAY)throw 0;out.push({n,raw,fin,now:raw[raw.length-1].c,last:fin[fin.length-1].u})}catch{bad.push(n)}}
+  const{out,bad}=readCx(j);
   if(!out.length||out[0].n!=='BTC')throw Error('Bitcoin prices did not load, so nothing can be checked. Try again later.');
-  const b=out[0].fin.map(v=>v.c);out.forEach(x=>x.s=csig(x.fin.map(v=>v.c),b));CD=out;cat=Date.now();cnew=[];
+  CD=out;cat=Date.now();cnew=[];
   for(const t of copen()){const x=cx(t.n),q=x&&cend(t,x.fin.map(v=>[v.u,v.c]));if(q){t.r=+cR(t,q.c).toFixed(2);t.pl=cPL(t,q.c);t.c=q.d+DAY;cnew.push(t)}}
   if(cnew.length)csave();const c=$('csel2').value;$('csel2').innerHTML=CD.map(x=>`<option value="${x.n}">${CNAME[x.n]}</option>`).join('');const r=CD.find(cready);$('csel2').value=r?r.n:c&&cx(c)?c:'BTC';
   cmsg=`Checked ${clock(cat)}.${bad.length?' No data for '+bad.join(', ')+'.':''}`;
@@ -370,7 +384,13 @@ async function cload(force){
  cbusy=0;cdraw();
 }
 $('csel2').onchange=cchart;const ro2=new ResizeObserver(()=>{if(!$('p-crypto').hidden)cchart()});ro2.observe($('csvg'));
-page('trade');loadNews();setInterval(loadNews,18e5);if(LS.get('key1'))check();
+// ---------- Email alerts: status only. The checker is alerts/check.mjs in this repository ----------
+let AL=null; // null unknown, 0 not set up, or {ok,run}
+const alLine=()=>AL===null?'':`<p style="margin:14px 0 0;font-size:15px">${AL&&AL.ok&&Date.now()-AL.run<864e5?'Email alerts are on. You will get an email when there is a trade.':AL?'Email alerts have a problem. See the Guide.':'Want an email when there is a trade? See Email alerts in the Guide.'}</p>`;
+async function alerts(){try{const r=await fetch('https://api.github.com/repos/choyscorpio27-bot/pair-scanner/issues?state=all&labels=alert-status&per_page=5');if(!r.ok)throw 0;const q=(await r.json()).find(x=>x.user.login==='github-actions[bot]'),m=q&&/<!--state:(\{.*?\})-->/.exec(q.body),z=m&&JSON.parse(m[1]);AL=z?{ok:!!z.good,run:+z.run||0}:0}catch{AL=null}
+ $('alst').innerHTML=AL===null?'Status could not be loaded right now.':!AL?'<b>Off.</b> Follow the steps below once.':!AL.ok?'<b>Problem:</b> the last price check failed. Check that the key in step 3 is right.':Date.now()-AL.run>864e5?`<b>Late:</b> the last check was ${day(AL.run)}.`:`<b>On.</b> Last check: ${day(AL.run)}.`;
+ if(!mode&&D.length&&!pick)card();if(CD.length)ccard()}
+const toC=location.hash==='#crypto';page(toC?'crypto':'trade');loadNews();setInterval(loadNews,18e5);if(LS.get('key1')&&!toC)check();alerts();
 let lk='';setInterval(()=>{if(!D.length||mode||document.hidden)return;const k=blocks()+D.map(x=>status(x).t).join();if(lk&&k!==lk){card();list()}lk=k},3e4);
 setInterval(()=>{if(document.hidden||busy||!D.length||mode)return;if(Date.now()>nextCheckRaw()+12e4&&Date.now()-last>9e5&&!/closed/.test(blocks()))check()},3e4);
 }</script></body></html>
