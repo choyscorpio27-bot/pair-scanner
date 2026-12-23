@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <title>Pair lean scanner</title>
-<meta name="description" content="Checks forex pairs and ranks which has the clearest technical trend, with a plain explanation."><meta name="robots" content="noindex">
+<meta name="description" content="Checks forex pairs and ranks them with seven research steps, with a plain explanation."><meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&family=Sofia+Sans+Condensed:wght@800&display=swap">
 <style>
@@ -40,7 +40,7 @@ select option{color:#111;background:#fff}
 <section class="band" id="cband"><div class="in"><h2 id="ct">Chart</h2><svg id="chart" role="img" aria-label="Candlestick chart"></svg><img id="pic" alt="Your uploaded chart" hidden><p class="soft" id="key" style="margin-top:8px"></p></div></section>
 
 <style>#board{border-bottom:1px solid var(--line)}input{font:inherit;color:inherit;background:transparent;border:1.5px solid currentColor;border-radius:4px;min-height:44px;padding:9px 12px;width:100%}.set{display:grid;grid-template-columns:2fr 1fr;gap:12px;margin:10px 0}#why{font-size:18px;margin:14px 0}#why li{margin-bottom:6px}#rank button{display:grid;grid-template-columns:28px 92px minmax(0,1fr) auto;gap:10px;align-items:center;width:100%;text-align:left;border:0;border-top:1px solid var(--line);border-radius:0;padding:10px 0}#rank i{display:block;height:14px;background:var(--c);width:var(--w)}#rank .on{text-decoration:underline}@media(max-width:640px){.set{grid-template-columns:minmax(0,1fr)}}</style>
-<section class="band" id="board"><div class="in"><h2 id="bt">Which pair is clearest now?</h2>
+<section class="band" id="board"><div class="in"><h2 id="bt">Which pair looks best now?</h2>
 <div id="why"><p>Add your free data key below, then check the pairs. Until then, the page shows a made-up chart.</p></div>
 <div id="rank"></div>
 <div class="row" style="margin-top:14px"><button class="solid" id="check">Check pairs now</button><label class="row" style="min-height:44px"><input type="checkbox" id="auto" style="width:22px;min-height:22px"> Every 15 minutes while open</label></div>
@@ -50,6 +50,15 @@ select option{color:#111;background:#fff}
 <label>Timeframe<select id="tf" style="width:100%"><option value="15min">15 minutes</option><option value="1h" selected>1 hour</option><option value="4h">4 hours</option><option value="1day">1 day</option></select></label>
 <label style="grid-column:1/-1">Pairs, up to 8<input id="pairs" value="EUR/USD, GBP/USD, USD/JPY, AUD/USD, USD/CAD, USD/CHF, NZD/USD, EUR/JPY"></label></div>
 <p class="soft">Get a free key at <a href="https://twelvedata.com/register" style="color:inherit">twelvedata.com/register</a>. It is saved only in this browser and sent only to Twelve Data. Never type it into the website's code.</p></details>
+</div></section>
+<style>#rs{background:var(--bg)}#res details,#jr0{border-top:1px solid var(--line);padding:4px 0}#res summary{font-size:18px}#res summary span{display:block;font-size:16px;font-weight:400;color:var(--soft);padding-bottom:8px}table{width:100%;border-collapse:collapse;margin:6px 0 14px;font-size:15px}th,td{text-align:left;padding:7px 8px 7px 0;border-top:1px solid var(--line);vertical-align:top}tr:first-child th{border-top:0;font-size:14px;color:var(--soft);font-weight:600}.jf{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:10px 0}@media(max-width:640px){.jf{grid-template-columns:1fr 1fr}table{font-size:14px}}</style>
+<section class="band" id="rs"><div class="in"><h2 id="rt">Your seven research prompts</h2><div id="res"></div>
+<details id="jr0" open><summary style="font-size:18px">7. The Trading Journal Intelligence Analyst</summary>
+<div class="jf"><label>Pair<input id="jp" placeholder="EUR/USD"></label><label>Setup<select id="js" style="width:100%"><option>Pullback</option><option>Breakout retest</option><option>Confirmation</option><option>Other</option></select></label><label>Result in R<input id="jr" inputmode="text" placeholder="2 or -1"></label><label>Note<input id="jn" placeholder="late entry"></label></div>
+<div class="row"><button id="jadd">Add trade</button><span id="jm" role="status"></span></div>
+<p class="soft" style="margin-top:8px">R is your result divided by what you risked. Lost the full risk: -1. Made double: 2.</p>
+<div id="jout"></div>
+<details><summary>Edit or paste trades</summary><label for="trades" class="soft">One per line: date and time, pair, setup, result, note. Saved only in this browser.</label><textarea id="trades"></textarea></details></details>
 </div></section>
 <style>#scan{border-bottom:1px solid var(--line)}#msg{margin:12px 0 0;font-weight:600}textarea{width:100%;height:130px;font-size:16px;margin:10px 0}summary{cursor:pointer;min-height:44px;padding-top:10px;font-weight:600}#shot,#csv{position:absolute;opacity:0;width:1px;height:1px}</style>
 <section class="band" id="scan"><div class="in">
@@ -73,7 +82,7 @@ select option{color:#111;background:#fff}
 <section class="band"><div class="in"><details><summary style="font-size:20px">See the ten readings</summary><div id="reads"></div></details></div></section>
 
 <section class="band" style="border-top:1px solid var(--line)"><div class="in"><h2>Before you trust it</h2>
-<p>The gauge shows how many readings agree. It is not the chance of winning, and the top pair is only the clearest trend, not a sure trade. Most of these readings follow past price, so they often agree late in a move.</p>
+<p>The gauge shows how many readings agree. It is not the chance of winning, and the top pair only passes the most checks. It is not a sure trade. Most of these readings follow past price, so they often agree late in a move.</p>
 <p>Readings use finished candles only. Live prices come from Twelve Data and can differ from your broker.</p>
 <p>For learning and testing only, not financial advice. Try ideas on a demo account first. Trading can lose money.</p></div></section>
 
@@ -125,8 +134,9 @@ function show(s){
  const w=q*Math.PI/2,x=150+120*Math.sin(w),y=150-120*Math.cos(w);
  $('arc').setAttribute('d',q?`M150 30A120 120 0 0 ${q>0?1:0} ${x} ${y}`:'');
  $('reads').innerHTML=s.R.map(r=>`<div><b>${esc(r[0])}</b><span class="v" style="--c:${C[r[1]+1]}">${N[r[1]+1]}</span><span class="soft">${esc(r[2])}</span></div>`).join('');
- plan();
+ plan();if(typeof hook==='function')hook(s);
 }
+let hook;
 function plan(){
  const s=S,rr=+$('rr').value;if(!s)return;
  s.lines=null;
@@ -177,20 +187,128 @@ const say=t=>$('msg').textContent=t;
 function csv(t,n){try{analyse(parse(t),n);say('Scan done. Scroll up for the result.');$('hero').scrollIntoView()}catch(e){say(e.message)}}
 $('csv').onchange=async e=>{const f=e.target.files[0];if(f)csv(await f.text(),f.name);e.target.value=''};
 $('go').onclick=()=>csv($('paste').value,'Pasted data');
-$('rr').onchange=plan;
+$('rr').onchange=()=>{plan();if(B.length){const c=S;score();explain();rank(B.indexOf(c));if(c.u)research(c)}};
 document.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{demo(+b.dataset.d);say('');$('hero').scrollIntoView()});
 demo(-1);
-const LS={get:k=>{try{return localStorage.getItem('pls-'+k)}catch{return null}},set:(k,v)=>{try{localStorage.setItem('pls-'+k,v)}catch{}}};
+
+/*R*/const LS={get:k=>{try{return localStorage.getItem('pls-'+k)}catch{return null}},set:(k,v)=>{try{localStorage.setItem('pls-'+k,v)}catch{}}};
 for(const i of['key1','tf','pairs']){const v=LS.get(i);if(v)$(i).value=v;$(i).addEventListener('change',()=>LS.set(i,$(i).value.trim()))}
 $('auto').checked=LS.get('auto')==='1';if(!$('key1').value)$('setup').open=true;
 let last=0,run=0,B=[];
+// ---------- Research: the seven prompts, calculated from price history ----------
+const avg=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:0,med=a=>[...a].sort((x,y)=>x-y)[a.length>>1]||0,pct=x=>Math.round(x*100)+'%',sR=x=>(x>0?'+':'')+x.toFixed(2)+'R';
+const zf={};const zh=(u,z)=>+(zf[z]??=new Intl.DateTimeFormat('en-GB',{timeZone:z,hour:'2-digit',hourCycle:'h23'})).format(u);
+const sess=u=>{const l=zh(u,'Europe/London'),n=zh(u,'America/New_York'),L=l>=8&&l<17,N=n>=8&&n<17;return L&&N?'London + New York':L?'London':N?'New York':zh(u,'Asia/Tokyo')>=9&&zh(u,'Asia/Tokyo')<18?'Asian':'Quiet hours'};
+function prep(s){
+ const k=s.k,c=k.map(x=>x[3]),h=k.map(x=>x[1]),l=k.map(x=>x[2]),n=k.length,al=a=>[a[0],...a];
+ const tr=[],pd=[],md=[],g=[],d=[];
+ for(let i=1;i<n;i++){tr.push(Math.max(h[i]-l[i],Math.abs(h[i]-c[i-1]),Math.abs(l[i]-c[i-1])));const u=h[i]-h[i-1],w=l[i-1]-l[i];pd.push(u>w&&u>0?u:0);md.push(w>u&&w>0?w:0);g.push(Math.max(c[i]-c[i-1],0));d.push(Math.max(c[i-1]-c[i],0))}
+ const T=wild(tr,14),P=wild(pd,14),M=wild(md,14),G=wild(g,14),D=wild(d,14);
+ Object.assign(s,{c,h,l,n,e100:ema(c,100),atr:al(T),adxs:al(wild(P.map((x,i)=>x+M[i]?100*Math.abs(x-M[i])/(x+M[i]):0),14)),rsis:al(G.map((x,i)=>x+D[i]?100*x/(x+D[i]):50))});
+ s.ma=med(s.atr);s.hi20=i=>Math.max(...h.slice(i-20,i));s.lo20=i=>Math.min(...l.slice(i-20,i));
+ s.cost=/JPY$/.test(s.name)?.015:.00015;s.ses=s.u&&s.tf!=='4h'&&s.tf!=='1day'?s.u.map(sess):null;
+}
+function signals(s,kind){
+ const o=[],{c,h,l,e20,e50}=s;let br=null,pb=null;
+ for(let i=120;i<s.n;i++){
+  const d=Math.sign(e20[i]-e50[i]),pull=d>0?l[i]<=e20[i]&&c[i]>e20[i]&&l[i-1]>e20[i-1]:h[i]>=e20[i]&&c[i]<e20[i]&&h[i-1]<e20[i-1];
+  if(kind==='pull'){if(pull)o.push([i,d])}
+  else if(kind==='confirm'){if(pb&&i-pb.i<=3&&d===pb.d&&(d>0?c[i]>h[pb.i]:c[i]<l[pb.i])){o.push([i,d]);pb=null}if(pull)pb={i,d}}
+  else{const H=s.hi20(i),L=s.lo20(i);
+   if(br&&i-br.i<=10&&(br.d>0?l[i]<=br.p&&c[i]>br.p:h[i]>=br.p&&c[i]<br.p)){o.push([i,br.d]);br=null}
+   else if(c[i]>H)br={i,d:1,p:H};else if(c[i]<L)br={i,d:-1,p:L}}
+ }return o;
+}
+function test(s,kind,rr){
+ const T=[];let free=0;
+ for(const[i,d]of signals(s,kind)){if(i<free)continue;
+  const risk=1.5*s.atr[i],en=s.c[i],st=en-d*risk,tg=en+d*risk*rr;let r=null,j=i+1;
+  for(;j<s.n;j++){if(d>0?s.l[j]<=st:s.h[j]>=st){r=-1;break}if(d>0?s.h[j]>=tg:s.l[j]<=tg){r=rr;break}if(j-i>=100){r=d*(s.c[j]-en)/risk;break}}
+  if(r===null)break;free=j;
+  let swept=false;if(r===-1)for(let q=j+1;q<Math.min(s.n,j+21);q++)if(d>0?s.h[q]>=tg:s.l[q]<=tg){swept=true;break}
+  T.push({i,d,r:r-s.cost/risk,win:r>0,len:j-i,swept,adx:s.adxs[i],hot:s.atr[i]/s.ma,against:Math.sign(en-s.e100[i])!==d,ses:s.ses?.[i]});
+ }return T;
+}
+const stat=T=>({n:T.length,w:T.length?T.filter(t=>t.win).length/T.length:0,a:avg(T.map(t=>t.r))});
+const tab=(H,R)=>`<table><tr>${H.map(x=>`<th>${x}</th>`).join('')}</tr>${R.map(r=>`<tr>${r.map(x=>`<td>${esc(x)}</td>`).join('')}</tr>`).join('')}</table>`;
+const row=(n,T)=>{const x=stat(T);return[n,x.n,x.n?pct(x.w):'-',x.n?sR(x.a):'-']};
+const few=n=>n<30?` Only ${n} trades, so treat this as a hint.`:'';
+function edges(s){
+ const H=10,run=(f)=>{const o=[];for(let i=121;i<s.n-H;i++){const d=f(i);if(d){o.push(d*(s.c[i+H]-s.c[i])/s.atr[i]);i+=H-1}}return o};
+ return[['Breakout keeps going',i=>s.c[i]>s.hi20(i)?1:s.c[i]<s.lo20(i)?-1:0],
+ ['Big candle keeps going',i=>{const b=s.c[i]-s.k[i][0];return Math.abs(b)>1.5*s.atr[i]?Math.sign(b):0}],
+ ['Stretched price snaps back',i=>s.rsis[i]>70?-1:s.rsis[i]<30?1:0],
+ ['Quiet market, then breakout',i=>s.hi20(i)-s.lo20(i)<4*s.atr[i]?(s.c[i]>s.hi20(i)?1:s.c[i]<s.lo20(i)?-1:0):0]].map(([n,f])=>{
+  const o=run(f),m=avg(o),sd=Math.sqrt(avg(o.map(x=>(x-m)**2)))||1,t=m/(sd/Math.sqrt(o.length||1));
+  return{n,c:o.length,w:o.length?o.filter(x=>x>0).length/o.length:0,m,v:o.length<30?'Too few':t>2?'Promising':t<-2?'Opposite':'No edge'}});
+}
+const DX={'EUR/USD':-.576,'USD/JPY':.136,'GBP/USD':-.119,'USD/CAD':.091,'USD/CHF':.036};
+function basket(s){
+ const q=B.filter(x=>DX[x.name]&&x.name!==s.name&&x.u);if(q.length<3)return null;
+ const m=q.map(x=>new Map(x.u.map((u,i)=>[u,x.c[i]]))),v=[];
+ for(const u of s.u)if(m.every(a=>a.has(u)))v.push(q.reduce((a,x,i)=>a+DX[x.name]*Math.log(m[i].get(u)),0));
+ return v.length<120?null:Math.sign(ema(v,20).at(-1)-ema(v,50).at(-1));
+}
+function corr(a,b){
+ const m=new Map(b.u.map((u,i)=>[u,i])),x=[],y=[];
+ for(let i=Math.max(1,a.n-300);i<a.n;i++){const j=m.get(a.u[i]);if(j>0){x.push(Math.log(a.c[i]/a.c[i-1]));y.push(Math.log(b.c[j]/b.c[j-1]))}}
+ if(x.length<50)return null;const p=avg(x),q=avg(y);let n=0,u=0,v=0;x.forEach((e,i)=>{n+=(e-p)*(y[i]-q);u+=(e-p)**2;v+=(y[i]-q)**2});return u&&v?n/Math.sqrt(u*v):null;
+}
+function checks(s){
+ const T=test(s,'pull',+$('rr').value),x=stat(T),z=s.n-1,rs=s.rsis[z],sg3=['pull','retest','confirm'].some(q=>signals(s,q).some(([i,d])=>i>z-3&&d===s.dir));
+ let se=null;if(s.ses){const R=s.k.map(q=>q[1]-q[2]),now=s.ses[z];se=avg(R.filter((_,i)=>s.ses[i]===now))>=avg(R)}
+ const usd=s.name.startsWith('USD')?1:s.name.endsWith('USD')?-1:0,b=usd&&s.u?basket(s):null;
+ s.bk=b;
+ s.ck=[['Edge',x.n<30?null:x.a>0,'the sample strategy made money in the past test'],['Regime',s.adxs[z]>25,'the market is trending'],['Session',se,'this is an active time for the pair'],
+ ['Traps',!(s.dir>0?rs>70:rs<30)&&Math.sign(s.c[z]-s.e100[z])===s.dir&&s.atr[z]<1.5*s.ma,'it is not stretched, spiking or against the bigger trend'],['Entry',sg3,'an entry pattern appeared in the last 3 candles'],['Correlation',b===null?null:b*usd===s.dir,'the wider dollar move agrees']];
+ s.ok=s.dir?s.ck.filter(q=>q[1]).length:0;s.rt=s.ok/s.ck.filter(q=>q[1]!==null).length;
+}
+function score(){B.forEach(s=>{if(!s.atr)prep(s)});B.forEach(checks);B.sort((a,b)=>!!b.dir-!!a.dir||b.rt-a.rt||b.ok-a.ok||Math.abs(b.net)-Math.abs(a.net)||b.adx-a.adx)}
+
+function research(s){
+ const box=$('res');if(!s.u){box.innerHTML='<p>Tap <b>Check pairs now</b> with your data key. The research needs real price history, so it does not run on samples.</p>';$('rt').textContent='Your seven research prompts';return}
+ $('rt').textContent='Research on '+s.name;
+ const rr=+$('rr').value,T=test(s,'pull',rr),all=stat(T),E=edges(s),H=['','Trades','Won','Average'],M=[];
+ const good=E.filter(e=>e.v==='Promising');
+ M.push(['The Trading Edge Finder',good.length?`Worth more testing: ${good.map(e=>e.n.toLowerCase()).join(', ')}.`:'No idea tested here shows a dependable edge.',tab(['Idea','Times','Worked','Result'],E.map(e=>[e.n,e.c,e.c?pct(e.w):'-',e.v])),'Each idea is measured 10 candles later, before costs. Test a promising one on another year of data.']);
+ const g=[['Trending',T.filter(t=>t.adx>25)],['In between',T.filter(t=>t.adx>=20&&t.adx<=25)],['Ranging',T.filter(t=>t.adx<20)],['High volatility',T.filter(t=>t.hot>1.2)],['Low volatility',T.filter(t=>t.hot<.8)]],bg=g.filter(q=>q[1].length>=10).sort((a,b)=>stat(b[1]).a-stat(a[1]).a)[0];
+ M.push(['The Market Regime Specialist',(bg?(stat(bg[1]).a>0?`The strategy did best here: ${bg[0].toLowerCase()}.`:'The strategy lost in every condition with enough trades.'):'Not enough trades to compare conditions.')+few(all.n),tab(H,[row('All',T),...g.map(q=>row(...q))]),`Rules: trending is ADX above 25, ranging is below 20. Now: ADX ${s.adxs.at(-1).toFixed(0)}.`]);
+ if(s.ses){const N=['Asian','London','London + New York','New York','Quiet hours'],R=N.map(n=>{const r=[],b=[];s.ses.forEach((q,i)=>{if(q!==n)return;r.push(s.k[i][1]-s.k[i][2]);if(i>=20&&i<s.n-5){const U=s.hi20(i),L=s.lo20(i);if(s.c[i]>U)b.push(s.c[i+5]>U);else if(s.c[i]<L)b.push(s.c[i+5]<L)}});return{n,r:avg(r),b}}).filter(q=>q.r),mx=Math.max(...R.map(q=>q.r)),pip=/JPY$/.test(s.name)?.01:.0001;
+  M.push(['The Trading Session Analyst',`Moves most during ${R.find(q=>q.r===mx).n}. The last candle was in ${s.ses.at(-1)}.`,tab(['Session','Pips a candle','Breakouts','Held'],R.map(q=>[q.n,(q.r/pip).toFixed(1),q.b.length,q.b.length?pct(avg(q.b.map(Number))):'-'])),'Held means price was still past the breakout level 5 candles later. London and New York are 8 AM to 5 PM local time, adjusted for daylight saving.'])}
+ else M.push(['The Trading Session Analyst','Sessions need shorter candles.','','Choose 15 minutes or 1 hour in Settings, then check again.']);
+ const L=T.filter(t=>!t.win),F=[['Ranging market',t=>t.adx<20,'skip when ADX is below 20'],['Against the bigger trend',t=>t.against,'skip when price is on the wrong side of EMA 100'],['Volatility spike',t=>t.hot>1.5,'skip when ATR is 1.5 times normal'],['Failed within 3 candles',t=>t.len<=3,'wait for a confirmation candle'],['Stop hit, then reached target',t=>t.swept,'place the stop past the last swing']].map(([n,f,x])=>({n,x,c:L.filter(f).length,f})).sort((a,b)=>b.c-a.c);
+ const pre=T.filter(t=>t.adx>=20&&!t.against&&t.hot<=1.5);
+ M.push(['The Failed Setup Investigator',L.length?`Most common sign in ${L.length} losing trades: ${F[0].n.toLowerCase()} (${F[0].c}).`:'No losing trades to study yet.',tab(['Warning sign','Losses','Filter'],F.map(q=>[q.n,q.c,q.x]))+tab(H,[row('Before filters',T),row('After first three types',pre)]).replace('After first three types','With ADX, trend and spike filters'),'One loss can have several signs. The filters are judged on the same data that suggested them, so real results are usually worse.']);
+ const X=[['Pullback',T],['Breakout retest',test(s,'retest',rr)],['Confirmation',test(s,'confirm',rr)]],bx=X.filter(q=>q[1].length>=10).sort((a,b)=>stat(b[1]).a-stat(a[1]).a)[0];
+ M.push(['The Entry Precision Researcher',bx?(stat(bx[1]).a>0?`${bx[0]} did best on this history.`+few(bx[1].length):'All entry types lost on this history.'):'Not enough trades to compare entries.',tab(H,X.map(q=>row(...q))),'Pullback gets a better price but can catch a reversal. Retest has a clear exit but misses fast moves. Confirmation avoids some traps but enters later.']);
+ const O=B.filter(q=>q!==s&&q.u).map(q=>[q,corr(s,q)]).filter(q=>q[1]!==null).sort((a,b)=>Math.abs(b[1])-Math.abs(a[1])),usd=s.name.startsWith('USD')?1:s.name.endsWith('USD')?-1:0;
+ const word=(q,r)=>Math.abs(r)<.4?'Weak link':!q.dir||!s.dir?'Mixed':q.dir*Math.sign(r)===s.dir?'Supports':'Contradicts';
+ M.push(['The Correlation Analyst',s.bk&&usd&&s.dir?`The dollar basket is ${s.bk>0?'rising':'falling'}, which ${s.bk*usd===s.dir?'supports':'contradicts'} this idea.`:'No dollar basket reading for this pair.',O.length?tab(['Pair','Link','Says'],O.map(([q,r])=>[q.name,r.toFixed(2),word(q,r)])):'<p>Add more pairs in Settings.</p>','+1 moves together, -1 moves opposite. The basket copies DXY weights using your loaded pairs, leaving out this pair and the Swedish krona. It is not DXY itself.']);
+ const op=[...box.querySelectorAll('details')].map(d=>d.open);
+ box.innerHTML=(s.ck?`<p>${s.dir?`<b>${s.ok} of ${s.ck.filter(q=>q[1]!==null).length} checks pass.</b>`:'<b>No direction, so no idea to check.</b>'} Strategy tested: EMA 20/50 pullback, stop 1.5 ATR, target ${rr} times risk, 1.5 pips cost, ${s.n} candles.</p>`:'')+M.map((m,i)=>`<details ${op.length?op[i]?'open':'':i?'':'open'}><summary>${i+1}. ${m[0]}<span>${esc(m[1])}</span></summary>${m[2]}<p class="soft">${m[3]}</p></details>`).join('');
+}
+function journal(){
+ const out=$('jout'),L=$('trades').value.trim().split(/\r?\n/).filter(Boolean),T=[];let bad=0;
+ for(const x of L){const p=x.split(/[,\t;]/).map(y=>y.trim()),r=parseFloat(p[3]),d=new Date(p[0].replace(' ','T'));if(p.length<4||!isFinite(r)||isNaN(d)){bad++;continue}T.push({h:d.getHours(),pair:p[1].toUpperCase(),set:p[2]||'Not named',r,win:r>0,note:p[4]||''})}
+ if(!T.length){out.innerHTML='<p>No trades yet. Add one above, and the review starts here.</p>'+(bad?`<p>${bad} lines could not be read.</p>`:'');return}
+ const by=f=>Object.entries(T.reduce((a,t)=>((a[f(t)]??=[]).push(t),a),{})).sort((a,b)=>avg(b[1].map(t=>t.r))-avg(a[1].map(t=>t.r))),x=stat(T),A=by(t=>t.set),K=by(t=>{const a=Math.floor(t.h/4)*4;return`${String(a).padStart(2,'0')}:00 to ${String(a+3).padStart(2,'0')}:59`}),N=by(t=>t.note).filter(q=>q[0]&&q[1].length>1&&stat(q[1]).a<0),H=['','Trades','Won','Average'];
+ const tip=[];if(A.length>1)tip.push(`Best setup: ${A[0][0]} (${sR(stat(A[0][1]).a)}). Weakest: ${A.at(-1)[0]} (${sR(stat(A.at(-1)[1]).a)}).`);if(K.length>1&&stat(K.at(-1)[1]).a<0)tip.push(`Weakest hours: ${K.at(-1)[0]}.`);if(N.length)tip.push(`Repeated costly note: ${N.at(-1)[0]} (${N.at(-1)[1].length} times).`);if(T.length<30)tip.push(`${T.length} trades is too few to change your rules yet. Aim for 50 or more.`);
+ out.innerHTML=`<ul style="padding-left:20px">${tip.map(q=>`<li>${esc(q)}</li>`).join('')}</ul>`+tab(H,[row('All',T),...A.map(q=>row(...q))])+tab(H,K.map(q=>row(...q)))+tab(H,by(t=>t.pair).map(q=>row(...q)))+(bad?`<p class="soft">${bad} lines could not be read.</p>`:'');
+}
+$('trades').value=LS.get('trades')||'';$('trades').oninput=()=>{LS.set('trades',$('trades').value);journal()};
+$('jadd').onclick=()=>{const r=parseFloat($('jr').value);if(!isFinite(r)||!$('jp').value.trim()){$('jm').textContent='Add a pair and a result in R, such as 2 or -1.';return}
+ const d=new Date(),z=x=>String(x).padStart(2,'0'),cl=x=>x.replace(/[,;\t]/g,' ').trim();
+ $('trades').value=($('trades').value.trim()+`\n${d.getFullYear()}-${z(d.getMonth()+1)}-${z(d.getDate())} ${z(d.getHours())}:${z(d.getMinutes())}, ${cl($('jp').value)}, ${$('js').value}, ${r}, ${cl($('jn').value)}`).trim();LS.set('trades',$('trades').value);$('jr').value=$('jn').value='';$('jm').textContent='Trade added.';journal()};
+journal();hook=research;research({});
+
 const low=a=>a.map(r=>r[0].replace(/^[A-Z](?=[a-z])/,c=>c.toLowerCase())).join(', ');
 function explain(){
  const t=B[0],w=$('why');
  if(!t.dir){$('bt').textContent='No clear pair right now';w.innerHTML='<p>Every pair has mixed readings. Waiting is a valid choice.</p>';return}
  const side=t.dir>0?'bullish':'bearish',yes=t.R.filter(r=>r[1]===t.dir),no=t.R.filter(r=>r[1]===-t.dir),mid=t.R.filter(r=>!r[1]);
- $('bt').textContent=`${t.name} is the clearest: ${side}`;
- const L=[`<b>Why it ranks first:</b> ${yes.length} of 10 readings are ${side}: ${low(yes)}.`,
+ $('bt').textContent=`${t.name} ranks first: ${side}`;
+ const A=t.ck.filter(q=>q[1]!==null),Y=A.filter(q=>q[1]),X=A.filter(q=>!q[1]),L=[`<b>Why it ranks first:</b> it passes ${Y.length} of ${A.length} research checks${Y.length?': '+Y.map(q=>q[2]).join('; '):''}.`,...(X.length?[`<b>Checks it fails:</b> ${X.map(q=>q[0].toLowerCase()).join(', ')}.`]:[]),
+ `<b>Chart readings:</b> ${yes.length} of 10 readings are ${side}.`,
  `<b>In simple words:</b> price has been ${t.dir>0?'climbing, so buyers look stronger':'falling, so sellers look stronger'} on this timeframe.`,
  `<b>Trend strength:</b> ADX is ${t.adx.toFixed(0)}, ${t.adx>25?'which points to a real trend':t.adx<20?'which is weak, so price may just be moving sideways':'which is moderate'}.`];
  if(no.length)L.push(`<b>Against it:</b> ${low(no)}.`);else if(mid.length)L.push(`<b>Undecided:</b> ${low(mid)}.`);
@@ -200,7 +318,7 @@ function explain(){
  w.innerHTML='<ul style="padding-left:20px;margin:0">'+L.map(x=>`<li>${x.replace(/&(?!#)/g,'&amp;')}</li>`).join('')+'</ul>';
 }
 function rank(n){
- $('rank').innerHTML=B.map((x,i)=>`<button data-i="${i}" class="${i===n?'on':''}" style="--c:${C[x.dir+1]};--w:${Math.max(3,Math.abs(x.net)*10)}%"><span>${i+1}</span><b>${esc(x.name)}</b><i></i><span>${x.dir?(x.dir>0?'Bullish ':'Bearish ')+x.R.filter(r=>r[1]===x.dir).length+'/10':'Mixed'}</span></button>`).join('');
+ $('rank').innerHTML=B.map((x,i)=>`<button data-i="${i}" class="${i===n?'on':''}" style="--c:${C[x.dir+1]};--w:${Math.max(3,100*x.ok/6)}%"><span>${i+1}</span><b>${esc(x.name)}</b><i></i><span>${x.dir?(x.dir>0?'Bullish ':'Bearish ')+x.ok+'/'+x.ck.filter(q=>q[1]!==null).length:'Mixed'}</span></button>`).join('');
  document.querySelectorAll('#rank button').forEach(b=>b.onclick=()=>{const i=+b.dataset.i;show(B[i]);rank(i);$('hero').scrollIntoView()});
 }
 async function check(){
@@ -211,14 +329,14 @@ async function check(){
  const wait=Math.ceil((61e3-(Date.now()-last))/1e3);if(wait>0)return say(`The free plan needs a short break. Try again in ${wait} seconds.`);
  run=1;say('Checking pairs.');last=Date.now();
  try{
-  const u='https://api.twelvedata.com/time_series?'+new URLSearchParams({symbol:ps.join(','),interval:$('tf').value,outputsize:200,timezone:Intl.DateTimeFormat().resolvedOptions().timeZone||"UTC",apikey:key});
+  const u='https://api.twelvedata.com/time_series?'+new URLSearchParams({symbol:ps.join(','),interval:$('tf').value,outputsize:2500,timezone:'UTC',apikey:key});
   let j;try{j=await(await fetch(u)).json()}catch{throw Error('Could not reach the price service. Check your internet and try again.')}
   if(j.status==='error'&&j.code)throw Error(j.code===401?'That key was not accepted. Check it in Settings.':j.code===429?'The free limit is used up for now. Try again later.':'The price service could not answer. Check your pairs in Settings.');
   if(Array.isArray(j.values))j={[ps[0]]:j};
   const out=[],bad=[];let when='';
-  for(const p of ps){try{const v=j[p].values.slice(1).reverse(),k=v.map(x=>[x.open,x.high,x.low,x.close].map(Number));if(k.length<120||k.flat().some(x=>!(x>0)))throw 0;const s=calc(k,p);s.t=v.map(x=>x.datetime);s.net=s.R.reduce((a,r)=>a+r[1],0);s.dir=Math.abs(s.net)<2?0:Math.sign(s.net);out.push(s)}catch{bad.push(p)}}
+  for(const p of ps){try{const v=j[p].values.slice(1).reverse(),k=v.map(x=>[x.open,x.high,x.low,x.close].map(Number));if(k.length<120||k.flat().some(x=>!(x>0)))throw 0;const s=calc(k,p);s.u=v.map(x=>Date.parse(x.datetime.replace(' ','T')+(x.datetime.length>10?'Z':'T00:00Z')));s.tf=$('tf').value;s.t=s.u.map((u,i)=>{if(s.tf==='1day')return v[i].datetime.slice(0,10);const d=new Date(u),z=x=>String(x).padStart(2,'0');return`${d.getFullYear()}-${z(d.getMonth()+1)}-${z(d.getDate())} ${z(d.getHours())}:${z(d.getMinutes())}`});s.net=s.R.reduce((a,r)=>a+r[1],0);s.dir=Math.abs(s.net)<2?0:Math.sign(s.net);out.push(s)}catch{bad.push(p)}}
   if(!out.length)throw Error('No usable prices came back. Check your pairs in Settings.');
-  B=out.sort((a,b)=>Math.abs(b.net)-Math.abs(a.net)||b.adx-a.adx);
+  B=out;score();
   explain();rank(0);show(B[0]);$('setup').open=false;
   const day=new Date().getUTCDay();
   say(`Checked at ${new Date().toLocaleTimeString([],{hour:'numeric',minute:'2-digit'})}.${bad.length?' No data for '+bad.join(', ')+'.':''}${day===6||day===0?' Forex is mostly closed at weekends, so prices may be old.':''}`);
