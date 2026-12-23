@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-23T10:50:00Z",
+  "updated": "2026-12-23T17:05:00Z",
   "events": [
     {
       "t": "2026-12-23T13:30:00Z",
@@ -217,7 +217,7 @@
     }
   },
   "caution": [],
-  "brief": "Quiet holiday trading. Everyone is waiting for tonight's US inflation and growth figures at 9:30 PM Manila time. With few people trading, prices can jump more than usual.",
+  "brief": "US inflation figures are out. Prices rose 3.8% in the year to November, slightly above the 3.7% forecast. The dollar stayed strong and gold slipped. Few people are trading around Christmas, so prices can jump more than usual.",
   "sources": [
     {
       "n": "TMGM",
@@ -238,10 +238,26 @@
     {
       "n": "Bytes Europe",
       "u": "https://www.byteseu.com/2607810/"
+    },
+    {
+      "n": "Admiral Markets",
+      "u": "https://admiralmarkets.com/analytics/traders-blog/gold-price-today-23-december-2026"
+    },
+    {
+      "n": "Global View",
+      "u": "https://global-view.com/market-desk/november-pce-inflation-core-3-4/"
+    },
+    {
+      "n": "PrimeXBT",
+      "u": "https://primexbt.com/news/gold-falls-after-u-s-core-pce-inflation-tops-forecasts-at-3-4-in-november/"
     }
   ],
   "crypto": {
     "v": "weak",
-    "why": "Bitcoin bounced to about $47,000 today, but it is still well below late November, when it was near $60,000."
+    "why": "Bitcoin bounced to about $47,000 on December 23, but it is still well below late November, when it was near $60,000."
+  },
+  "gold": {
+    "v": "weak",
+    "why": "Near $3,590 an ounce, and lower after the US inflation figures. It is more than 35% below its January 2026 record of about $5,595. High US interest rates and a strong dollar tend to hold it down."
   }
 }
