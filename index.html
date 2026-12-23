@@ -26,14 +26,14 @@ table{width:100%;border-collapse:collapse;font-size:15px}td,th{text-align:left;p
 .pr{display:grid;grid-template-columns:88px minmax(0,1fr) auto;gap:10px;width:100%;text-align:left;border:0;border-top:1px solid var(--line);border-radius:0;padding:12px 0;align-items:center;font-weight:400}
 .bar{height:10px;background:var(--tile);position:relative}.bar i{position:absolute;top:-3px;width:4px;height:16px;background:var(--ink)}
 .tr{background:var(--tile);border-radius:8px;padding:14px;margin-bottom:12px}
-#cbox{background:#161616;color:#eee}#tfs{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;margin-bottom:12px}#tfs button{padding:0;font-size:15px;border-color:#666}#tfs [aria-pressed=true]{background:#fff;color:#141211;border-color:#fff}#csel option{color:#111;background:#fff}#svg{width:100%;height:420px;display:block}
+#cbox{background:#161616;color:#eee}#tfs{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;margin-bottom:12px}#tfs button{padding:0;font-size:15px;border-color:#666}#tfs [aria-pressed=true]{background:#fff;color:#141211;border-color:#fff}#card .tm td,#card .tm th{border-color:#ffffff55;color:#fff;padding:6px 6px 6px 0}#csel option{color:#111;background:#fff}#svg{width:100%;height:420px;display:block}
 .big{font:800 42px/1 "Sofia Sans Condensed","Arial Narrow",sans-serif}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head><body>
 <main>
 <section id="p-trade"><div id="card"><div class="in" id="cardin"></div></div>
 <div id="p-chart"><div id="cbox"><div class="in"><h2 id="ctitle">Chart</h2><label class="row" id="cpick" style="margin-bottom:12px">Show pair <select id="csel" style="flex:1"></select></label><div id="tfs" role="group" aria-label="Chart timeframe"></div><svg id="svg" role="img" aria-label="Candlestick chart"></svg><p id="cnote" style="font-size:15px;color:#bbb;margin:10px 0 0"></p></div></div></div>
-<div class="in"><div id="openbox"></div><h2>All pairs</h2><div id="list"></div><p class="soft" id="stamp" role="status"></p></div></section>
+<div class="in"><div id="openbox"></div><h2>All pairs</h2><div id="list"></div><div id="tmall"></div><p class="soft" id="stamp" role="status"></p></div></section>
 
 <section id="p-journal"><div class="in"><h2>Your demo test</h2><div id="score"></div><h3>Closed trades</h3><div id="hist"></div>
 <details id="old" hidden><summary style="min-height:44px">Older entries, before the new rule</summary><p class="soft">Kept for your records. They are not counted in the test.</p><pre id="oldt" style="white-space:pre-wrap;font-size:14px"></pre></details>
@@ -54,9 +54,10 @@ table{width:100%;border-collapse:collapse;font-size:15px}td,th{text-align:left;p
 <p class="soft">The limit on open trades, the same-bet limit and the 2-loss limit were part of the 10-year test. The Friday, news and holiday limits are common sense and were not tested.</p>
 
 <h2 style="margin-top:30px">What 10 years of prices showed</h2>
-<table><tr><th>Rule</th><th>Trades</th><th>Won</th><th>Average</th></tr><tr><td>Old card on this site, 1 hour</td><td>7,094</td><td>34%</td><td>-0.05R</td></tr><tr><td>New rule with limits, 4 hour</td><td>1,188</td><td>35%</td><td>+0.03R</td></tr></table>
-<p style="margin-top:12px"><b>The new rule roughly breaks even. It is not proven to make money.</b> +0.03R is too small to tell apart from luck, and overnight fees are not included. Use it to learn on demo.</p>
-<ul style="padding-left:22px"><li>Longest losing run: 12 trades.</li><li>Worst drop: 51 times the amount risked on one trade.</li><li>About 2 or 3 trades a week, lasting about 3.5 days each.</li></ul>
+<table><tr><th>Rule</th><th>Trades</th><th>Won</th><th>Average</th></tr><tr><td>Old card on this site, 1 hour</td><td>7,094</td><td>34%</td><td>-0.05R</td></tr><tr><td>New rule with limits, 4 hour</td><td>1,158</td><td>36%</td><td>+0.05R</td></tr></table>
+<p style="margin-top:12px"><b>The new rule roughly breaks even. It is not proven to make money.</b> +0.05R is too small to tell apart from luck, and overnight fees are not included. Use it to learn on demo.</p>
+<ul style="padding-left:22px"><li>Longest losing run: 11 trades.</li><li>Worst drop: 39 times the amount risked on one trade.</li><li>About 2 or 3 trades a week, lasting about 3.5 days each.</li></ul>
+<h3>The time machine</h3><p>Before each result, the site replays the rule on every pair: about 500 past trades each from 2012 to 2022, plus the most recent months. Blocking pairs with a weak past was tested too. It made no clear difference, so weak pairs get a warning instead of a block.</p>
 <h3>Your research prompts, answered</h3>
 <table><tr><th>Prompt</th><th>Result on 1-hour prices</th></tr>
 <tr><td>Edge finder</td><td>Pullbacks, breakouts, reversals and stretched prices all lost after costs on newer data.</td></tr>
@@ -66,7 +67,7 @@ table{width:100%;border-collapse:collapse;font-size:15px}td,th{text-align:left;p
 <tr><td>Entries</td><td>Waiting for an entry pattern still lost.</td></tr>
 <tr><td>Correlation</td><td>The dollar check still lost. Avoiding the same bet twice is kept to limit risk.</td></tr>
 <tr><td>Journal</td><td>Kept. It is the best way to see if this works for you.</td></tr>
-<tr><td>Best pair</td><td>Past winners did not stay winners. The site now picks the pair with the lowest cost for its stop.</td></tr></table>
+<tr><td>Best pair</td><td>When several pairs have a signal, the site picks the one with the best 10-year past. In testing this helped a little, but not enough to be sure.</td></tr></table>
 <p class="soft" style="margin-top:12px">Tested on EUR/USD, GBP/USD, USD/JPY, AUD/USD, USD/CAD, USD/CHF, EUR/JPY and GBP/JPY, November 2012 to March 2022, with 1.5 pips cost per trade. The old card test and prompt results also include EUR/GBP and AUD/JPY. More than 100 rule and exit combinations were tried, so even small gains may be luck. Past results do not predict the future.</p>
 <p class="soft">R means the amount you risked. +2R is a win of twice your risk, and -1R is a full loss. For learning only, not financial advice.</p></div></section>
 </main>
@@ -90,6 +91,18 @@ function signal(k){ // k: finished candles [open,high,low,close], oldest first
  return{dir,atr:a,close:c,risk:2*a,nhi:Math.max(...q.map(x=>x[1])),nlo:Math.min(...q.map(x=>x[2]))};
 }
 const bets=(n,d)=>[(d>0?'+':'-')+n.slice(0,3),(d>0?'-':'+')+n.slice(4)];
+const PAST={'EUR/USD':[529,32,-0.07,15],'GBP/USD':[494,36,0.07,14],'USD/JPY':[509,35,0.02,14],'AUD/USD':[541,31,-0.11,10],'USD/CAD':[517,34,0,14],'USD/CHF':[515,34,-0.02,15],'EUR/JPY':[498,35,0.04,10],'GBP/JPY':[515,39,0.17,9]}; // trades, % won, average R, longest losing run: H4, Nov 2012 to Mar 2022
+function replay(k,pipSize){ // k: finished candles, oldest first. Same rule, one trade at a time, 1.5 pips cost
+ const n=k.length,T=[];let a=0,free=0;const tr=i=>i?Math.max(k[i][1]-k[i][2],Math.abs(k[i][1]-k[i-1][3]),Math.abs(k[i][2]-k[i-1][3])):k[0][1]-k[0][2];
+ for(let i=0;i<Math.min(14,n);i++)a+=tr(i)/14;
+ for(let i=14;i<n;i++){a=(a*13+tr(i))/14;if(i<100||i<free)continue;
+  let hi=-1/0,lo=1/0;for(let j=i-20;j<i;j++){hi=Math.max(hi,k[j][1]);lo=Math.min(lo,k[j][2])}
+  const e=k[i][3],d=e>hi?1:e<lo?-1:0;if(!d)continue;const r=2*a,st=e-d*r,tg=e+d*2*r;let R=null,j=i+1;
+  for(;j<n;j++){if(d>0?k[j][2]<=st:k[j][1]>=st){R=d*((d>0?Math.min(k[j][0],st):Math.max(k[j][0],st))-e)/r;break}if(d>0?k[j][1]>=tg:k[j][2]<=tg){R=2;break}}
+  if(R===null)break;free=j;T.push(R-1.5*pipSize/r)}
+ let s=0,m=0;for(const x of T){s=x<0?s+1:0;m=Math.max(m,s)}
+ return{n:T.length,w:T.filter(x=>x>0).length,a:T.length?T.reduce((x,y)=>x+y,0)/T.length:0,m};
+}
 const sameBet=(n,d,o)=>o.find(t=>bets(t.n,t.d).some(x=>bets(n,d).includes(x)));
 /*END*/
 
@@ -123,6 +136,9 @@ function steps(x,d,practice){
  return{e,st,tg,lots,loss,html:`<ol class="steps">${L.map((s,i)=>`<li><i>${i+1}</i><div><span>${s[0]}</span><b>${esc(s[1])}</b></div>${s[2]?`<button data-c="${esc(s[1])}" aria-label="Copy ${s[0]}">Copy</button>`:'<span></span>'}</li>`).join('')}</ol>
  <p>Only if the MT5 price is between <b>${fx(n,e-x.s.risk*.25)}</b> and <b>${fx(n,e+x.s.risk*.25)}</b>.</p>${loss?`<p>You could lose about <b>$${loss.toFixed(2)}</b> or gain about <b>$${(loss*2).toFixed(2)}</b>.${loss>balance()*.01&&!practice?` The smallest size risks ${(loss/balance()*100).toFixed(1)}% of your balance, more than the 1% maximum. Skip this one, or open a demo with a bigger balance.`:''}</p>`:''}`};
 }
+const sr=a=>{const v=Math.round(a*100)/100||0;return(v>0?'+':'')+v.toFixed(2)+'R'};
+function machine(x){const p=PAST[x.n],t=x.tm,a=p[2],mo=Math.max(1,Math.round((x.raw[x.raw.length-1].u-x.raw[100].u)/26298e5));
+ return`<div class="note"><b>Time machine</b><p style="margin:4px 0 8px">Before showing this, the site replayed the same rule on ${esc(x.n)} in the past.</p><table class="tm"><tr><th></th><th>Trades</th><th>Won</th><th>Average</th></tr><tr><td>2012 to 2022</td><td>${p[0]}</td><td>${p[1]}%</td><td>${sr(a)}</td></tr><tr><td>Last ${mo} months</td><td>${t.n}</td><td>${t.n?Math.round(100*t.w/t.n)+'%':'-'}</td><td>${t.n?sr(t.a):'-'}</td></tr></table><p style="margin:8px 0 0">${a<=-.05?'Weak past: this pair lost money with this rule. Skipping it is a fair choice.':a<.05?'Average past: about break-even.':t.n>=20&&t.a<0?'Good long past, but the recent months lost.':'Better past than most pairs, though it can still be luck.'} It once had ${p[3]} losses in a row.</p></div>`}
 function wire(root,x,d,q,practice){
  root.querySelectorAll('[data-c]').forEach(b=>b.onclick=async()=>{try{await navigator.clipboard.writeText(b.dataset.c);b.textContent='Copied'}catch{b.textContent='Type it'}setTimeout(()=>b.textContent='Copy',1800)});
  $('placed').onclick=()=>{LOG.push({id:Date.now(),n:x.n,d,e:q.e,st:q.st,tg:q.tg,lots:q.lots,o:Date.now(),...(practice?{practice:1}:{})});save();mode=null;draw();$('openbox').scrollIntoView()};
@@ -153,10 +169,10 @@ function card(){
  if(mode){const x=D.find(z=>z.n===mode.n),W=mode.d>0?'BUY':'SELL',q=steps(x,mode.d,1);
   I.innerHTML=`<h1>Practice ${W}</h1><p class="sub">${esc(x.n)}. For learning the MT5 buttons only. This is not a signal and does not count in your test.</p>${q.html}<div class="row"><button class="white" id="placed">I placed this trade</button><button id="back">Back</button></div>`;
   wire(I,x,mode.d,q,1);$('back').onclick=()=>{mode=null;card()};return}
- const stale=Date.now()>nextCheckRaw(),bl=blocks(),ok=D.filter(x=>status(x).ok).sort((a,b)=>fits(b)-fits(a)||b.s.risk/pip(b.n)-a.s.risk/pip(a.n));
+ const stale=Date.now()>nextCheckRaw(),bl=blocks(),ok=D.filter(x=>status(x).ok).sort((a,b)=>fits(b)-fits(a)||PAST[b.n][2]-PAST[a.n][2]);
  pick=!bl&&!stale&&ok[0]||null;
  if(pick){const d=pick.s.dir,W=d>0?'BUY':'SELL',q=steps(pick,d);C.style.setProperty('--k',d>0?'var(--buy)':'var(--sell)');
-  I.innerHTML=`<h1>${W} ${esc(pick.n)}</h1><p class="sub">Demo only. The price broke ${d>0?'above its 20-candle high, so the idea is that it keeps going up':'below its 20-candle low, so the idea is that it keeps going down'}. Copy these into MT5 in order.</p>${q.html}<div class="row"><button class="white" id="placed">I placed this trade</button><button id="chk">Check again</button><span id="msg" role="status"></span></div><p style="margin:14px 0 0;font-size:15px">About 2 of every 3 trades with this rule lose. The wins are twice as big, so it roughly breaks even.</p>`;
+  I.innerHTML=`<h1>${W} ${esc(pick.n)}</h1><p class="sub">Demo only. The price broke ${d>0?'above its 20-candle high, so the idea is that it keeps going up':'below its 20-candle low, so the idea is that it keeps going down'}. </p><p>Time machine: <b>${PAST[pick.n][0]+pick.tm.n} past trades checked</b> on this pair, ${PAST[pick.n][2]<=-.05?'<b>weak past</b>, so skipping it is a fair choice':PAST[pick.n][2]<.05?'about break-even':'better than most pairs'}. Details are below the steps.</p>${q.html}${machine(pick)}<div class="row"><button class="white" id="placed">I placed this trade</button><button id="chk">Check again</button><span id="msg" role="status"></span></div><p style="margin:14px 0 0;font-size:15px">The past does not promise the future. About 2 of every 3 trades with this rule lose. The wins are twice as big, so it roughly breaks even.</p>`;
   wire(I,pick,d,q);bind();return}
  const w=ok.length&&bl?`There is a ${ok[0].s.dir>0?'buy':'sell'} signal on ${ok[0].n}, but now is not a good time.`:'';
  I.innerHTML=`<h1>WAIT</h1><p class="sub">${stale?'A new candle has finished, so these results are old. Tap Check now.':bl?esc(w+' '+bl):'No trade right now. No pair has broken out, or it is too late to join.'}</p>${stale||/closed|Holiday/.test(bl)?'':`<p>Next check: <b>${clock(nextCheck())}</b></p>`}${again}<p style="margin:18px 0 8px">Just want to learn the MT5 buttons?</p><button id="prac">Practise a trade</button>`;
@@ -206,22 +222,23 @@ $('tfs').querySelectorAll('button').forEach(b=>b.onclick=()=>{tf=b.dataset.t;seq
 function journal(){
  const T=LOG.filter(t=>t.r!==undefined&&!t.practice),n=T.length,sum=T.reduce((a,t)=>a+t.r,0),a=n?sum/n:0,w=T.filter(t=>t.r>0).length,e=T.filter(t=>t.early).length;let run=0;for(const t of [...T].sort((p,q)=>q.c-p.c)){if(t.r<0)run++;else break}
  const msg=!n?'No trades yet. Practice trades do not count.':n<20?'Too early to judge. Focus on following the steps exactly.':sum<=-15?'Stop the test. The loss is large, so review before you go on. Do not use real money.':n<50?'Keep going until 50 trades, whatever the result so far.':a<=0?'The rule is not making money for you. Do not use real money.':'Good so far, but 50 trades can still be luck. Keep testing to 200 before you think about real money.';
- $('score').innerHTML=`<div class="row" style="gap:22px;margin-bottom:12px;flex-wrap:nowrap"><div><div class="big">${n}</div>of 50 trades</div><div><div class="big">${n?Math.round(100*w/n)+'%':'-'}</div>won</div><div><div class="big">${n?(a>0?'+':'')+a.toFixed(2)+'R':'-'}</div>average</div></div><p><b>${msg}</b></p>${n?`<p class="soft">You need to win more than about 35% to cover costs.${run>=4?` You have ${run} losses in a row. In the 10-year test, the longest run was 12.`:''}${e?` You closed ${e} early, which makes the test less clear.`:''}</p>`:''}`;
+ $('score').innerHTML=`<div class="row" style="gap:22px;margin-bottom:12px;flex-wrap:nowrap"><div><div class="big">${n}</div>of 50 trades</div><div><div class="big">${n?Math.round(100*w/n)+'%':'-'}</div>won</div><div><div class="big">${n?(a>0?'+':'')+a.toFixed(2)+'R':'-'}</div>average</div></div><p><b>${msg}</b></p>${n?`<p class="soft">You need to win more than about 35% to cover costs.${run>=4?` You have ${run} losses in a row. In the 10-year test, the longest run was 11.`:''}${e?` You closed ${e} early, which makes the test less clear.`:''}</p>`:''}`;
  const A=LOG.filter(t=>t.r!==undefined).sort((p,q)=>q.c-p.c);
  $('hist').innerHTML=A.length?`<table><tr><th>Closed</th><th>Trade</th><th>Result</th></tr>${A.slice(0,60).map(t=>`<tr><td>${new Date(t.c).toLocaleDateString([],{month:'short',day:'numeric'})}</td><td>${t.d>0?'Buy':'Sell'} ${esc(t.n)}${t.practice?' (practice)':''}</td><td>${t.r>0?'+':''}${t.r}R</td></tr>`).join('')}</table>`:'<p class="soft">Finished trades appear here.</p>';
  const o=LS.get('trades');$('old').hidden=!o;$('oldt').textContent=o||'';
 }
-function draw(){card();openbox();list();journal();if(!$('p-chart').hidden)chart()}
+function tmall(){$('tmall').innerHTML=D.length?`<h3>Time machine, all pairs</h3><p class="soft">The same rule replayed on each pair. These numbers do not include the limits on open trades.</p><table><tr><th>Pair</th><th>2012 to 2022</th><th>Recent months</th></tr>${[...D].sort((a,b)=>PAST[b.n][2]-PAST[a.n][2]).map(x=>`<tr><td><b>${esc(x.n)}</b></td><td>${PAST[x.n][0]} trades, ${sr(PAST[x.n][2])}</td><td>${x.tm.n} trades, ${x.tm.n?sr(x.tm.a):'-'}</td></tr>`).join('')}</table>`:''}
+function draw(){tmall();card();openbox();list();journal();if(!$('p-chart').hidden)chart()}
 function page(p){for(const q of['trade','chart','journal','guide'])$('p-'+q).hidden=(q==='guide')!==(p==='guide');document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-current',b.dataset.p===p));scrollTo(0,0);if(p==='trade')draw()}
 async function check(){
  const say=t=>{if($('msg'))$('msg').textContent=t};if(busy)return;const key=LS.get('key1');if(!key)return;
  const wait=Math.ceil(need(8)/1e3);if(wait>0)return say(`Please wait ${wait} seconds. The free plan has a limit.`);
  busy=1;last=Date.now();spend(8);say('Checking 8 pairs.');let err='';
- try{let j;try{j=await(await fetch('https://api.twelvedata.com/time_series?'+new URLSearchParams({symbol:PAIRS.join(','),interval:'4h',outputsize:300,timezone:'UTC',apikey:key}))).json()}catch{throw Error('Could not reach the price service. Check your internet and try again.')}
+ try{let j;try{j=await(await fetch('https://api.twelvedata.com/time_series?'+new URLSearchParams({symbol:PAIRS.join(','),interval:'4h',outputsize:1500,timezone:'UTC',apikey:key}))).json()}catch{throw Error('Could not reach the price service. Check your internet and try again.')}
   if(j.status==='error')throw Error(j.code===401?'That key was not accepted. Fix it in the Guide tab.':j.code===429?'The free limit is used up. Try again in a few minutes.':'The price service could not answer. Try again later.');
   const out=[],bad=[];
   for(const n of PAIRS){try{const raw=j[n].values.map(v=>({u:Date.parse(v.datetime.replace(' ','T')+'Z'),o:+v.open,h:+v.high,l:+v.low,c:+v.close})).reverse();if(raw.length<100||raw.some(v=>!(v.c>0&&v.u)))throw 0;
-   const fin=raw.filter(v=>v.u+H4<=Date.now()),k=fin.map(v=>[v.o,v.h,v.l,v.c]),L=raw[raw.length-1];out.push({n,raw,k,now:L.c,next:L.u+H4<=Date.now()?L.u+2*H4:L.u+H4,s:signal(k)})}catch{bad.push(n)}}
+   const fin=raw.filter(v=>v.u+H4<=Date.now()),k=fin.map(v=>[v.o,v.h,v.l,v.c]),L=raw[raw.length-1];out.push({n,raw,k,now:L.c,next:L.u+H4<=Date.now()?L.u+2*H4:L.u+H4,s:signal(k),tm:replay(k,pip(n))})}catch{bad.push(n)}}
   if(!out.length)throw Error('No prices came back. Try again later.');
   D=out;const c=$('csel').value;$('csel').innerHTML=D.map(x=>`<option>${x.n}</option>`).join('');if(c&&D.some(x=>x.n===c))$('csel').value=c;mode=null;
   $('stamp').textContent=`Checked ${clock(Date.now())}.${bad.length?' No data for '+bad.join(', ')+'.':''}`;
