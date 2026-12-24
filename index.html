@@ -19,8 +19,8 @@ button{cursor:pointer;font-weight:600}button:disabled{opacity:.5}input,textarea{
 nav{position:fixed;inset:auto 0 0;background:var(--bg);border-top:1px solid var(--line);display:grid;grid-template-columns:1fr 1fr 1.4fr 1fr 1fr;padding-bottom:env(safe-area-inset-bottom)}
 nav button{border:0;border-radius:0;min-height:62px;padding:4px 0;font-size:15px;border-top:4px solid transparent}nav [aria-current=true]{border-top-color:var(--ink)}
 table{width:100%;border-collapse:collapse;font-size:15px}td,th{text-align:left;padding:8px 8px 8px 0;border-top:1px solid var(--line);vertical-align:top}th{border:0;color:var(--soft)}
-#card,#ccard,#fcard{background:var(--k,var(--wait));color:#fff}#card h1,#ccard h1,#fcard h1{font-size:clamp(50px,15vw,84px)}#card .sub,#ccard .sub,#fcard .sub{font-size:19px;margin:6px 0 14px}
-#card .white,#ccard .white,#fcard .white{background:#fff;color:#141211;border-color:#fff}
+#card,#ccard,#fcard,#scard{background:var(--k,var(--wait));color:#fff}#card h1,#ccard h1,#fcard h1,#sver h1{font-size:clamp(50px,15vw,84px)}#card .sub,#ccard .sub,#fcard .sub,#sver .sub{font-size:19px;margin:6px 0 14px}
+#card .white,#ccard .white,#fcard .white,#sver .white{background:#fff;color:#141211;border-color:#fff}
 .steps{list-style:none;margin:0 0 14px;padding:0;background:#fff;color:#141211;border-radius:8px}
 .steps li{display:grid;grid-template-columns:30px minmax(0,1fr) auto;gap:8px;align-items:center;padding:10px 12px;border-top:1px solid #ddd8d4}.steps li:first-child{border:0}
 .steps i{font-style:normal;font-weight:600;color:#6a635f}.steps span{display:block;font-size:15px;color:#4f4945}.steps b{font-size:23px;line-height:1.2}.steps button{min-width:84px;padding:6px 10px}
@@ -29,7 +29,7 @@ table{width:100%;border-collapse:collapse;font-size:15px}td,th{text-align:left;p
 .bar{height:10px;background:var(--tile);position:relative}.bar i{position:absolute;top:-3px;width:4px;height:16px;background:var(--ink)}
 .tr{background:var(--tile);border-radius:8px;padding:14px;margin-bottom:12px}
 #cbox,#ccbox,#fbox{background:#161616;color:#eee}#ftfs{grid-template-columns:repeat(3,minmax(0,1fr))}#tfs{grid-template-columns:repeat(7,minmax(0,1fr))}#tfs,#ftfs{display:grid;gap:5px;margin-bottom:12px}#tfs button,#ftfs button{padding:0;font-size:15px;border-color:#666}#tfs [aria-pressed=true],#ftfs [aria-pressed=true]{background:#fff;color:#141211;border-color:#fff}#csel option,#csel2 option,#fsel option{color:#111;background:#fff}#svg{width:100%;height:420px;display:block}#csvg,#fsvg{width:100%;height:400px;display:block}
-#sty,#mkt,#ssel{display:block;width:100%;font-weight:600;font-size:16px;color:var(--ink);padding:9px 10px}#sty option,#mkt option,#ssel option,#rsk option{color:#111;background:#fff}
+#sty,#mkt,#ssel,#sdat{display:block;width:100%;font-weight:600;font-size:16px;color:var(--ink);padding:9px 10px}#sty option,#mkt option,#ssel option,#sdat option,#rsk option{color:#111;background:#fff}
 #sbox .big{font-size:clamp(29px,9.4vw,42px)}
 #top{max-width:680px;margin:auto;padding:14px 16px 2px;display:flex;align-items:center;justify-content:center;gap:12px}#top svg{width:46px;height:44px;flex:none;display:block}#top .w{width:auto;height:auto;flex:0 1 240px}
 .big{font:800 42px/1 "Sofia Sans Condensed","Arial Narrow",sans-serif}
@@ -53,7 +53,9 @@ table{width:100%;border-collapse:collapse;font-size:15px}td,th{text-align:left;p
 <div id="ccbox"><div class="in"><h2 id="cct">Chart</h2><label class="row" id="cpick2" style="margin-bottom:12px">Show coin <select id="csel2" style="flex:1"></select></label><svg id="csvg" role="img" aria-label="Daily price chart"></svg><p id="ccn" style="font-size:15px;color:#bbb;margin:10px 0 0"></p></div></div>
 <div class="in"><div id="copen"></div><h2>All coins</h2><div id="clist"></div><h2 style="margin-top:28px">Your crypto test</h2><div id="cscore"></div><div id="chist"></div></div></section>
 
-<section id="p-score" hidden><div class="in"><h2>Scorecard</h2><label class="soft">Pair <select id="ssel"></select></label><p id="smsg" class="soft" role="status" style="margin:8px 0 14px;min-height:23px"></p><div id="sbox"></div></div></section>
+<section id="p-score" hidden><div class="in" style="padding-top:12px;padding-bottom:12px"><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><label class="soft">Pair <select id="ssel"></select></label><label class="soft">Dates <select id="sdat"><option value="all">All dates</option><option value="30">Last 30 days</option><option value="91">Last 3 months</option><option value="182">Last 6 months</option><option value="365">Last 12 months</option><option value="live">Live, since Dec 25</option><option value="pick">Choose dates</option></select></label></div>
+<div id="spick" hidden style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px"><label class="soft">From <input type="date" id="sfrom"></label><label class="soft">To <input type="date" id="sto"></label></div><p id="smsg" class="soft" role="status" style="margin:8px 0 0;min-height:23px"></p></div>
+<div id="scard"><div class="in" id="sver"></div></div><div class="in" id="sboxw"><div id="sbox"></div></div></section>
 
 <section id="p-news" hidden><div class="in"><h2>News check</h2><div id="nbox"></div></div></section>
 
@@ -578,7 +580,7 @@ function sswing(n,F){ // same rule as signal(), one trade at a time. F: finished
  for(let i=14;i<F.length;i++){a=(a*13+tr(i))/14;if(i<100||i<free)continue;
   let hi=-1/0,lo=1/0;for(let j=i-20;j<i;j++){hi=Math.max(hi,F[j].h);lo=Math.min(lo,F[j].l)}
   const e=F[i].c,d=e>hi?1:e<lo?-1:0,r=SLM*a,t=F[i].u+H4;if(!d||r/e>maxSl(n)||quiet(t+12e4))continue;
-  const q=swalk(F,i,d,e,r,2,H4,0);if(!q){open=[t,d];break}free=q.j;T.push([t,d,+(q.R-scost(n)/r).toFixed(3)])}
+  const q=swalk(F,i,d,e,r,2,H4,0);if(!q){open=[t,d];break}free=q.j;T.push([t,d,+(q.R-scost(n)/r).toFixed(3),F[q.j].u+H4])}
  return{T,open}}
 function sfast(n,F,y,after){ // same rule as fsig() and fstat(), one trade at a time. F: finished 15-minute candles. after: only signals from candles newer than this
  const s=ST[y],T=[],minR=(n===GOLD?s.gmin:s.minp)*pip(n);let a=0,free=0,open=null;
@@ -586,52 +588,71 @@ function sfast(n,F,y,after){ // same rule as fsig() and fstat(), one trade at a 
   if(i<489||i<free||F[i].u<=after)continue;let hi=-1/0,lo=1/0;for(let j=i-96;j<i;j++){if(F[j].h>hi)hi=F[j].h;if(F[j].l<lo)lo=F[j].l}
   const e=F[i].c,d=e>hi?1:e<lo?-1:0,r=s.sl*a;if(!d||r<minR||r/e>maxSl(n,s)||Math.sign(e-F[i-480].c)!==d)continue;
   const w=nyc(F[i].u);if(!fday(w)||w.m<180||w.m>=s.end)continue;const b=F[i].u+Q15,q=swalk(F,i,d,e,r,1,Q15,b+s.hold);
-  if(!q){open=[b,d];break}free=q.j;T.push([b,d,+(q.R-scost(n)/r).toFixed(3)])}
+  if(!q){open=[b,d];break}free=q.j;T.push([b,d,+(q.R-scost(n)/r).toFixed(3),F[q.j].u+Q15])}
  return{T,open,upto:open?open[0]-Q15-1:F[F.length-1].u}}
-function sstat(T){const n=T.length,s=T.reduce((x,t)=>x+t[2],0),a=n?s/n:0,se=n>1?Math.sqrt(T.reduce((x,t)=>x+(t[2]-a)**2,0)/(n-1)/n):0;
- return{n,s,a,w:T.filter(t=>t[2]>0).length,v:n<30?0:a<=0?1:a<2*se?2:3}} // v: 0 too few, 1 losing, 2 could be luck, 3 good so far
+function sstat(T){ // pairs often move together, so luck is measured from week to week, not trade by trade
+ const n=T.length,s=T.reduce((x,t)=>x+t[2],0),a=n?s/n:0,G={};for(const t of T){const w=Math.floor((t[0]/864e5+3)/7),g=G[w]=G[w]||[0,0];g[0]+=t[2];g[1]++}
+ const g=Object.values(G),k=g.length,se=k>1?Math.sqrt(g.reduce((x,[r,m])=>x+(r-a*m)**2,0)*k/(k-1))/n:0;
+ return{n,s,a,w:T.filter(t=>t[2]>0).length,v:n<30||k<6?0:a<=0?1:n<100||a<2.5*se?2:3}} // v: 0 too few, 1 losing, 2 could be luck, 3 good so far
 /*SEND*/
-let SC={},sbusy=0,stm=0,serr='';try{SC=JSON.parse(LS.get('sc')||'{}')||{}}catch{}
-const VT=[['Too few to judge','var(--soft)'],['Losing','#e5484d'],['Not proven','var(--soft)'],['Good so far','#1fa67a']],sday=t=>new Date(t).toLocaleDateString([],{month:'short',year:'numeric'});
-$('ssel').innerHTML=[...PAIRS,GOLD].map(q=>`<option value="${q}">${q}${q===GOLD?' (gold)':''}</option>`).join('');$('ssel').value=[...PAIRS,GOLD].includes(LS.get('spair'))?LS.get('spair'):'EUR/USD';
-const plus=x=>(x>0?'+':'')+usd2(x);
+let SC={},sbusy=0,stm=0,smore=12,sbad={};try{SC=JSON.parse(LS.get('sc2')||'{}')||{};localStorage.removeItem('pls-sc')}catch{}
+const VT=[['Too few to judge','var(--soft)'],['No','#e5484d'],['Not proven','var(--soft)'],['Yes, so far','#1fa67a']],ALL='ALL',sall=()=>$('ssel').value===ALL,OKP=n=>n===GOLD||PAST[n][2]>0; // OKP: passed the 2012 to 2022 test for Swing
+const sdate=(t,y=1)=>new Date(t).toLocaleDateString([],{month:'short',day:'numeric',...(y?{year:'numeric'}:{})}),stime=t=>new Date(t).toLocaleTimeString([],{hour:'numeric',minute:'2-digit'}),plus=x=>(x>0?'+':'')+usd2(x),plus0=x=>(Math.abs(x)<.5?'$':x<0?'-$':'+$')+Math.abs(x).toFixed(0);
+$('ssel').innerHTML=`<option value="${ALL}">All pairs</option>`+[...PAIRS,GOLD].map(q=>`<option value="${q}">${q}${q===GOLD?' (gold)':''}</option>`).join('');$('ssel').value=[...PAIRS,GOLD].includes(LS.get('spair'))?LS.get('spair'):ALL;
+function srange(){const v=$('sdat').value,now=Date.now(),D0=(x,e)=>{const t=x?new Date(x+(e?'T23:59:59':'T00:00')).getTime():NaN;return Number.isFinite(t)?t:e?1/0:0};
+ return v==='live'?[SLIVE,1/0]:v==='pick'?[D0($('sfrom').value),D0($('sto').value,1)]:v==='all'?[0,1/0]:[now-v*DAY,1/0]}
+function sdata(){ // everything the chosen pair needs, or all pairs together
+ if(!sall())return SC[$('ssel').value];const N=PAIRS.filter(n=>SC[n]);if(!N.length)return null;
+ const o={n:N.length,at:Math.min(...N.map(n=>SC[n].at)),from:{f:Math.min(...N.map(n=>SC[n].from.f)),w:Math.min(...N.map(n=>SC[n].from.w))},open:{},many:1};
+ for(const y of SN){const P=N.filter(n=>y!=='swing'||OKP(n));o[y]=P.flatMap(n=>SC[n][y].map(t=>[...t.slice(0,4),n])).sort((a,b)=>a[0]-b[0]);o.open[y]=P.filter(n=>SC[n].open[y]).map(n=>[...SC[n].open[y],n])}
+ return o}
 function sline(T,W){ // running total, one step for each signal
  const H=64,c=[0];T.forEach(t=>c.push(c[c.length-1]+t[2]));const M=Math.max(...c),m=Math.min(...c),X=i=>4+i*(W-12)/(c.length-1),Y=v=>6+(M-v)/(M-m||1)*(H-12);
  return`<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:${H}px;display:block" role="img" aria-label="Running total from the first signal to the last"><path d="M0 ${Y(0)}H${W}" stroke="var(--line)"/><path d="M${c.map((v,i)=>X(i).toFixed(1)+' '+Y(v).toFixed(1)).join('L')}" fill="none" stroke="${SLINE}" stroke-width="2" stroke-linejoin="round"/><circle cx="${X(c.length-1)}" cy="${Y(c[c.length-1])}" r="4" fill="${c[c.length-1]<0?'#e5484d':'#1fa67a'}"/></svg>`}
 function sdraw(){
- const n=$('ssel').value,c=SC[n],B=$('sbox'),msg=t=>$('smsg').textContent=t;
- if(!LS.get('key1')){msg('');B.innerHTML='<p>Add your Twelve Data key on the Forex page first. The same key works here.</p><button class="solid" id="sgo">Go to Forex</button>';$('sgo').onclick=()=>page('trade');return}
- if(!c){B.innerHTML='<p>The first load of each pair can take up to a minute. After that, the last result shows right away.</p>';return}
- const one=balance()*riskPct(),W=Math.max(200,B.clientWidth-28),S=SN.map(y=>({y,...sstat(c[y])})),ok=S.filter(s=>s.v>1).sort((a,b)=>b.v-a.v||b.a-a.a)[0];
- const top=ok?ok.v===3?`${SNAME[ok.y]} looks good on ${n} so far. Keep testing it on demo.`:`${SNAME[ok.y]} did best on ${n}, but it could still be luck.`:S.some(s=>s.v===1)?`No style is making money on ${n}.`:`There are too few signals on ${n} to judge yet.`;
- const tile=s=>{const T=c[s.y],L=sstat(T.filter(t=>t[0]>=SLIVE)),o=c.open[s.y];
-  return`<div class="tr"><div class="row" style="justify-content:space-between"><h3 style="margin:0">${SNAME[s.y]}</h3><span class="row" style="gap:7px"><i style="width:11px;height:11px;border-radius:50%;background:${VT[s.v][1]}"></i><b>${VT[s.v][0]}</b></span></div>
-  <div style="display:grid;grid-template-columns:1fr 1fr 1.3fr;gap:10px;margin:12px 0 10px"><div><div class="big">${s.n?Math.round(100*s.w/s.n)+'%':'-'}</div>won</div><div><div class="big">${s.n}</div>signals</div><div><div class="big">${s.n?(s.s*one<0?'-$':'+$')+Math.abs(s.s*one).toFixed(0):'-'}</div>total</div></div>
-  ${s.n>1?sline(T,W):''}<p class="soft" style="margin:8px 0 0">${s.y==='swing'?'Since '+sday(c.from.w):'Since '+sday(c.from.f)}, average ${s.a>0?'+':''}${s.a.toFixed(2)}R a signal.${s.y==='swing'?' A win is twice as big as a loss.':''}<br><b>Live since Dec 25:</b> ${L.n?`${L.n} signal${L.n>1?'s':''}, ${L.w} won, ${plus(L.s*one)}.`:'none finished yet.'}${o?` One ${o[1]>0?'buy':'sell'} is still open.`:''}${s.y==='swing'&&c.skip?'<br>The Forex page skips this pair for Swing because it lost in the past test. It is here so you can compare.':''}</p></div>`};
- const A=SN.flatMap(y=>[...c[y].slice(-25).map(t=>[...t,y]),...(c.open[y]?[[...c.open[y],null,y]]:[])]).sort((a,b)=>b[0]-a[0]).slice(0,12);
- B.innerHTML=`<p style="font-size:19px"><b>${top}</b></p>${S.map(tile).join('')}
- <h2 style="margin-top:28px">Latest signals</h2>${A.length?`<table><tr><th>When</th><th>Signal</th><th>Result</th></tr>${A.map(t=>`<tr><td>${new Date(t[0]).toLocaleString([],{month:'short',day:'numeric',hour:'numeric'})}</td><td>${t[1]>0?'Buy':'Sell'}<br><span class="soft">${SNAME[t[3]]}</span></td><td>${t[2]===null?'Open':`${t[2]>0?'Won':'Lost'}<br><b>${plus(t[2]*one)}</b>`}</td></tr>`).join('')}</table>`:'<p class="soft">No signals in this period.</p>'}
- <h3>How to read this</h3><ul style="padding-left:22px"><li>It follows the site's own rules on real past prices, as if you took every signal. You do not type anything.</li><li>Dollars use the balance and risk in your Settings. Each trade here risks <b>${usd2(one)}</b>.${n===GOLD?' The smallest real gold trade usually risks much more than that.':''}</li><li>Costs are included: ${n===GOLD?'$0.35 an ounce':'1.5 pips a trade'}. Overnight fees are not.</li><li>It cannot replay the big-news check or the limit of 2 open trades, so it can count trades that the Forex page held back.</li><li>With 9 markets and 3 styles, some will look good by luck. Trust the live numbers most, once there are at least 50.</li></ul><p class="soft">Crypto keeps its own score on the Crypto page. Past results do not predict the future.</p>`}
+ const n=$('ssel').value,c=sdata(),B=$('sbox'),V=$('sver'),all=sall(),on=all?'':' on '+n;$('spick').hidden=$('sdat').value!=='pick';$('scard').style.removeProperty('--k');
+ if(!LS.get('key1')){$('smsg').textContent='';V.innerHTML='<h1>Set up first</h1><p class="sub">Add your Twelve Data key on the Forex page. The same key works here.</p><button class="white" id="sgo">Go to Forex</button>';$('sgo').onclick=()=>page('trade');B.innerHTML='';return}
+ if(!c){V.innerHTML=`<h1>Loading</h1><p class="sub" style="margin:0">${all?'Checking all 8 pairs the first time takes about 4 minutes. Keep this page open. Results appear as each pair finishes.':'The first load of a pair can take up to a minute.'} After that, the last result shows right away.</p>`;B.innerHTML='';return}
+ const one=balance()*riskPct(),W=Math.max(200,B.clientWidth-28),[r0,r1]=srange(),R=Object.fromEntries(SN.map(y=>[y,c[y].filter(t=>t[0]>=r0&&t[0]<=r1)])),S=SN.map(y=>({y,...sstat(R[y])}));
+ const open=y=>(all?c.open[y]:c.open[y]?[c.open[y]]:[]).filter(t=>t[0]>=r0&&t[0]<=r1),span=y=>[Math.max(r0,y==='swing'?c.from.w:c.from.f),Math.min(r1,c.at)];
+ const best=S.filter(x=>x.v>1).sort((a,b)=>b.v-a.v||b.a-a.a)[0],k=best?best.v:S.some(x=>x.v===1)?1:0;
+ const say={3:['YES, SO FAR',best&&`${SNAME[best.y]} made money${on} in these dates, by more than luck usually explains. Keep testing it on demo.`],2:['NOT PROVEN',best&&`${SNAME[best.y]} did best${on}, but the gain is small enough to be luck. Do not use real money.`],1:['NO',`The styles with enough signals lost money${on} in these dates. Do not use real money.`],0:['TOO EARLY',`There are fewer than 30 signals for each style in these dates. Choose more dates to judge.`]}[k];
+ $('scard').style.setProperty('--k',k===3?'var(--buy)':k===1?'var(--sell)':'var(--wait)');
+ V.innerHTML=`<p style="margin:0 0 4px">Is ${all?'the scanner':n} effective?</p><h1>${say[0]}</h1><p class="sub">${say[1]}</p><table style="color:#fff;--line:#ffffff40">${S.map(x=>`<tr><td><b>${SNAME[x.y]}</b></td><td>${VT[x.v][0]}</td><td style="text-align:right;padding-right:0"><b>${x.n?plus0(x.s*one):'-'}</b></td></tr>`).join('')}</table>${all&&c.n<8?`<p style="margin:10px 0 0;font-size:15px">Only ${c.n} of 8 pairs so far. This can still change.</p>`:''}`;
+ const tile=x=>{const T=R[x.y],L=sstat(c[x.y].filter(t=>t[0]>=SLIVE)),o=open(x.y),[a,b]=span(x.y);
+  return`<div class="tr"><div class="row" style="justify-content:space-between"><h3 style="margin:0">${SNAME[x.y]}</h3><span class="row" style="gap:7px"><i style="width:11px;height:11px;border-radius:50%;background:${VT[x.v][1]}"></i><b>${VT[x.v][0]}</b></span></div><p class="soft" style="margin:2px 0 0">${a<b?`${sdate(a)} to ${sdate(b)}`:'No prices for these dates'}</p>
+  <div style="display:grid;grid-template-columns:1fr 1fr 1.3fr;gap:10px;margin:12px 0 10px"><div><div class="big">${x.n?Math.round(100*x.w/x.n)+'%':'-'}</div>won</div><div><div class="big">${x.n}</div>signals</div><div><div class="big">${x.n?plus0(x.s*one):'-'}</div>total</div></div>
+  ${x.n>1?sline(T,W):''}<p class="soft" style="margin:8px 0 0">${x.n?`Average ${Math.abs(x.a)<.005?'0.00':(x.a>0?'+':'')+x.a.toFixed(2)}R a signal.`:''}${x.y==='swing'?' A win is twice as big as a loss.':''}${$('sdat').value==='live'?'':` <b>Live since Dec 25, 2026:</b> ${L.n?`${L.n} signal${L.n>1?'s':''}, ${L.w} won, ${plus(L.s*one)}.`:'none finished yet.'}`}${o.length?` ${o.length} still open.`:''}${x.y==='swing'?all?'<br>Counts only the 4 pairs that passed the 2012 to 2022 test, because the Forex page usually skips the rest.':c.skip?'<br>The Forex page skips this pair for Swing because it did badly in the past test. It is here so you can compare.':'':''}</p></div>`};
+ const mk=t=>{const d=new Date(t);return d.getFullYear()*12+d.getMonth()},M={};SN.forEach((y,i)=>R[y].forEach(t=>{const m=mk(t[0]);(M[m]=M[m]||[null,null,null])[i]=(M[m][i]||0)+t[2]*one}));
+ const col=v=>v===null?'':`color:${v<0?'light-dark(#b52a35,#ff7f88)':'light-dark(#0f7552,#4cc79a)'}`,mo=Object.keys(M).sort((a,b)=>b-a).slice(0,12);
+ const A=SN.flatMap(y=>[...R[y].map(t=>[y,...t]),...open(y).map(t=>[y,t[0],t[1],null,null,t[2]])]).sort((a,b)=>b[1]-a[1]),same=t=>t[4]&&sdate(t[1])===sdate(t[4]);
+ B.innerHTML=`${S.map(tile).join('')}
+ <h2 style="margin-top:28px">Month by month</h2>${mo.length?`<table><tr><th>Month</th>${['Scalper','Day','Swing'].map(x=>`<th style="text-align:right">${x}</th>`).join('')}</tr>${mo.map(m=>`<tr><td>${new Date(Math.floor(m/12),m%12,1).toLocaleDateString([],{month:'short',year:'numeric'})}</td>${M[m].map(v=>`<td style="text-align:right;${col(v)}"><b>${v===null?'-':plus0(v)}</b></td>`).join('')}</tr>`).join('')}</table>`:'<p class="soft">No finished signals in these dates.</p>'}
+ <h2 style="margin-top:28px">Every signal</h2>${A.length?`<table><tr><th>Date</th><th>Signal</th><th style="text-align:right">Result</th></tr>${A.slice(0,smore).map(t=>`<tr><td>${sdate(t[1])}<br><span class="soft">${stime(t[1])}${t[4]?` to ${same(t)?stime(t[4]):sdate(t[4],0)}`:''}</span></td><td>${t[2]>0?'Buy':'Sell'}${all?' '+t[5]:''}<br><span class="soft">${SNAME[t[0]]}</span></td><td style="text-align:right">${t[3]===null?'Open':`${t[3]>0?'Won':'Lost'}<br><b style="${col(t[3])}">${plus(t[3]*one)}</b>`}</td></tr>`).join('')}</table>${A.length>smore?`<button id="smo" style="margin-top:10px">Show more (${A.length-smore} left)</button>`:''}`:'<p class="soft">No signals in these dates.</p>'}
+ <h3>How to read this</h3><ul style="padding-left:22px"><li>It follows the site's own rules on real past prices, as if you took every signal. You do not type anything.</li><li><b>Yes</b> needs at least 100 signals and a gain bigger than luck usually explains. <b>Not proven</b> means it could be luck. <b>No</b> means it lost money.</li><li>Dollars use the balance and risk in your Settings. Each trade here risks <b>${usd2(one)}</b>.${n===GOLD?' The smallest real gold trade usually risks much more than that.':''}</li><li>Costs are included: ${n===GOLD?'$0.35 an ounce':'1.5 pips a trade'}. Overnight fees are not.</li><li>It cannot replay the big-news check or the limit of 2 open trades, so it can count trades that the Forex page held back.</li><li>If you try many pairs and dates, some will look good by luck. Trust <b>All pairs</b> and the live numbers most.</li></ul><p class="soft">Gold is separate, and crypto keeps its own score on the Crypto page. Past results do not predict the future.</p>`;
+ if($('smo'))$('smo').onclick=()=>{smore+=40;sdraw()}}
 async function sget(n,interval,size,end){let j;
  try{j=await(await fetch('https://api.twelvedata.com/time_series?'+new URLSearchParams({symbol:n,interval,outputsize:size,timezone:'UTC',...(end?{end_date:new Date(end).toISOString().slice(0,19).replace('T',' ')}:{}),apikey:LS.get('key1')}))).json()}catch{throw Error('Could not reach the price service. Check your internet and try again.')}
  if(j.status==='error'||!Array.isArray(j.values))throw Error(j.code===401?'That key was not accepted. Fix it in the Guide tab.':j.code===429?'The free limit is used up. Try again in a few minutes.':'The price service could not answer. Try again later.');
  return j.values.map(v=>({u:utc(v.datetime),o:+v.open,h:+v.high,l:+v.low,c:+v.close})).filter(v=>v.u&&v.c>0).reverse()}
 async function sload(){
  clearTimeout(stm);stm=0;if(!LS.get('key1')||sbusy||$('p-score').hidden)return;
- const n=$('ssel').value,c=SC[n],msg=t=>{if($('ssel').value===n)$('smsg').textContent=t};if(c&&Date.now()-c.at<9e5){msg(`Updated ${clock(c.at)}.`);return}
- const since=c?Math.min(c.upto.scalp,c.upto.day):0,size=c?Math.ceil((Date.now()-since)/Q15*.75)+800:2e4,parts=Math.min(5,Math.ceil(size/5e3)),w=need(1+parts);
- if(w>0){msg(`${c?'Updating':'Loading'} in ${Math.ceil(w/1e3)} seconds. The free plan allows 8 price checks a minute.`);stm=setTimeout(sload,Math.min(w,1000));return}
- sbusy=1;spend(1+parts);
- try{msg(`${c?'Updating':'Loading'} ${n}. Step 1 of ${1+parts}.`);const now=Date.now(),W=(await sget(n,'4h',5e3)).filter(v=>v.u+H4<=now);let F=[];
-  for(let i=0;i<parts;i++){msg(`${c?'Updating':'Loading'} ${n}. Step ${i+2} of ${1+parts}.`);let p;try{p=await sget(n,'15min',Math.min(5e3,Math.max(800,size-i*5e3)),F.length?F[0].u-Q15:0)}catch(e){if(!F.length)throw e;break}
+ const all=sall(),todo=PAIRS.filter(x=>!sbad[x]&&!(SC[x]&&Date.now()-SC[x].at<216e5)),n=all?todo[0]:$('ssel').value,sel=$('ssel').value,c=SC[n],msg=t=>{if($('ssel').value===sel)$('smsg').textContent=t};
+ if(!n||!all&&c&&Date.now()-c.at<9e5){const d=sdata();msg(d?`Updated ${clock(d.at)}.${all&&d.n<8?' Some pairs did not load. Try again later.':''}`:'No prices came back. Try again later.');return}
+ const left=all?`${n}, ${9-todo.length} of 8`:n,since=c?Math.min(c.upto.scalp,c.upto.day):0,size=c?Math.ceil((Date.now()-since)/Q15*.75)+800:15e3,parts=Math.min(5,Math.ceil(size/5e3)),w=need(1+parts);
+ if(w>0){msg(`${c?'Updating':'Loading'} ${left}, in ${Math.ceil(w/1e3)} seconds. The free plan allows 8 price checks a minute.`);stm=setTimeout(sload,Math.min(w,1000));return}
+ sbusy=1;spend(1+parts);let fail=0;
+ try{msg(`${c?'Updating':'Loading'} ${left}.`);const now=Date.now(),W=(await sget(n,'4h',5e3)).filter(v=>v.u+H4<=now);let F=[];
+  for(let i=0;i<parts;i++){let p;try{p=await sget(n,'15min',Math.min(5e3,Math.max(800,size-i*5e3)),F.length?F[0].u-Q15:0)}catch(e){if(!F.length)throw e;break}
    if(F.length)p=p.filter(v=>v.u<F[0].u);if(!p.length)break;F=[...p,...F]}
-  F=F.filter(v=>v.u+Q15<=now);if(W.length<200||F.length<600)throw Error('Not enough prices came back. Try again later.');
+  F=F.filter(v=>v.u+Q15<=now);if(W.length<200||F.length<600)throw Object.assign(Error('Not enough prices came back. Try again later.'),{skip:1});
   const z=sswing(n,W),a=sfast(n,F,'scalp',c?c.upto.scalp:0),b=sfast(n,F,'day',c?c.upto.day:0),tm=replay(W.slice(-1500).map(v=>[v.o,v.h,v.l,v.c]),n===GOLD?.233:pip(n),maxSl(n));
   SC[n]={at:now,from:{f:c?c.from.f:F[489].u,w:W[100].u},upto:{scalp:a.upto,day:b.upto},scalp:[...(c?c.scalp:[]),...a.T],day:[...(c?c.day:[]),...b.T],swing:z.T,open:{scalp:a.open,day:b.open,swing:z.open},skip:n!==GOLD&&past({n,tm})<=0};
-  LS.set('sc',JSON.stringify(SC));msg(`Updated ${clock(now)}.`)}
- catch(e){msg(e.message)}
- sbusy=0;if($('ssel').value===n)sdraw();else sload()}
-$('ssel').onchange=()=>{LS.set('spair',$('ssel').value);$('smsg').textContent='';sdraw();sload()};
+  LS.set('sc2',JSON.stringify(SC));msg(`Updated ${clock(now)}.`)}
+ catch(e){msg(e.message);if(all&&e.skip)sbad[n]=1;else fail=1}
+ sbusy=0;const moved=$('ssel').value!==sel;if(!moved)sdraw();if(moved||all&&!fail)sload()}
+$('ssel').onchange=()=>{LS.set('spair',$('ssel').value);$('smsg').textContent='';smore=12;sdraw();sload()};
+$('sdat').onchange=$('sfrom').onchange=$('sto').onchange=()=>{smore=12;sdraw()};
 let sw0=0;new ResizeObserver(()=>{const w=$('sbox').clientWidth;if(w&&w!==sw0){sw0=w;if(!$('p-score').hidden)sdraw()}}).observe($('sbox'));
 // ---------- Email alerts: status only. The checker is alerts/check.mjs in this repository ----------
 let AL=null; // null unknown, 0 not set up, or {ok,run}
