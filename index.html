@@ -165,6 +165,11 @@ const clock=t=>new Date(t).toLocaleString([],{weekday:'short',hour:'numeric',min
 const riskPct=()=>LS.get('rsk')==='0.5'?.005:.0025; // share of the demo balance risked on one trade
 const balance=()=>{const b=parseFloat(String($('bal2').value).replace(/[^\d.]/g,''));return b>0?b:1000};
 
+// The price service also sends weekend candles, when forex is closed. They are not real trading, so every forex and gold page drops them
+const NYH=new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',hourCycle:'h23',hour:'2-digit'}),nyo={},nyw=t=>{const k=Math.floor(t/864e5);if(nyo[k]===undefined)nyo[k]=(12-+NYH.format(k*864e5+432e5))*36e5;return new Date(t-nyo[k])}; // New York clock time, read with the UTC functions
+const closed=t=>{const d=nyw(t),w=d.getUTCDay(),h=d.getUTCHours();if(w===6||w===5&&h>=17||w===0&&h<17)return true;const x=new Date(+d+252e5),m=x.getUTCMonth(),q=x.getUTCDate();return m===11&&q===25||m===0&&q===1}; // Friday 5 PM to Sunday 5 PM, Christmas and New Year, New York time
+const shut=(u,len)=>closed(u)&&closed(u+len-1),after=u=>{let v=u+H4;while(shut(v,H4))v+=H4;return v}; // after: when the next real 4-hour candle starts
+
 /*LOGIC*/
 const SLM=1.75; // stop: this many average 4-hour candles
 function signal(k){ // k: finished candles [open,high,low,close], oldest first
@@ -250,8 +255,8 @@ const nextCheck=()=>{let t=D.length?Math.max(...D.map(x=>x.next)):0;while(t&&t<=
 
 function readFx(j){
   const out=[],bad=[];if(MK==='gold'&&j.values)j={[GOLD]:j};
-  for(const n of syms()){try{const raw=j[n].values.map(v=>({u:Date.parse(v.datetime.replace(' ','T')+'Z'),o:+v.open,h:+v.high,l:+v.low,c:+v.close})).reverse();if(raw.length<100||raw.some(v=>!(v.c>0&&v.u)))throw 0;
-   const fin=raw.filter(v=>v.u+H4<=Date.now()),k=fin.map(v=>[v.o,v.h,v.l,v.c]),L=raw[raw.length-1];out.push({n,raw,k,now:L.c,next:L.u+H4<=Date.now()?L.u+2*H4:L.u+H4,s:signal(k),tm:replay(k,n===GOLD?.233:pip(n),maxSl(n))})}catch{bad.push(n)}}
+  for(const n of syms()){try{const raw=j[n].values.map(v=>({u:Date.parse(v.datetime.replace(' ','T')+'Z'),o:+v.open,h:+v.high,l:+v.low,c:+v.close})).reverse().filter(v=>!shut(v.u,H4));if(raw.length<100||raw.some(v=>!(v.c>0&&v.u)))throw 0;
+   const fin=raw.filter(v=>v.u+H4<=Date.now()),k=fin.map(v=>[v.o,v.h,v.l,v.c]),L=raw[raw.length-1],cur=L.u+H4<=Date.now()?after(L.u):L.u;out.push({n,raw,k,now:L.c,next:cur+H4,s:signal(k),tm:replay(k,n===GOLD?.233:pip(n),maxSl(n))})}catch{bad.push(n)}}
   return{out,bad}}
 function steps(x,d,practice){
  const n=x.n,e=practice?x.now:x.s.close,st=e-d*x.s.risk,tg=e+d*x.s.risk*2,r=usd(n.slice(4)),want=balance()*riskPct();
@@ -280,7 +285,7 @@ async function loadTf(){
  spend(1);$('cnote').textContent=`Loading ${t}.`;let err='';
  try{const j=await(await fetch('https://api.twelvedata.com/time_series?'+new URLSearchParams({symbol:n,interval:TF[t][0],outputsize:80,timezone:'UTC',apikey:key}))).json();
   if(j.status==='error'||!Array.isArray(j.values))throw Error(j.code===429?'The free limit is used up. Try again in a minute.':'Could not load this timeframe. Try again.');
-  const k=j.values.map(v=>[+v.open,+v.high,+v.low,+v.close,utc(v.datetime)]).reverse();if(k.length<5||k.some(v=>!(v[3]>0&&v[4])))throw Error('No prices came back for this timeframe.');CC[n+t]={k,at:Date.now()}}
+  const k=j.values.map(v=>[+v.open,+v.high,+v.low,+v.close,utc(v.datetime)]).reverse().filter(v=>!shut(v[4],TF[t][1]));if(k.length<5||k.some(v=>!(v[3]>0&&v[4])))throw Error('No prices came back for this timeframe.');CC[n+t]={k,at:Date.now()}}
  catch(e){err=e instanceof TypeError||e instanceof SyntaxError?'Could not reach the price service. Try again.':e.message}
  if(id!==seq)return;chart(1);if(err)$('cnote').textContent=err;
 }
@@ -365,7 +370,7 @@ async function check(){
  const say=t=>{if($('msg'))$('msg').textContent=t};if(busy)return;if(!NW)loadNews();const key=LS.get('key1');if(!key)return;
  const mk=MK,N=syms().length,wait=Math.ceil(need(N)/1e3);if(wait>0)return say(`Please wait ${wait} seconds. The free plan has a limit.`);
  busy=1;last=Date.now();spend(N);say(mk==='gold'?'Checking gold.':'Checking 8 pairs.');let err='';
- try{let j;try{j=await(await fetch('https://api.twelvedata.com/time_series?'+new URLSearchParams({symbol:syms().join(','),interval:'4h',outputsize:1500,timezone:'UTC',apikey:key}))).json()}catch{throw Error('Could not reach the price service. Check your internet and try again.')}
+ try{let j;try{j=await(await fetch('https://api.twelvedata.com/time_series?'+new URLSearchParams({symbol:syms().join(','),interval:'4h',outputsize:2100,timezone:'UTC',apikey:key}))).json()}catch{throw Error('Could not reach the price service. Check your internet and try again.')}
   if(j.status==='error')throw Error(j.code===401?'That key was not accepted. Fix it in the Guide tab.':j.code===429?'The free limit is used up. Try again in a few minutes.':'The price service could not answer. Try again later.');
   if(MK!==mk){busy=0;if(sty==='swing'&&!D.length)check();return}const{out,bad}=readFx(j);
   if(!out.length)throw Error('No prices came back. Try again later.');
@@ -491,7 +496,7 @@ function fstat(x){if(!x.s.dir)return{t:'Wait'};const W=x.s.dir>0?'Buy':'Sell';
  const h=hold(x.n);if(h)return{t:W+' on hold',why:(h.load?'':'Big news: ')+h.why,hold:h};return{t:W+' signal',ok:1}}
 const fstale=()=>!FD.length||Date.now()>=Math.max(...FD.map(x=>x.last))+2*Q15;
 const fpick=()=>fstale()||fblock()?null:FD.filter(x=>fin1(x.last)&&fstat(x).ok).sort((a,b)=>b.s.risk/pip(b.n)-a.s.risk/pip(a.n))[0]||null;
-function readFast(j){const out=[],bad=[];if(MK==='gold'&&j.values)j={[GOLD]:j};for(const n of syms()){try{const raw=j[n].values.map(v=>({u:utc(v.datetime),o:+v.open,h:+v.high,l:+v.low,c:+v.close})).reverse(),fin=raw.filter(v=>v.u+Q15<=Date.now());if(fin.length<490||raw.some(v=>!(v.c>0&&v.u)))throw 0;
+function readFast(j){const out=[],bad=[];if(MK==='gold'&&j.values)j={[GOLD]:j};for(const n of syms()){try{const raw=j[n].values.map(v=>({u:utc(v.datetime),o:+v.open,h:+v.high,l:+v.low,c:+v.close})).reverse().filter(v=>!shut(v.u,Q15)),fin=raw.filter(v=>v.u+Q15<=Date.now());if(fin.length<490||raw.some(v=>!(v.c>0&&v.u)))throw 0;
  out.push({n,raw,now:raw[raw.length-1].c,last:fin[fin.length-1].u,s:fsig(fin.map(v=>[v.o,v.h,v.l,v.c]),FS().sl)})}catch{bad.push(n)}}return{out,bad}}
 function fsteps(x,d,practice){
  const n=x.n,risk=practice?Math.max(x.s.risk,fmin(n)*pip(n)):x.s.risk,e=practice?x.now:x.s.close,st=e-d*risk,tg=e+d*risk,r=fusd(n.slice(4)),one=r?unit(n)*risk*r:null,lots=practice||!one?.01:Math.max(.01,Math.floor(balance()*riskPct()/one+1e-6)/100),loss=one?lots*100*one:null,by=practice?Date.now()+FS().hold:x.last+Q15+FS().hold;
@@ -529,7 +534,7 @@ function flist(){$('flist').innerHTML=FD.length?FD.map(x=>{const s=fstat(x),a=x.
  $('flist').querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>{$('fsel').value=b.dataset.n;fchart();$('fbox').scrollIntoView()})}
 async function floadTf(){clearTimeout(fcd);const n=$('fsel').value,t=ftf,id=++fseq,key=LS.get('key1'),c=CC[n+t];if(t==='M15'||!n||!key||$('p-fast').hidden)return;if(c&&Date.now()-c.at<FTF[t][1])return;
  const w=need(1);if(w>0){$('fnote').textContent=`Loading ${t} in ${Math.ceil(w/1e3)} seconds. The free plan allows 8 price checks a minute.`;fcd=setTimeout(floadTf,Math.min(w,1000));return}
- spend(1);let err='';try{const j=await(await fetch('https://api.twelvedata.com/time_series?'+new URLSearchParams({symbol:n,interval:FTF[t][0],outputsize:80,timezone:'UTC',apikey:key}))).json();if(j.status==='error'||!Array.isArray(j.values))throw 0;const k=j.values.map(v=>[+v.open,+v.high,+v.low,+v.close,utc(v.datetime)]).reverse();if(k.length<5||k.some(v=>!(v[3]>0&&v[4])))throw 0;CC[n+t]={k,at:Date.now()}}catch{err='Could not load this timeframe. Try again in a minute.'}
+ spend(1);let err='';try{const j=await(await fetch('https://api.twelvedata.com/time_series?'+new URLSearchParams({symbol:n,interval:FTF[t][0],outputsize:80,timezone:'UTC',apikey:key}))).json();if(j.status==='error'||!Array.isArray(j.values))throw 0;const k=j.values.map(v=>[+v.open,+v.high,+v.low,+v.close,utc(v.datetime)]).reverse().filter(v=>!shut(v[4],FTF[t][1]));if(k.length<5||k.some(v=>!(v[3]>0&&v[4])))throw 0;CC[n+t]={k,at:Date.now()}}catch{err='Could not load this timeframe. Try again in a minute.'}
  if(id!==fseq)return;fchart(1);if(err)$('fnote').textContent=err}
 function fchart(noload){const x=fxd($('fsel').value),v=$('fsvg');$('fpickl').hidden=$('ftfs').hidden=!x;v.style.display=x?'block':'none';if(!x){$('fct').textContent='Chart';$('fnote').textContent='The chart appears here after the first check.';return}
  $('ftfs').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===ftf));$('fct').textContent=x.n+' '+ftf;const W=v.clientWidth,H=400,F=376,main=ftf==='M15',cc=CC[x.n+ftf];if(!W)return;v.setAttribute('viewBox',`0 0 ${W} ${H}`);if(!main&&!cc){v.innerHTML='';if(noload!==1)floadTf();return}
@@ -550,7 +555,7 @@ async function fcheck(){
  clearTimeout(ftm);ftm=0;const key=LS.get('key1');if(!key||fbusy||$('p-fast').hidden)return;if(!NW&&nbad)loadNews();
  const mk=MK,N=syms().length,w=need(N);if(w>0){fmsg=`Loading in ${Math.ceil(w/1e3)} seconds. The free plan allows 8 price checks a minute.`;ftm=setTimeout(fcheck,Math.min(w,1000));if($('fmsg'))$('fmsg').textContent=fmsg;else if(!fmode)fcard();return}
  fbusy=1;fat=Date.now();spend(N);fmsg=mk==='gold'?'Checking gold.':'Checking 8 pairs.';if($('fmsg'))$('fmsg').textContent=fmsg;fmsg='';
- try{let j;try{j=await(await fetch('https://api.twelvedata.com/time_series?'+new URLSearchParams({symbol:syms().join(','),interval:'15min',outputsize:640,timezone:'UTC',apikey:key}))).json()}catch{throw Error('Could not reach the price service. Check your internet and try again.')}
+ try{let j;try{j=await(await fetch('https://api.twelvedata.com/time_series?'+new URLSearchParams({symbol:syms().join(','),interval:'15min',outputsize:1400,timezone:'UTC',apikey:key}))).json()}catch{throw Error('Could not reach the price service. Check your internet and try again.')}
   if(j.status==='error')throw Error(j.code===401?'That key was not accepted. Fix it in the Guide tab.':j.code===429?'The free limit is used up. Try again in a few minutes.':'The price service could not answer. Try again later.');
   if(MK!==mk){fbusy=0;fcheck();return}const{out,bad}=readFast(j);if(!out.length)throw Error('No prices came back. Try again later.');
   FD=out;const c=$('fsel').value,x=fpick();fill('fsel',FD,want||(x?x.n:c&&fxd(c)?c:'GBP/JPY'));want='';fmsg=`Checked ${tm(fat)}.${bad.length?' No data for '+bad.join(', ')+'.':''}`}
@@ -567,9 +572,10 @@ $('fsel').onchange=()=>{if(other($('fsel').value))return;fseq++;clearTimeout(fcd
 setInterval(()=>{if(document.hidden||$('p-fast').hidden)return;$('fopen').querySelectorAll('[data-t]').forEach(p=>{const t=FL.find(q=>q.id==p.dataset.t);if(t)p.textContent=ftime(t)});
  if(!FD.length||fmode||fbusy||ftm)return;const live=FL.some(t=>t.r===undefined)||fin1(Date.now()-Q15);if(live&&Date.now()>Math.max(...FD.map(x=>x.last))+2*Q15+15e3&&Date.now()-fat>18e4)fcheck();else{const k=(fpick()||{n:''}).n+(fblock()||{t:''}).t;if(fcard.k!==undefined&&fcard.k!==k){fcard();flist()}fcard.k=k}},2e4);
 // ---------- Scorecard: replays every signal on one pair, for all three styles. New signals are added each time it updates ----------
-const SLIVE=Date.UTC(2026,11,25),SN=['scalp','day','swing'],SNAME={scalp:'Scalper',day:'Day trader',swing:'Swing trader'},SLINE='#8a817c';
+const SLIVE=Date.UTC(2026,11,25),SN=['scalp','day','swing'],SA=[...SN,'choch'],SNAME={scalp:'Scalper',day:'Day trader',swing:'Swing trader',choch:'CHoCH, watching only'},SLINE='#8a817c';
 /*SLOGIC*/
 const scost=n=>n===GOLD?.35:1.5*pip(n); // spread and fees, in price
+const snight=(n,a,b)=>(n===GOLD?.3:.5*pip(n))*Math.max(0,Math.floor((b-792e5)/864e5)-Math.floor((a-792e5)/864e5)); // estimated overnight fee, one for each night held
 function swalk(F,i,d,e,r,m,step,by){ // follow one trade. Stop is checked before target. by: time limit, 0 for none
  const st=e-d*r,tg=e+d*m*r,z=F.length-1;
  for(let j=i+1;j<=z;j++){const c=F[j];if(by&&c.u>=by)return{R:d*(F[j-1].c-e)/r,j:j-1};
@@ -581,7 +587,15 @@ function sswing(n,F){ // same rule as signal(), one trade at a time. F: finished
  for(let i=14;i<F.length;i++){a=(a*13+tr(i))/14;if(i<100||i<free)continue;
   let hi=-1/0,lo=1/0;for(let j=i-20;j<i;j++){hi=Math.max(hi,F[j].h);lo=Math.min(lo,F[j].l)}
   const e=F[i].c,d=e>hi?1:e<lo?-1:0,r=SLM*a,t=F[i].u+H4;if(!d||r/e>maxSl(n)||quiet(t+12e4))continue;
-  const q=swalk(F,i,d,e,r,2,H4,0);if(!q){open=[t,d];break}free=q.j;T.push([t,d,+(q.R-scost(n)/r).toFixed(3),F[q.j].u+H4])}
+  const q=swalk(F,i,d,e,r,2,H4,0);if(!q){open=[t,d];break}free=q.j;const x=F[q.j].u+H4;T.push([t,d,+(q.R-(scost(n)+snight(n,t,F[q.j].u))/r).toFixed(3),x])}
+ return{T,open}}
+function schoch(n,F){ // CHoCH, watching only: the 4-hour trend breaks its last swing low or high, so it may be turning. Swing points need 3 candles on each side
+ const T=[];let a=0,free=0,open=null,hi=null,lo=null,tr=0;const rg=i=>i?Math.max(F[i].h-F[i].l,Math.abs(F[i].h-F[i-1].c),Math.abs(F[i].l-F[i-1].c)):F[0].h-F[0].l;
+ for(let i=0;i<F.length;i++){const b=.1*a;a=i<14?a+rg(i)/14:(a*13+rg(i))/14;if(i<30)continue;const x=F[i],p=i-3;let H=1,L=1,s=0,d=0;
+  for(let j=p-3;j<=p+3;j++)if(j!==p){if(F[j].h>=F[p].h)H=0;if(F[j].l<=F[p].l)L=0}if(H)hi={v:F[p].h};if(L)lo={v:F[p].l};
+  if(hi&&!hi.k&&x.c>hi.v){hi.k=1;if(tr<0&&lo){d=1;s=lo.v-b}tr=1}if(lo&&!lo.k&&x.c<lo.v){lo.k=1;if(tr>0&&hi){d=-1;s=hi.v+b}tr=-1}
+  const t=x.u+H4,r=d*(x.c-s);if(!d||i<free||open||r<(n===GOLD?30:10)*pip(n)||quiet(t+12e4))continue;
+  const q=swalk(F,i,d,x.c,r,2,H4,0);if(!q){open=[t,d];continue}free=q.j;T.push([t,d,+(q.R-(scost(n)+snight(n,t,F[q.j].u))/r).toFixed(3),F[q.j].u+H4])}
  return{T,open}}
 function sfast(n,F,y,after){ // same rule as fsig() and fstat(), one trade at a time. F: finished 15-minute candles. after: only signals from candles newer than this
  const s=ST[y],T=[],minR=(n===GOLD?s.gmin:s.minp)*pip(n);let a=0,free=0,open=null;
@@ -596,7 +610,7 @@ function sstat(T){ // pairs often move together, so luck is measured from week t
  const g=Object.values(G),k=g.length,se=k>1?Math.sqrt(g.reduce((x,[r,m])=>x+(r-a*m)**2,0)*k/(k-1))/n:0;
  return{n,s,a,w:T.filter(t=>t[2]>0).length,v:n<30||k<6?0:a<=0?1:n<100||a<2.5*se?2:3}} // v: 0 too few, 1 losing, 2 could be luck, 3 good so far
 /*SEND*/
-let SC={},sbusy=0,stm=0,smore=12,sbad={};try{SC=JSON.parse(LS.get('sc2')||'{}')||{};localStorage.removeItem('pls-sc');for(const c of Object.values(SC))for(const y of['scalp','day'])c[y]=c[y].filter(t=>t[0]<Date.UTC(2026,11,22)||fday(nyc(t[0]-Q15)))}catch{}
+let SC={},sbusy=0,stm=0,smore=12,sbad={};try{SC=JSON.parse(LS.get('sc3')||'{}')||{};localStorage.removeItem('pls-sc');localStorage.removeItem('pls-sc2')}catch{}
 const VT=[['Too few to judge','var(--soft)'],['No','#e5484d'],['Not proven','var(--soft)'],['Yes, so far','#1fa67a']],ALL='ALL',sall=()=>$('ssel').value===ALL,OKP=n=>n===GOLD||PAST[n][2]>0; // OKP: passed the 2012 to 2022 test for Swing
 const sdate=(t,y=1)=>new Date(t).toLocaleDateString([],{month:'short',day:'numeric',...(y?{year:'numeric'}:{})}),stime=t=>new Date(t).toLocaleTimeString([],{hour:'numeric',minute:'2-digit'}),plus=x=>(x>0?'+':'')+usd2(x),plus0=x=>(Math.abs(x)<.5?'$':x<0?'-$':'+$')+Math.abs(x).toFixed(0);
 $('ssel').innerHTML=`<option value="${ALL}">All pairs</option>`+[...PAIRS,GOLD].map(q=>`<option value="${q}">${q}${q===GOLD?' (gold)':''}</option>`).join('');$('ssel').value=[...PAIRS,GOLD].includes(LS.get('spair'))?LS.get('spair'):ALL;
@@ -605,7 +619,7 @@ function srange(){const v=$('sdat').value,now=Date.now(),D0=(x,e)=>{const t=x?ne
 function sdata(){ // everything the chosen pair needs, or all pairs together
  if(!sall())return SC[$('ssel').value];const N=PAIRS.filter(n=>SC[n]);if(!N.length)return null;
  const o={n:N.length,at:Math.min(...N.map(n=>SC[n].at)),from:{f:Math.min(...N.map(n=>SC[n].from.f)),w:Math.min(...N.map(n=>SC[n].from.w))},open:{},many:1};
- for(const y of SN){const P=N.filter(n=>y!=='swing'||OKP(n));o[y]=P.flatMap(n=>SC[n][y].map(t=>[...t.slice(0,4),n])).sort((a,b)=>a[0]-b[0]);o.open[y]=P.filter(n=>SC[n].open[y]).map(n=>[...SC[n].open[y],n])}
+ for(const y of SA){const P=N.filter(n=>y!=='swing'||OKP(n));o[y]=P.flatMap(n=>SC[n][y].map(t=>[...t.slice(0,4),n])).sort((a,b)=>a[0]-b[0]);o.open[y]=P.filter(n=>SC[n].open[y]).map(n=>[...SC[n].open[y],n])}
  return o}
 function sline(T,W){ // running total, one step for each signal
  const H=64,c=[0];T.forEach(t=>c.push(c[c.length-1]+t[2]));const M=Math.max(...c),m=Math.min(...c),X=i=>4+i*(W-12)/(c.length-1),Y=v=>6+(M-v)/(M-m||1)*(H-12);
@@ -614,8 +628,8 @@ function sdraw(){
  const n=$('ssel').value,c=sdata(),B=$('sbox'),V=$('sver'),all=sall(),on=all?'':' on '+n;$('spick').hidden=$('sdat').value!=='pick';$('scard').style.removeProperty('--k');
  if(!LS.get('key1')){$('smsg').textContent='';V.innerHTML='<h1>Set up first</h1><p class="sub">Add your Twelve Data key on the Forex page. The same key works here.</p><button class="white" id="sgo">Go to Forex</button>';$('sgo').onclick=()=>page('trade');B.innerHTML='';return}
  if(!c){V.innerHTML=`<h1>Loading</h1><p class="sub" style="margin:0">${all?'Checking all 8 pairs the first time takes about 4 minutes. Keep this page open. Results appear as each pair finishes.':'The first load of a pair can take up to a minute.'} After that, the last result shows right away.</p>`;B.innerHTML='';return}
- const one=balance()*riskPct(),W=Math.max(200,B.clientWidth-28),[r0,r1]=srange(),R=Object.fromEntries(SN.map(y=>[y,c[y].filter(t=>t[0]>=r0&&t[0]<=r1)])),S=SN.map(y=>({y,...sstat(R[y])}));
- const open=y=>(all?c.open[y]:c.open[y]?[c.open[y]]:[]).filter(t=>t[0]>=r0&&t[0]<=r1),span=y=>[Math.max(r0,y==='swing'?c.from.w:c.from.f),Math.min(r1,c.at)];
+ const one=balance()*riskPct(),W=Math.max(200,B.clientWidth-28),[r0,r1]=srange(),R=Object.fromEntries(SA.map(y=>[y,c[y].filter(t=>t[0]>=r0&&t[0]<=r1)])),S=SN.map(y=>({y,...sstat(R[y])})),WC={y:'choch',...sstat(R.choch)};
+ const open=y=>(all?c.open[y]:c.open[y]?[c.open[y]]:[]).filter(t=>t[0]>=r0&&t[0]<=r1),span=y=>[Math.max(r0,y==='swing'||y==='choch'?c.from.w:c.from.f),Math.min(r1,c.at)];
  const best=S.filter(x=>x.v>1).sort((a,b)=>b.v-a.v||b.a-a.a)[0],k=best?best.v:S.some(x=>x.v===1)?1:0;
  const say={3:['YES, SO FAR',best&&`${SNAME[best.y]} made money${on} in these dates, by more than luck usually explains. Keep testing it on demo.`],2:['NOT PROVEN',best&&`${SNAME[best.y]} did best${on}, but the gain is small enough to be luck. Do not use real money.`],1:['NO',`The styles with enough signals lost money${on} in these dates. Do not use real money.`],0:['TOO EARLY',`There are fewer than 30 signals for each style in these dates. Choose more dates to judge.`]}[k];
  $('scard').style.setProperty('--k',k===3?'var(--buy)':k===1?'var(--sell)':'var(--wait)');
@@ -623,14 +637,14 @@ function sdraw(){
  const tile=x=>{const T=R[x.y],L=sstat(c[x.y].filter(t=>t[0]>=SLIVE)),o=open(x.y),[a,b]=span(x.y);
   return`<div class="tr"><div class="row" style="justify-content:space-between"><h3 style="margin:0">${SNAME[x.y]}</h3><span class="row" style="gap:7px"><i style="width:11px;height:11px;border-radius:50%;background:${VT[x.v][1]}"></i><b>${VT[x.v][0]}</b></span></div><p class="soft" style="margin:2px 0 0">${a<b?`${sdate(a)} to ${sdate(b)}`:'No prices for these dates'}</p>
   <div style="display:grid;grid-template-columns:1fr 1fr 1.3fr;gap:10px;margin:12px 0 10px"><div><div class="big">${x.n?Math.round(100*x.w/x.n)+'%':'-'}</div>won</div><div><div class="big">${x.n}</div>signals</div><div><div class="big">${x.n?plus0(x.s*one):'-'}</div>total</div></div>
-  ${x.n>1?sline(T,W):''}<p class="soft" style="margin:8px 0 0">${x.n?`Average ${Math.abs(x.a)<.005?'0.00':(x.a>0?'+':'')+x.a.toFixed(2)}R a signal.`:''}${x.y==='swing'?' A win is twice as big as a loss.':''}${$('sdat').value==='live'?'':` <b>Live since Dec 25, 2026:</b> ${L.n?`${L.n} signal${L.n>1?'s':''}, ${L.w} won, ${plus(L.s*one)}.`:'none finished yet.'}`}${o.length?` ${o.length} still open.`:''}${x.y==='swing'?all?'<br>Counts only the 4 pairs that passed the 2012 to 2022 test, because the Forex page usually skips the rest.':c.skip?'<br>The Forex page skips this pair for Swing because it did badly in the past test. It is here so you can compare.':'':''}</p></div>`};
+  ${x.n>1?sline(T,W):''}<p class="soft" style="margin:8px 0 0">${x.n?`Average ${Math.abs(x.a)<.005?'0.00':(x.a>0?'+':'')+x.a.toFixed(2)}R a signal.`:''}${x.y==='swing'||x.y==='choch'?' A win is twice as big as a loss.':''}${$('sdat').value==='live'?'':` <b>Live since Dec 25, 2026:</b> ${L.n?`${L.n} signal${L.n>1?'s':''}, ${L.w} won, ${plus(L.s*one)}.`:'none finished yet.'}`}${o.length?` ${o.length} still open.`:''}${x.y==='choch'?`<br>The 4-hour trend breaks its last low or high, so it may be turning. This is only being watched. The site never gives a BUY or SELL from it. Progress: <b>${Math.min(100,L.n)} of 100</b> live signals before it can be judged.`:''}${x.y==='swing'?all?'<br>Counts only the 4 pairs that passed the 2012 to 2022 test, because the Forex page usually skips the rest.':c.skip?'<br>The Forex page skips this pair for Swing because it did badly in the past test. It is here so you can compare.':'':''}</p></div>`};
  const mk=t=>{const d=new Date(t);return d.getFullYear()*12+d.getMonth()},M={};SN.forEach((y,i)=>R[y].forEach(t=>{const m=mk(t[0]);(M[m]=M[m]||[null,null,null])[i]=(M[m][i]||0)+t[2]*one}));
  const col=v=>v===null?'':`color:${v<0?'light-dark(#b52a35,#ff7f88)':'light-dark(#0f7552,#4cc79a)'}`,mo=Object.keys(M).sort((a,b)=>b-a).slice(0,12);
- const A=SN.flatMap(y=>[...R[y].map(t=>[y,...t]),...open(y).map(t=>[y,t[0],t[1],null,null,t[2]])]).sort((a,b)=>b[1]-a[1]),same=t=>t[4]&&sdate(t[1])===sdate(t[4]);
- B.innerHTML=`${S.map(tile).join('')}
+ const A=SA.flatMap(y=>[...R[y].map(t=>[y,...t]),...open(y).map(t=>[y,t[0],t[1],null,null,t[2]])]).sort((a,b)=>b[1]-a[1]),same=t=>t[4]&&sdate(t[1])===sdate(t[4]);
+ B.innerHTML=`${S.map(tile).join('')}${tile(WC)}
  <h2 style="margin-top:28px">Month by month</h2>${mo.length?`<table><tr><th>Month</th>${['Scalper','Day','Swing'].map(x=>`<th style="text-align:right">${x}</th>`).join('')}</tr>${mo.map(m=>`<tr><td>${new Date(Math.floor(m/12),m%12,1).toLocaleDateString([],{month:'short',year:'numeric'})}</td>${M[m].map(v=>`<td style="text-align:right;${col(v)}"><b>${v===null?'-':plus0(v)}</b></td>`).join('')}</tr>`).join('')}</table>`:'<p class="soft">No finished signals in these dates.</p>'}
  <h2 style="margin-top:28px">Every signal</h2>${A.length?`<table><tr><th>Date</th><th>Signal</th><th style="text-align:right">Result</th></tr>${A.slice(0,smore).map(t=>`<tr><td>${sdate(t[1])}<br><span class="soft">${stime(t[1])}${t[4]?` to ${same(t)?stime(t[4]):sdate(t[4],0)}`:''}</span></td><td>${t[2]>0?'Buy':'Sell'}${all?' '+t[5]:''}<br><span class="soft">${SNAME[t[0]]}</span></td><td style="text-align:right">${t[3]===null?'Open':`${t[3]>0?'Won':'Lost'}<br><b style="${col(t[3])}">${plus(t[3]*one)}</b>`}</td></tr>`).join('')}</table>${A.length>smore?`<button id="smo" style="margin-top:10px">Show more (${A.length-smore} left)</button>`:''}`:'<p class="soft">No signals in these dates.</p>'}
- <h3>How to read this</h3><ul style="padding-left:22px"><li>It follows the site's own rules on real past prices, as if you took every signal. You do not type anything.</li><li><b>Yes</b> needs at least 100 signals and a gain bigger than luck usually explains. <b>Not proven</b> means it could be luck. <b>No</b> means it lost money.</li><li>Dollars use the balance and risk in your Settings. Each trade here risks <b>${usd2(one)}</b>.${n===GOLD?' The smallest real gold trade usually risks much more than that.':''}</li><li>Costs are included: ${n===GOLD?'$0.35 an ounce':'1.5 pips a trade'}. Overnight fees are not.</li><li>It cannot replay the big-news check or the limit of 2 open trades, so it can count trades that the Forex page held back.</li><li>If you try many pairs and dates, some will look good by luck. Trust <b>All pairs</b> and the live numbers most.</li></ul><p class="soft">Gold is separate, and crypto keeps its own score on the Crypto page. Past results do not predict the future.</p>`;
+ <h3>How to read this</h3><ul style="padding-left:22px"><li>It follows the site's own rules on real past prices, as if you took every signal. You do not type anything.</li><li><b>Yes</b> needs at least 100 signals and a gain bigger than luck usually explains. <b>Not proven</b> means it could be luck. <b>No</b> means it lost money.</li><li>Dollars use the balance and risk in your Settings. Each trade here risks <b>${usd2(one)}</b>.${n===GOLD?' The smallest real gold trade usually risks much more than that.':''}</li><li>Costs are included: ${n===GOLD?'$0.35 an ounce, plus about $0.30 an ounce':'1.5 pips a trade, plus about half a pip'} for each night. The night fee is an estimate, because every broker is different.</li><li>Weekend prices are left out, because the forex market is closed then.</li><li>It cannot replay the big-news check or the limit of 2 open trades, so it can count trades that the Forex page held back.</li><li>If you try many pairs and dates, some will look good by luck. Trust <b>All pairs</b> and the live numbers most.</li></ul><p class="soft">Gold is separate, and crypto keeps its own score on the Crypto page. Past results do not predict the future.</p>`;
  if($('smo'))$('smo').onclick=()=>{smore+=40;sdraw()}}
 async function sget(n,interval,size,end){let j;
  try{j=await(await fetch('https://api.twelvedata.com/time_series?'+new URLSearchParams({symbol:n,interval,outputsize:size,timezone:'UTC',...(end?{end_date:new Date(end).toISOString().slice(0,19).replace('T',' ')}:{}),apikey:LS.get('key1')}))).json()}catch{throw Error('Could not reach the price service. Check your internet and try again.')}
@@ -640,16 +654,16 @@ async function sload(){
  clearTimeout(stm);stm=0;if(!LS.get('key1')||sbusy||$('p-score').hidden)return;
  const all=sall(),todo=PAIRS.filter(x=>!sbad[x]&&!(SC[x]&&Date.now()-SC[x].at<216e5)),n=all?todo[0]:$('ssel').value,sel=$('ssel').value,c=SC[n],msg=t=>{if($('ssel').value===sel)$('smsg').textContent=t};
  if(!n||!all&&c&&Date.now()-c.at<9e5){const d=sdata();msg(d?`Updated ${clock(d.at)}.${all&&d.n<8?' Some pairs did not load. Try again later.':''}`:'No prices came back. Try again later.');return}
- const left=all?`${n}, ${9-todo.length} of 8`:n,since=c?Math.min(c.upto.scalp,c.upto.day):0,size=c?Math.ceil((Date.now()-since)/Q15*.75)+800:15e3,parts=Math.min(5,Math.ceil(size/5e3)),w=need(1+parts);
+ const left=all?`${n}, ${9-todo.length} of 8`:n,since=c?Math.min(c.upto.scalp,c.upto.day):0,size=c?Math.ceil((Date.now()-since)/Q15)+1400:15e3,parts=Math.min(5,Math.ceil(size/5e3)),w=need(1+parts);
  if(w>0){msg(`${c?'Updating':'Loading'} ${left}, in ${Math.ceil(w/1e3)} seconds. The free plan allows 8 price checks a minute.`);stm=setTimeout(sload,Math.min(w,1000));return}
  sbusy=1;spend(1+parts);let fail=0;
- try{msg(`${c?'Updating':'Loading'} ${left}.`);const now=Date.now(),W=(await sget(n,'4h',5e3)).filter(v=>v.u+H4<=now);let F=[];
-  for(let i=0;i<parts;i++){let p;try{p=await sget(n,'15min',Math.min(5e3,Math.max(800,size-i*5e3)),F.length?F[0].u-Q15:0)}catch(e){if(!F.length)throw e;break}
+ try{msg(`${c?'Updating':'Loading'} ${left}.`);const now=Date.now(),W=(await sget(n,'4h',5e3)).filter(v=>v.u+H4<=now&&!shut(v.u,H4));let F=[];
+  for(let i=0;i<parts;i++){let p;try{p=await sget(n,'15min',Math.min(5e3,Math.max(1400,size-i*5e3)),F.length?F[0].u-Q15:0)}catch(e){if(!F.length)throw e;break}
    if(F.length)p=p.filter(v=>v.u<F[0].u);if(!p.length)break;F=[...p,...F]}
-  F=F.filter(v=>v.u+Q15<=now);if(W.length<200||F.length<600)throw Object.assign(Error('Not enough prices came back. Try again later.'),{skip:1});
-  const z=sswing(n,W),a=sfast(n,F,'scalp',c?c.upto.scalp:0),b=sfast(n,F,'day',c?c.upto.day:0),tm=replay(W.slice(-1500).map(v=>[v.o,v.h,v.l,v.c]),n===GOLD?.233:pip(n),maxSl(n));
-  SC[n]={at:now,from:{f:c?c.from.f:F[489].u,w:W[100].u},upto:{scalp:a.upto,day:b.upto},scalp:[...(c?c.scalp:[]),...a.T],day:[...(c?c.day:[]),...b.T],swing:z.T,open:{scalp:a.open,day:b.open,swing:z.open},skip:n!==GOLD&&past({n,tm})<=0};
-  LS.set('sc2',JSON.stringify(SC));msg(`Updated ${clock(now)}.`)}
+  F=F.filter(v=>v.u+Q15<=now&&!shut(v.u,Q15));if(W.length<200||F.length<600)throw Object.assign(Error('Not enough prices came back. Try again later.'),{skip:1});
+  const z=sswing(n,W),ch=schoch(n,W),a=sfast(n,F,'scalp',c?c.upto.scalp:0),b=sfast(n,F,'day',c?c.upto.day:0),tm=replay(W.slice(-1500).map(v=>[v.o,v.h,v.l,v.c]),n===GOLD?.233:pip(n),maxSl(n));
+  SC[n]={at:now,from:{f:c?c.from.f:F[489].u,w:W[100].u},upto:{scalp:a.upto,day:b.upto},scalp:[...(c?c.scalp:[]),...a.T],day:[...(c?c.day:[]),...b.T],swing:z.T,choch:ch.T,open:{scalp:a.open,day:b.open,swing:z.open,choch:ch.open},skip:n!==GOLD&&past({n,tm})<=0};
+  LS.set('sc3',JSON.stringify(SC));msg(`Updated ${clock(now)}.`)}
  catch(e){msg(e.message);if(all&&e.skip)sbad[n]=1;else fail=1}
  sbusy=0;const moved=$('ssel').value!==sel;if(!moved)sdraw();if(moved||all&&!fail)sload()}
 $('ssel').onchange=()=>{LS.set('spair',$('ssel').value);$('smsg').textContent='';smore=12;sdraw();sload()};

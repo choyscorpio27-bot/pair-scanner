@@ -39,11 +39,12 @@ async function crypto(){
  st.cx=day;st.note.cx=R.length?`BUY ${R.map(x=>x.n).join(', ')}`:b.up?'WAIT, no new breakout':'WAIT, Bitcoin is below its 200-day average';console.log('Crypto:',st.note.cx)}
 
 async function forex(){
- const id=Math.floor((t0-2*MIN)/H4),bl=S.blocks(t0);if(bl){st.note.fx='WAIT, '+bl;return}
- if(st.fx===id)return;if(st.fxId!==id){st.fxId=id;st.fxTry=0;st.fxAt=0}if(t0<st.fxAt)return;
- const{out}=S.readFx(await prices({symbol:S.PAIRS.join(','),interval:'4h',outputsize:1500}));if(!out.length)throw Error('No forex prices came back');good++;
+ const bl=S.blocks(t0);if(bl){st.note.fx='WAIT, '+bl;return}
+ if(t0<st.fxAt)return;
+ const{out}=S.readFx(await prices({symbol:S.PAIRS.join(','),interval:'4h',outputsize:2100}));if(!out.length)throw Error('No forex prices came back');good++;
  const next=Math.max(...out.map(x=>x.next)),now=Date.now();
- if(now>next){if(++st.fxTry>3)st.fx=id;return console.log('Forex: the newest candle is not in yet')}
+ if(now>next){if(++st.fxTry>3){st.fxAt=now+36e5;st.fxTry=0}return console.log('Forex: the newest candle is not in yet')}
+ st.fxTry=0;
  S.setD(out);const sent=k=>now-(st.sent[k]||0)<12*36e5,recent=Object.keys(st.sent).filter(k=>k.includes('/')&&sent(k)).map(k=>({n:k.slice(0,7),d:k[7]==='+'?1:-1}));
  const all=out.map(x=>({x,s:S.status(x)})),ok=all.filter(q=>q.s.ok).map(q=>q.x).sort((a,b)=>S.fits(b)-S.fits(a)||S.past(b)-S.past(a));
  const x=ok.find(x=>!recent.some(t=>t.n===x.n&&t.d===x.s.dir)&&!S.sameBet(x.n,x.s.dir,recent));
@@ -51,7 +52,7 @@ async function forex(){
   await issue(`${W} ${x.n} (forex demo)`,`The price broke ${d>0?'above its 20-candle high':'below its 20-candle low'} on the 4-hour chart. This is a swing trade, so it can stay open for days.\n\n| MT5 box | Number |\n|---|---|\n| Pair | **${x.n.replace('/','')}** |\n| Stop (SL) | **${f(e-d*r)}** |\n| Target (TP) | **${f(e+2*d*r)}** |\n| Only if the MT5 price is between | ${f(e-r*.25)} and ${f(e+r*.25)} |\n| Good until | ${S.clock(next)}, Manila time |\n\n**Next step:** open ${SITE}#swing first. It shows the volume to copy and knows your open trades. If the site says WAIT or shows a different pair, follow the site.\n\n${S.toneLine(x.n,d).replace(/<[^>]+>/g,'')}\n\nAbout 2 of every 3 trades with this rule lose, and the wins are twice as big, so it roughly breaks even.${FOOT}`,['alert']);
   st.sent[x.n+(d>0?'+':'-')]=now}
  // a trade held back by news can open up later in the same candle, so look again
- if(!x&&all.some(q=>q.s.hold))st.fxAt=now+50*MIN;else st.fx=id;
+ st.fxAt=next+2*MIN;if(!x&&all.some(q=>q.s.hold))st.fxAt=Math.min(st.fxAt,now+50*MIN);
  st.note.fx=x?`${x.s.dir>0?'BUY':'SELL'} ${x.n}`:all.some(q=>q.s.hold)?'WAIT, big news is close':'WAIT, no good signal';console.log('Forex:',st.note.fx)}
 
 for(const f of[crypto,forex])try{await f()}catch(e){if(/^GitHub/.test(e.message))throw e;console.log(e.message);if(!bad||e.code===401)bad=e}
