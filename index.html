@@ -16,8 +16,8 @@ button,input,select,textarea{font:inherit;color:inherit;background:transparent;b
 button{cursor:pointer;font-weight:600}button:disabled{opacity:.5}input,textarea{width:100%}.solid{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 :focus-visible{outline:3px solid #3d7be0;outline-offset:2px}[hidden]{display:none!important}
 .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.soft{color:var(--soft);font-size:15px}
-nav{position:fixed;inset:auto 0 0;background:var(--bg);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(4,1fr);padding-bottom:env(safe-area-inset-bottom)}
-nav button{border:0;border-radius:0;min-height:62px;padding:4px;border-top:4px solid transparent}nav [aria-current=true]{border-top-color:var(--ink)}
+nav{position:fixed;inset:auto 0 0;background:var(--bg);border-top:1px solid var(--line);display:grid;grid-template-columns:1fr 1fr 1.4fr 1fr 1fr;padding-bottom:env(safe-area-inset-bottom)}
+nav button{border:0;border-radius:0;min-height:62px;padding:4px 0;font-size:15px;border-top:4px solid transparent}nav [aria-current=true]{border-top-color:var(--ink)}
 table{width:100%;border-collapse:collapse;font-size:15px}td,th{text-align:left;padding:8px 8px 8px 0;border-top:1px solid var(--line);vertical-align:top}th{border:0;color:var(--soft)}
 #card,#ccard,#fcard{background:var(--k,var(--wait));color:#fff}#card h1,#ccard h1,#fcard h1{font-size:clamp(50px,15vw,84px)}#card .sub,#ccard .sub,#fcard .sub{font-size:19px;margin:6px 0 14px}
 #card .white,#ccard .white,#fcard .white{background:#fff;color:#141211;border-color:#fff}
@@ -29,7 +29,8 @@ table{width:100%;border-collapse:collapse;font-size:15px}td,th{text-align:left;p
 .bar{height:10px;background:var(--tile);position:relative}.bar i{position:absolute;top:-3px;width:4px;height:16px;background:var(--ink)}
 .tr{background:var(--tile);border-radius:8px;padding:14px;margin-bottom:12px}
 #cbox,#ccbox,#fbox{background:#161616;color:#eee}#ftfs{grid-template-columns:repeat(3,minmax(0,1fr))}#tfs{grid-template-columns:repeat(7,minmax(0,1fr))}#tfs,#ftfs{display:grid;gap:5px;margin-bottom:12px}#tfs button,#ftfs button{padding:0;font-size:15px;border-color:#666}#tfs [aria-pressed=true],#ftfs [aria-pressed=true]{background:#fff;color:#141211;border-color:#fff}#csel option,#csel2 option,#fsel option{color:#111;background:#fff}#svg{width:100%;height:420px;display:block}#csvg,#fsvg{width:100%;height:400px;display:block}
-#sty,#mkt{display:block;width:100%;font-weight:600;font-size:16px;color:var(--ink);padding:9px 10px}#sty option,#mkt option,#rsk option{color:#111;background:#fff}
+#sty,#mkt,#ssel{display:block;width:100%;font-weight:600;font-size:16px;color:var(--ink);padding:9px 10px}#sty option,#mkt option,#ssel option,#rsk option{color:#111;background:#fff}
+#sbox .big{font-size:clamp(29px,9.4vw,42px)}
 #top{max-width:680px;margin:auto;padding:14px 16px 2px;display:flex;align-items:center;justify-content:center;gap:12px}#top svg{width:46px;height:44px;flex:none;display:block}#top .w{width:auto;height:auto;flex:0 1 240px}
 .big{font:800 42px/1 "Sofia Sans Condensed","Arial Narrow",sans-serif}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
@@ -51,6 +52,8 @@ table{width:100%;border-collapse:collapse;font-size:15px}td,th{text-align:left;p
 <section id="p-crypto" hidden><div id="ccard"><div class="in" id="ccin"></div></div>
 <div id="ccbox"><div class="in"><h2 id="cct">Chart</h2><label class="row" id="cpick2" style="margin-bottom:12px">Show coin <select id="csel2" style="flex:1"></select></label><svg id="csvg" role="img" aria-label="Daily price chart"></svg><p id="ccn" style="font-size:15px;color:#bbb;margin:10px 0 0"></p></div></div>
 <div class="in"><div id="copen"></div><h2>All coins</h2><div id="clist"></div><h2 style="margin-top:28px">Your crypto test</h2><div id="cscore"></div><div id="chist"></div></div></section>
+
+<section id="p-score" hidden><div class="in"><h2>Scorecard</h2><label class="soft">Pair <select id="ssel"></select></label><p id="smsg" class="soft" role="status" style="margin:8px 0 14px;min-height:23px"></p><div id="sbox"></div></div></section>
 
 <section id="p-news" hidden><div class="in"><h2>News check</h2><div id="nbox"></div></div></section>
 
@@ -146,7 +149,7 @@ table{width:100%;border-collapse:collapse;font-size:15px}td,th{text-align:left;p
 <ul style="padding-left:22px"><li>Use only apps on the Bangko Sentral list, such as PDAX or Maya, and check the list and the news first. The SEC has warned against Binance, Bybit, OKX and others.</li><li>Never send crypto to someone who promises profit, and never share your recovery phrase.</li><li>Use only money you can afford to lose completely.</li></ul>
 <p class="soft">Tested on daily closing prices from Coin Metrics, with 0.5% cost to buy and 0.5% to sell. More than 60 rules and settings were tried, so some of the result may be luck. The live prices come from Twelve Data and can differ a little. Past results do not predict the future.</p><p class="soft" id="ver"></p></div></section>
 </main>
-<nav aria-label="Pages"><button data-p="trade">Forex</button><button data-p="crypto">Crypto</button><button data-p="news">News</button><button data-p="guide">Guide</button></nav>
+<nav aria-label="Pages"><button data-p="trade">Forex</button><button data-p="crypto">Crypto</button><button data-p="score">Scorecard</button><button data-p="news">News</button><button data-p="guide">Guide</button></nav>
 <script>{
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
 const LS={get:k=>{try{return localStorage.getItem('pls-'+k)}catch{return null}},set:(k,v)=>{try{localStorage.setItem('pls-'+k,v)}catch{}}};
@@ -212,11 +215,15 @@ function news(){const b=$('nbox');if(!NW){b.innerHTML=`<p>${nbad?'The news file 
 const opens=()=>LOG.filter(t=>t.r===undefined&&!t.practice);
 const short=()=>typeof FL==='undefined'?[]:FL.filter(t=>!t.practice); // scalper and day trader trades
 const allOpen=()=>[...opens(),...short().filter(t=>t.r===undefined)],lostToday=now=>[...LOG.filter(t=>!t.practice),...short()].filter(t=>t.r<0&&new Date(t.c).toDateString()===new Date(now).toDateString()).length;
-function blocks(now=Date.now()){
+const nycl=now=>{const f=new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(now),g=t=>+f.find(x=>x.type===t).value;return g('hour')*60+g('minute')}; // minutes since midnight in New York
+function quiet(now){ // the calendar limits: weekend, holidays, late Friday
  const f=new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',weekday:'short',hour:'2-digit',minute:'2-digit',month:'numeric',day:'numeric',hourCycle:'h23'}).formatToParts(now),g=t=>f.find(x=>x.type===t).value,wd=g('weekday'),m=+g('hour')*60+ +g('minute'),mo=+g('month'),d=+g('day');
  if(wd==='Sat'||wd==='Sun'&&m<1020||wd==='Fri'&&m>=1020)return'The forex market is closed for the weekend.';
  if(mo===12&&d>=23||mo===1&&d<=2)return'Holiday period, December 23 to January 2. Few people are trading, so prices can jump. Proper trades start again after January 2.';
  if(wd==='Fri'&&m>=720)return'It is late on Friday. New trades could get caught by a weekend price jump.';
+ return''}
+function blocks(now=Date.now()){
+ const q=quiet(now);if(q)return q;const m=nycl(now);
  if(nOld()&&m>=480&&m<560)return'Big US news often comes out at 8:30 AM New York time. Wait until '+clock(now+(560-m)*6e4)+'.';
  if(lostToday(now)>=2)return'You had 2 losses today. That is the daily limit. Come back tomorrow.';
  if(allOpen().length>=2)return'You already have 2 trades open, counting all styles. That is the limit.';
@@ -351,7 +358,7 @@ function journal(){
  const o=LS.get('trades');$('old').hidden=!o;$('oldt').textContent=o||'';
 }
 function draw(){card();openbox();list();journal();if(!$('p-chart').hidden)chart()}
-function page(p){const sw=p==='trade'&&sty==='swing';for(const q of['trade','chart','journal'])$('p-'+q).hidden=!sw;for(const q of['style','backup'])$('p-'+q).hidden=p!=='trade';for(const q of['crypto','news','guide'])$('p-'+q).hidden=q!==p;$('p-fast').hidden=p!=='trade'||sw;$('sty').value=sty;document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-current',b.dataset.p===p));scrollTo(0,0);if(p==='trade'){if(sw)draw();else fdraw()}if(p==='news')news();if(p==='crypto'){cdraw();cload()}}
+function page(p){const sw=p==='trade'&&sty==='swing';for(const q of['trade','chart','journal'])$('p-'+q).hidden=!sw;for(const q of['style','backup'])$('p-'+q).hidden=p!=='trade';for(const q of['crypto','score','news','guide'])$('p-'+q).hidden=q!==p;$('p-fast').hidden=p!=='trade'||sw;$('sty').value=sty;document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-current',b.dataset.p===p));scrollTo(0,0);if(p==='trade'){if(sw)draw();else fdraw()}if(p==='news')news();if(p==='crypto'){cdraw();cload()}if(p==='score'){sdraw();sload()}}
 async function check(){
  const say=t=>{if($('msg'))$('msg').textContent=t};if(busy)return;if(!NW)loadNews();const key=LS.get('key1');if(!key)return;
  const mk=MK,N=syms().length,wait=Math.ceil(need(N)/1e3);if(wait>0)return say(`Please wait ${wait} seconds. The free plan has a limit.`);
@@ -556,6 +563,76 @@ $('ftfs').innerHTML=Object.keys(FTF).map(t=>`<button data-t="${t}">${t}</button>
 $('fsel').onchange=()=>{if(other($('fsel').value))return;fseq++;clearTimeout(fcd);fchart()};const ro3=new ResizeObserver(()=>{if(!$('p-fast').hidden)fchart()});ro3.observe($('fsvg'));
 setInterval(()=>{if(document.hidden||$('p-fast').hidden)return;$('fopen').querySelectorAll('[data-t]').forEach(p=>{const t=FL.find(q=>q.id==p.dataset.t);if(t)p.textContent=ftime(t)});
  if(!FD.length||fmode||fbusy||ftm)return;const live=FL.some(t=>t.r===undefined)||fin1(Date.now()-Q15);if(live&&Date.now()>Math.max(...FD.map(x=>x.last))+2*Q15+15e3&&Date.now()-fat>18e4)fcheck();else{const k=(fpick()||{n:''}).n+(fblock()||{t:''}).t;if(fcard.k!==undefined&&fcard.k!==k){fcard();flist()}fcard.k=k}},2e4);
+// ---------- Scorecard: replays every signal on one pair, for all three styles. New signals are added each time it updates ----------
+const SLIVE=Date.UTC(2026,11,25),SN=['scalp','day','swing'],SNAME={scalp:'Scalper',day:'Day trader',swing:'Swing trader'},SLINE='#8a817c';
+/*SLOGIC*/
+const scost=n=>n===GOLD?.35:1.5*pip(n); // spread and fees, in price
+function swalk(F,i,d,e,r,m,step,by){ // follow one trade. Stop is checked before target. by: time limit, 0 for none
+ const st=e-d*r,tg=e+d*m*r,z=F.length-1;
+ for(let j=i+1;j<=z;j++){const c=F[j];if(by&&c.u>=by)return{R:d*(F[j-1].c-e)/r,j:j-1};
+  if(d>0?c.l<=st:c.h>=st)return{R:d*((d>0?Math.min(c.o,st):Math.max(c.o,st))-e)/r,j};if(d>0?c.h>=tg:c.l<=tg)return{R:m,j}}
+ return by&&F[z].u+step>=by?{R:d*(F[z].c-e)/r,j:z}:null}
+function sswing(n,F){ // same rule as signal(), one trade at a time. F: finished 4-hour candles, oldest first
+ const T=[];let a=0,free=0,open=null;const tr=i=>i?Math.max(F[i].h-F[i].l,Math.abs(F[i].h-F[i-1].c),Math.abs(F[i].l-F[i-1].c)):F[0].h-F[0].l;
+ for(let i=0;i<14;i++)a+=tr(i)/14;
+ for(let i=14;i<F.length;i++){a=(a*13+tr(i))/14;if(i<100||i<free)continue;
+  let hi=-1/0,lo=1/0;for(let j=i-20;j<i;j++){hi=Math.max(hi,F[j].h);lo=Math.min(lo,F[j].l)}
+  const e=F[i].c,d=e>hi?1:e<lo?-1:0,r=SLM*a,t=F[i].u+H4;if(!d||r/e>maxSl(n)||quiet(t+12e4))continue;
+  const q=swalk(F,i,d,e,r,2,H4,0);if(!q){open=[t,d];break}free=q.j;T.push([t,d,+(q.R-scost(n)/r).toFixed(3)])}
+ return{T,open}}
+function sfast(n,F,y,after){ // same rule as fsig() and fstat(), one trade at a time. F: finished 15-minute candles. after: only signals from candles newer than this
+ const s=ST[y],T=[],minR=(n===GOLD?s.gmin:s.minp)*pip(n);let a=0,free=0,open=null;
+ for(let i=1;i<F.length;i++){const t=Math.max(F[i].h-F[i].l,Math.abs(F[i].h-F[i-1].c),Math.abs(F[i].l-F[i-1].c));a=i<15?a+t/14:(a*13+t)/14;
+  if(i<489||i<free||F[i].u<=after)continue;let hi=-1/0,lo=1/0;for(let j=i-96;j<i;j++){if(F[j].h>hi)hi=F[j].h;if(F[j].l<lo)lo=F[j].l}
+  const e=F[i].c,d=e>hi?1:e<lo?-1:0,r=s.sl*a;if(!d||r<minR||r/e>maxSl(n,s)||Math.sign(e-F[i-480].c)!==d)continue;
+  const w=nyc(F[i].u);if(!fday(w)||w.m<180||w.m>=s.end)continue;const b=F[i].u+Q15,q=swalk(F,i,d,e,r,1,Q15,b+s.hold);
+  if(!q){open=[b,d];break}free=q.j;T.push([b,d,+(q.R-scost(n)/r).toFixed(3)])}
+ return{T,open,upto:open?open[0]-Q15-1:F[F.length-1].u}}
+function sstat(T){const n=T.length,s=T.reduce((x,t)=>x+t[2],0),a=n?s/n:0,se=n>1?Math.sqrt(T.reduce((x,t)=>x+(t[2]-a)**2,0)/(n-1)/n):0;
+ return{n,s,a,w:T.filter(t=>t[2]>0).length,v:n<30?0:a<=0?1:a<2*se?2:3}} // v: 0 too few, 1 losing, 2 could be luck, 3 good so far
+/*SEND*/
+let SC={},sbusy=0,stm=0,serr='';try{SC=JSON.parse(LS.get('sc')||'{}')||{}}catch{}
+const VT=[['Too few to judge','var(--soft)'],['Losing','#e5484d'],['Not proven','var(--soft)'],['Good so far','#1fa67a']],sday=t=>new Date(t).toLocaleDateString([],{month:'short',year:'numeric'});
+$('ssel').innerHTML=[...PAIRS,GOLD].map(q=>`<option value="${q}">${q}${q===GOLD?' (gold)':''}</option>`).join('');$('ssel').value=[...PAIRS,GOLD].includes(LS.get('spair'))?LS.get('spair'):'EUR/USD';
+const plus=x=>(x>0?'+':'')+usd2(x);
+function sline(T,W){ // running total, one step for each signal
+ const H=64,c=[0];T.forEach(t=>c.push(c[c.length-1]+t[2]));const M=Math.max(...c),m=Math.min(...c),X=i=>4+i*(W-12)/(c.length-1),Y=v=>6+(M-v)/(M-m||1)*(H-12);
+ return`<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:${H}px;display:block" role="img" aria-label="Running total from the first signal to the last"><path d="M0 ${Y(0)}H${W}" stroke="var(--line)"/><path d="M${c.map((v,i)=>X(i).toFixed(1)+' '+Y(v).toFixed(1)).join('L')}" fill="none" stroke="${SLINE}" stroke-width="2" stroke-linejoin="round"/><circle cx="${X(c.length-1)}" cy="${Y(c[c.length-1])}" r="4" fill="${c[c.length-1]<0?'#e5484d':'#1fa67a'}"/></svg>`}
+function sdraw(){
+ const n=$('ssel').value,c=SC[n],B=$('sbox'),msg=t=>$('smsg').textContent=t;
+ if(!LS.get('key1')){msg('');B.innerHTML='<p>Add your Twelve Data key on the Forex page first. The same key works here.</p><button class="solid" id="sgo">Go to Forex</button>';$('sgo').onclick=()=>page('trade');return}
+ if(!c){B.innerHTML='<p>The first load of each pair can take up to a minute. After that, the last result shows right away.</p>';return}
+ const one=balance()*riskPct(),W=Math.max(200,B.clientWidth-28),S=SN.map(y=>({y,...sstat(c[y])})),ok=S.filter(s=>s.v>1).sort((a,b)=>b.v-a.v||b.a-a.a)[0];
+ const top=ok?ok.v===3?`${SNAME[ok.y]} looks good on ${n} so far. Keep testing it on demo.`:`${SNAME[ok.y]} did best on ${n}, but it could still be luck.`:S.some(s=>s.v===1)?`No style is making money on ${n}.`:`There are too few signals on ${n} to judge yet.`;
+ const tile=s=>{const T=c[s.y],L=sstat(T.filter(t=>t[0]>=SLIVE)),o=c.open[s.y];
+  return`<div class="tr"><div class="row" style="justify-content:space-between"><h3 style="margin:0">${SNAME[s.y]}</h3><span class="row" style="gap:7px"><i style="width:11px;height:11px;border-radius:50%;background:${VT[s.v][1]}"></i><b>${VT[s.v][0]}</b></span></div>
+  <div style="display:grid;grid-template-columns:1fr 1fr 1.3fr;gap:10px;margin:12px 0 10px"><div><div class="big">${s.n?Math.round(100*s.w/s.n)+'%':'-'}</div>won</div><div><div class="big">${s.n}</div>signals</div><div><div class="big">${s.n?(s.s*one<0?'-$':'+$')+Math.abs(s.s*one).toFixed(0):'-'}</div>total</div></div>
+  ${s.n>1?sline(T,W):''}<p class="soft" style="margin:8px 0 0">${s.y==='swing'?'Since '+sday(c.from.w):'Since '+sday(c.from.f)}, average ${s.a>0?'+':''}${s.a.toFixed(2)}R a signal.${s.y==='swing'?' A win is twice as big as a loss.':''}<br><b>Live since Dec 25:</b> ${L.n?`${L.n} signal${L.n>1?'s':''}, ${L.w} won, ${plus(L.s*one)}.`:'none finished yet.'}${o?` One ${o[1]>0?'buy':'sell'} is still open.`:''}${s.y==='swing'&&c.skip?'<br>The Forex page skips this pair for Swing because it lost in the past test. It is here so you can compare.':''}</p></div>`};
+ const A=SN.flatMap(y=>[...c[y].slice(-25).map(t=>[...t,y]),...(c.open[y]?[[...c.open[y],null,y]]:[])]).sort((a,b)=>b[0]-a[0]).slice(0,12);
+ B.innerHTML=`<p style="font-size:19px"><b>${top}</b></p>${S.map(tile).join('')}
+ <h2 style="margin-top:28px">Latest signals</h2>${A.length?`<table><tr><th>When</th><th>Signal</th><th>Result</th></tr>${A.map(t=>`<tr><td>${new Date(t[0]).toLocaleString([],{month:'short',day:'numeric',hour:'numeric'})}</td><td>${t[1]>0?'Buy':'Sell'}<br><span class="soft">${SNAME[t[3]]}</span></td><td>${t[2]===null?'Open':`${t[2]>0?'Won':'Lost'}<br><b>${plus(t[2]*one)}</b>`}</td></tr>`).join('')}</table>`:'<p class="soft">No signals in this period.</p>'}
+ <h3>How to read this</h3><ul style="padding-left:22px"><li>It follows the site's own rules on real past prices, as if you took every signal. You do not type anything.</li><li>Dollars use the balance and risk in your Settings. Each trade here risks <b>${usd2(one)}</b>.${n===GOLD?' The smallest real gold trade usually risks much more than that.':''}</li><li>Costs are included: ${n===GOLD?'$0.35 an ounce':'1.5 pips a trade'}. Overnight fees are not.</li><li>It cannot replay the big-news check or the limit of 2 open trades, so it can count trades that the Forex page held back.</li><li>With 9 markets and 3 styles, some will look good by luck. Trust the live numbers most, once there are at least 50.</li></ul><p class="soft">Crypto keeps its own score on the Crypto page. Past results do not predict the future.</p>`}
+async function sget(n,interval,size,end){let j;
+ try{j=await(await fetch('https://api.twelvedata.com/time_series?'+new URLSearchParams({symbol:n,interval,outputsize:size,timezone:'UTC',...(end?{end_date:new Date(end).toISOString().slice(0,19).replace('T',' ')}:{}),apikey:LS.get('key1')}))).json()}catch{throw Error('Could not reach the price service. Check your internet and try again.')}
+ if(j.status==='error'||!Array.isArray(j.values))throw Error(j.code===401?'That key was not accepted. Fix it in the Guide tab.':j.code===429?'The free limit is used up. Try again in a few minutes.':'The price service could not answer. Try again later.');
+ return j.values.map(v=>({u:utc(v.datetime),o:+v.open,h:+v.high,l:+v.low,c:+v.close})).filter(v=>v.u&&v.c>0).reverse()}
+async function sload(){
+ clearTimeout(stm);stm=0;if(!LS.get('key1')||sbusy||$('p-score').hidden)return;
+ const n=$('ssel').value,c=SC[n],msg=t=>{if($('ssel').value===n)$('smsg').textContent=t};if(c&&Date.now()-c.at<9e5){msg(`Updated ${clock(c.at)}.`);return}
+ const since=c?Math.min(c.upto.scalp,c.upto.day):0,size=c?Math.ceil((Date.now()-since)/Q15*.75)+800:2e4,parts=Math.min(5,Math.ceil(size/5e3)),w=need(1+parts);
+ if(w>0){msg(`${c?'Updating':'Loading'} in ${Math.ceil(w/1e3)} seconds. The free plan allows 8 price checks a minute.`);stm=setTimeout(sload,Math.min(w,1000));return}
+ sbusy=1;spend(1+parts);
+ try{msg(`${c?'Updating':'Loading'} ${n}. Step 1 of ${1+parts}.`);const now=Date.now(),W=(await sget(n,'4h',5e3)).filter(v=>v.u+H4<=now);let F=[];
+  for(let i=0;i<parts;i++){msg(`${c?'Updating':'Loading'} ${n}. Step ${i+2} of ${1+parts}.`);let p;try{p=await sget(n,'15min',Math.min(5e3,Math.max(800,size-i*5e3)),F.length?F[0].u-Q15:0)}catch(e){if(!F.length)throw e;break}
+   if(F.length)p=p.filter(v=>v.u<F[0].u);if(!p.length)break;F=[...p,...F]}
+  F=F.filter(v=>v.u+Q15<=now);if(W.length<200||F.length<600)throw Error('Not enough prices came back. Try again later.');
+  const z=sswing(n,W),a=sfast(n,F,'scalp',c?c.upto.scalp:0),b=sfast(n,F,'day',c?c.upto.day:0),tm=replay(W.slice(-1500).map(v=>[v.o,v.h,v.l,v.c]),n===GOLD?.233:pip(n),maxSl(n));
+  SC[n]={at:now,from:{f:c?c.from.f:F[489].u,w:W[100].u},upto:{scalp:a.upto,day:b.upto},scalp:[...(c?c.scalp:[]),...a.T],day:[...(c?c.day:[]),...b.T],swing:z.T,open:{scalp:a.open,day:b.open,swing:z.open},skip:n!==GOLD&&past({n,tm})<=0};
+  LS.set('sc',JSON.stringify(SC));msg(`Updated ${clock(now)}.`)}
+ catch(e){msg(e.message)}
+ sbusy=0;if($('ssel').value===n)sdraw();else sload()}
+$('ssel').onchange=()=>{LS.set('spair',$('ssel').value);$('smsg').textContent='';sdraw();sload()};
+let sw0=0;new ResizeObserver(()=>{const w=$('sbox').clientWidth;if(w&&w!==sw0){sw0=w;if(!$('p-score').hidden)sdraw()}}).observe($('sbox'));
 // ---------- Email alerts: status only. The checker is alerts/check.mjs in this repository ----------
 let AL=null; // null unknown, 0 not set up, or {ok,run}
 const alLine=()=>MK==='gold'?'<p style="margin:14px 0 0;font-size:15px">Email alerts do not cover gold.</p>':AL===null?'':`<p style="margin:14px 0 0;font-size:15px">${AL&&AL.ok&&Date.now()-AL.run<864e5?'Email alerts are on. You will get an email when there is a trade.':AL?'Email alerts have a problem. See the Guide.':'Want an email when there is a trade? See Email alerts in the Guide.'}</p>`;
@@ -575,8 +652,8 @@ let seen=0;async function newest(){ // if the site was updated since this copy, 
 newest();$('ver').textContent='Site version: '+day(Date.parse(document.lastModified))+'.';
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)newest()});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&Date.now()-born>216e5&&!mode&&!fmode&&!/INPUT|TEXTAREA/.test(document.activeElement.tagName))location.reload()}); // an app can stay open for days
-addEventListener('hashchange',()=>{const h=location.hash;if(h==='#crypto')page('crypto');else if(h==='#app')page('guide');else if(h==='#swing'){sty='swing';$('mkt').value='fx';setMk('fx')}});
-const toC=location.hash==='#crypto';page(toC?'crypto':location.hash==='#app'?'guide':'trade');loadNews();setInterval(loadNews,18e5);if(LS.get('key1')&&!toC&&location.hash!=='#app'){if(sty!=='swing')fcheck();else check()}alerts();
+addEventListener('hashchange',()=>{const h=location.hash;if(h==='#crypto')page('crypto');else if(h==='#scorecard')page('score');else if(h==='#app')page('guide');else if(h==='#swing'){sty='swing';$('mkt').value='fx';setMk('fx')}});
+const toC=/^#(crypto|scorecard)$/.test(location.hash);page(toC?location.hash==='#crypto'?'crypto':'score':location.hash==='#app'?'guide':'trade');loadNews();setInterval(loadNews,18e5);if(LS.get('key1')&&!toC&&location.hash!=='#app'){if(sty!=='swing')fcheck();else check()}alerts();
 let lk='';setInterval(()=>{if(!D.length||mode||document.hidden)return;const k=blocks()+D.map(x=>status(x).t).join();if(lk&&k!==lk){card();list()}lk=k},3e4);
 setInterval(()=>{if(document.hidden||busy||!D.length||mode||sty!=='swing')return;if(Date.now()>nextCheckRaw()+12e4&&Date.now()-last>9e5&&!/closed/.test(blocks()))check()},3e4);
 }</script></body></html>
