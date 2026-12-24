@@ -1,6 +1,6 @@
 // Lets the site install as an app. Always tries the newest files first and
 // keeps a copy only for when there is no internet. Prices are never stored here.
-const CACHE='pair-scanner-1',FILES=['./','news.json','manifest.webmanifest','icons/icon-192.png'];
+const CACHE='pair-scanner-2',FILES=['./','news.json','manifest.webmanifest','icons/icon-192.png'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES.map(f=>new Request(f,{cache:'reload'})))).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(n=>n.startsWith('pair-scanner-')&&n!==CACHE).map(n=>caches.delete(n)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{

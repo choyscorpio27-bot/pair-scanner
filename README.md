@@ -1,2 +1,2 @@
-# pair-scanner
+# FX Pair Scanner
 Pair forex trade
