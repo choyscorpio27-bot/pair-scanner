@@ -278,7 +278,7 @@ const past=x=>{const p=PAST[x.n];return(p[0]*p[2]+x.tm.n*x.tm.a)/(p[0]+x.tm.n)};
 function usd(q){if(q==='USD')return 1;let x=D.find(d=>d.n===q+'/USD');if(x)return x.now;x=D.find(d=>d.n==='USD/'+q);return x?1/x.now:null}
 function status(x){ // what to do with one pair
  if(!x.s.dir)return{t:'Wait'};const W=x.s.dir>0?'Buy':'Sell';
- if(allOpen().some(t=>t.n===x.n))return{t:'Already open'};
+ if(allOpen().some(t=>t.n===x.n))return{t:'Already open'};if(x.old)return{t:W+', checking',why:'Getting the newest price.'};
  const b=sameBet(x.n,x.s.dir,allOpen());if(b)return{t:W+' skipped',why:`It is the same bet as your open ${b.n} trade.`};
  if(x.n!==GOLD&&past(x)<=0)return{t:W+' skipped',why:'It did not pass the past test.'};
  const z=far(x)||tooBig(x,usd(x.n.slice(4)));if(z)return z;
@@ -291,10 +291,12 @@ const tooBig=(x,r)=>!r?{t:'Skipped',why:'The size could not be checked because a
 const fits=x=>tooBig(x,usd(x.n.slice(4)))?0:1;
 const nextCheck=()=>{let t=D.length?Math.max(...D.map(x=>x.next)):0;while(t&&t<=Date.now())t+=H4;return t+12e4};
 
-function readFx(j){
-  const out=[],bad=[];if(MK==='gold'&&j.values)j={[GOLD]:j};
-  for(const n of syms()){try{const raw=j[n].values.map(v=>({u:Date.parse(v.datetime.replace(' ','T')+'Z'),o:+v.open,h:+v.high,l:+v.low,c:+v.close})).reverse();if(raw.length<100||raw.some(v=>!(v.c>0&&v.u)))throw 0;
-   const fin=raw.filter(v=>v.u+H4<=Date.now()),k=fin.map(v=>[v.o,v.h,v.l,v.c]),L=raw[raw.length-1];out.push({n,raw,k,now:L.c,next:L.u+H4<=Date.now()?L.u+2*H4:L.u+H4,s:signal(k),tm:replay(k,n===GOLD?.233:pip(n),maxSl(n))})}catch{bad.push(n)}}
+const agoTxt=(L,N)=>{const a=N.map(n=>L.find(x=>x.n===n));if(!a.every(x=>x&&!x.old&&Date.now()-x.at<62e3))return'';return`Already up to date. Checked ${Math.max(2,Math.round((Date.now()-Math.min(...a.map(x=>x.at)))/1e3))} seconds ago.`}; // no need to wait when prices are this new
+const TOP4=PAIRS.filter(n=>PAST[n][2]>0),REST4=PAIRS.filter(n=>!TOP4.includes(n)); // only the first group can give a Swing signal, so it loads first
+function readFx(j,N=syms()){
+  const out=[],bad=[];if(j.values)j={[N[0]]:j};
+  for(const n of N){try{const raw=j[n].values.map(v=>({u:Date.parse(v.datetime.replace(' ','T')+'Z'),o:+v.open,h:+v.high,l:+v.low,c:+v.close})).reverse();if(raw.length<100||raw.some(v=>!(v.c>0&&v.u)))throw 0;
+   const fin=raw.filter(v=>v.u+H4<=Date.now()),k=fin.map(v=>[v.o,v.h,v.l,v.c]),L=raw[raw.length-1];out.push({n,raw,k,at:Date.now(),now:L.c,next:L.u+H4<=Date.now()?L.u+2*H4:L.u+H4,s:signal(k),tm:replay(k,n===GOLD?.233:pip(n),maxSl(n))})}catch{bad.push(n)}}
   return{out,bad}}
 function steps(x,d,practice){
  const n=x.n,e=practice?x.now:x.s.close,st=e-d*x.s.risk,tg=e+d*x.s.risk*2,r=usd(n.slice(4)),want=balance()*riskPct();
@@ -312,9 +314,11 @@ function fill(id,L,n){$(id).innerHTML=[...PAIRS,GOLD].map(q=>`<option value="${q
 const other=n=>{if((n===GOLD)===(MK==='gold'))return false;want=n;setMk(n===GOLD?'gold':'fx');return true}; // picked something from the other market
 const goRow=()=>MK==='gold'?'<button class="pr" data-m="fx"><b>Currencies</b><span class="soft">All 8 pairs</span><b>Open</b></button>':'<button class="pr" data-m="gold"><b>XAU/USD</b><span class="soft">Gold. Tap to check it.</span><b>Open</b></button>';
 const wireGo=id=>$(id).querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>setMk(b.dataset.m));
-let used=[],tf='H4',seq=0,cd=0;const TF={H1:['1h',36e5],H4:['4h',H4],D1:['1day',864e5]},CC={}; // Swing timeframes. Signals come from H4
-const need=n=>{const t=Date.now();used=used.filter(u=>t-u<61e3).sort((a,b)=>a-b);const k=used.length+n-8;return k>0?used[k-1]+61e3-t:0};
-const spend=n=>{for(let i=0;i<n;i++)used.push(Date.now())};
+let used=(()=>{try{return JSON.parse(LS.get('used')||'[]').filter(Number.isFinite)}catch{return[]}})(),tf='H4',seq=0,cd=0;const TF={H1:['1h',36e5],H4:['4h',H4],D1:['1day',864e5]},CC={}; // Swing timeframes. Signals come from H4
+const minA=()=>{const t=Date.now();return Math.floor((t-1500)/6e4)*6e4+1500}; // the free limit starts again with each clock minute. 1.5 seconds of slack in case clocks differ
+const left=()=>{const a=minA();used=used.filter(u=>u>=a-3e3&&u<=Date.now()+1e3);return Math.max(0,8-used.length)};
+const need=n=>left()>=n?0:minA()+6e4-Date.now();
+const spend=n=>{for(let i=0;i<n;i++)used.push(Date.now());LS.set('used',JSON.stringify(used))};
 const utc=d=>Date.parse(d.length>10?d.replace(' ','T')+'Z':d+'T00:00Z');
 async function loadTf(){
  clearTimeout(cd);const n=$('csel').value,t=tf,id=++seq,key=LS.get('key1'),c=CC[n+t];if(t==='H4'||!n||!key)return;
@@ -332,8 +336,8 @@ const gbox=g=>`<p class="note">${g===undefined?'<b>Strength: checking.</b> This 
 const GR={};let gtm=0;async function rate(){ // each signal needs one more price check to be rated
  clearTimeout(gtm);if(sty!=='swing'||$('p-trade').hidden||!LS.get('key1')||blocks())return;for(const x of D)if(x.g===undefined&&(x.n+x.next+x.s.dir)in GR)x.g=GR[x.n+x.next+x.s.dir];
  const x=D.find(x=>x.g===undefined&&status(x).ok);if(!x){if(!mode){card();autoPick()}return}const w=need(1);if(w>0||busy){gtm=setTimeout(rate,Math.min(w||1000,3000));return}
- spend(1);busy=1;x.g=null;const u=x.next-H4;try{const P=(await sget(x.n,'15min',5e3)).filter(v=>v.u+Q15<=u&&!shut(v.u,Q15));if(P.length&&u-P[P.length-1].u<=2*36e5)x.g=strong(P,x.raw.filter(v=>v.u+H4<=u&&!shut(v.u,H4)),u,x.s.dir);GR[x.n+x.next+x.s.dir]=x.g}catch{}
- busy=0;if(D.includes(x))rate()}
+ spend(1);busy=1;let g=null;const u=x.next-H4;try{const P=(await sget(x.n,'15min',5e3)).filter(v=>v.u+Q15<=u&&!shut(v.u,Q15));if(P.length&&u-P[P.length-1].u<=2*36e5)g=strong(P,x.raw.filter(v=>v.u+H4<=u&&!shut(v.u,H4)),u,x.s.dir);}catch{}
+ GR[x.n+x.next+x.s.dir]=g;for(const q of D)if(q.n===x.n&&q.next===x.next&&q.s.dir===x.s.dir)q.g=g;busy=0;rate()}
 // ---------- Best pair: a live signal first (strong ones on top), else the pair closest to a signal that passed the past test ----------
 let man=0; // 1 after she picks a pair herself
 const toGo=x=>Math.min(x.s.nhi-x.now,x.now-x.s.nlo)/x.s.risk;
@@ -393,13 +397,13 @@ function openbox(){
 function list(){
  bline();
  $('list').innerHTML=D.length?D.map(x=>{const s=status(x),a=x.s.nlo,b=x.s.nhi,p=Math.max(0,Math.min(100,100*(x.now-a)/(b-a))),up=(b-x.now)/pip(x.n),dn=(x.now-a)/pip(x.n);
-  return`<button class="pr" data-n="${esc(x.n)}"><b>${esc(x.n)}</b><span><span class="bar" style="display:block"><i style="left:calc(${p}% - 2px)"></i></span><span class="soft">${esc(s.why||(x.s.dir?'':up<dn?`${gap(x.n,b-x.now)} below its high`:`${gap(x.n,x.now-a)} above its low`))}</span></span><b style="color:${s.ok?(x.s.dir>0?'light-dark(#0f7552,#4cc79a)':'light-dark(#b52a35,#ff7f88)'):'inherit'}">${esc(s.t)}</b></button>`}).join('')+goRow()+'<p class="soft" style="margin-top:8px">The mark shows where the price sits between its 20-candle low and high. A close outside is a signal. Tap a pair for its chart.</p><button id="golearn">Learn the 7 candle patterns</button>':goRow()+'<p class="soft">The rest appear here after the first check.</p>';wireGo('list');if($('golearn'))$('golearn').onclick=()=>{page('guide');$('candles').scrollIntoView()};
+  return`<button class="pr" data-n="${esc(x.n)}"><b>${esc(x.n)}</b><span><span class="bar" style="display:block"><i style="left:calc(${p}% - 2px)"></i></span><span class="soft">${esc(s.why||(x.s.dir?'':up<dn?`${gap(x.n,b-x.now)} below its high`:`${gap(x.n,x.now-a)} above its low`))}</span></span><b style="color:${s.ok?(x.s.dir>0?'light-dark(#0f7552,#4cc79a)':'light-dark(#b52a35,#ff7f88)'):'inherit'}">${esc(s.t)}</b></button>`}).join('')+(MK==='fx'&&D.length<8?'<p class="soft" style="margin-top:8px">The other pairs load in a moment. They did not pass the past test, so they cannot give a signal.</p>':'')+goRow()+'<p class="soft" style="margin-top:8px">The mark shows where the price sits between its 20-candle low and high. A close outside is a signal. Tap a pair for its chart.</p><button id="golearn">Learn the 7 candle patterns</button>':goRow()+'<p class="soft">The rest appear here after the first check.</p>';wireGo('list');if($('golearn'))$('golearn').onclick=()=>{page('guide');$('candles').scrollIntoView()};
  $('list').querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>{man=1;$('csel').value=b.dataset.n;chart();scrollTo(0,0)});
 }
 function chart(noload){
  const x=D.find(z=>z.n===$('csel').value),v=$('svg');
  $('cbox').style.display=x||LS.get('key1')?'':'none';$('tfs').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===tf));
- if(!x){$('ctitle').textContent='Chart';$('cnote').textContent=D.length?`No prices came back for ${$('csel').value}. Try again later.`:'The chart appears here after the first check.';v.innerHTML='';return}
+ if(!x){$('ctitle').textContent='Chart';$('cnote').textContent=D.length?`Loading ${$('csel').value}. If nothing shows, tap Check now.`:'The chart appears here after the first check.';v.innerHTML='';return}
  const W=v.clientWidth,H=v.clientHeight,F=H-24;if(!W)return;const main=tf==='H4',cc=CC[x.n+tf],s=status(x);
  $('ctitle').textContent=x.n+(main?': '+s.t:' '+tf);
  if(!main&&!cc){v.setAttribute('viewBox',`0 0 ${W} ${H}`);v.innerHTML='';if(noload!==1)loadTf();return}
@@ -430,22 +434,43 @@ function journal(){
 }
 function draw(){card();openbox();list();journal();if(!$('p-chart').hidden)chart()}
 function page(p){const sw=p==='trade'&&sty==='swing';for(const q of['trade','chart','journal'])$('p-'+q).hidden=!sw;for(const q of['style','backup'])$('p-'+q).hidden=p!=='trade';for(const q of['crypto','score','news','guide'])$('p-'+q).hidden=q!==p;$('p-fast').hidden=p!=='trade'||sw;$('sty').value=sty;$('cpick').hidden=sty!=='swing';$('fpickl').hidden=sty==='swing';document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-current',b.dataset.p===p));scrollTo(0,0);if(p==='trade'){bline();if(sw)draw();else fdraw()}if(p==='news')news();if(p==='guide')cnow();if(p==='crypto'){cdraw();cload()}if(p==='score'){sdraw();sload()}}
+const swFresh=x=>x&&x.next>Date.now(); // the 4-hour candle has not changed since this pair was loaded
+function swNames(){ // the fewest pairs that can change the answer
+ if(MK==='gold')return[GOLD];const sel=want||(man?$('csel').value:'');
+ if(!TOP4.every(n=>swFresh(D.find(x=>x.n===n))))return[...new Set([...TOP4,...(PAIRS.includes(sel)?[sel]:[])])];
+ return[...new Set([want||$('csel').value,...D.filter(x=>x.s.dir&&past(x)>0).map(x=>x.n)])].filter(n=>PAIRS.includes(n))}
+const swSave=()=>{if(MK==='fx'&&D.length)LS.set('cxs',JSON.stringify({at:Date.now(),d:D.map(x=>[x.n,x.raw.map(v=>[v.u,v.o,v.h,v.l,v.c])])}))};
+function swCache(){ // reopened during the same 4-hour candle: show the saved chart at once, then get the newest price
+ try{const c=JSON.parse(LS.get('cxs')||'null');if(!c||MK!=='fx'||D.length)return;const j={},N=c.d.map(q=>q[0]).filter(n=>PAIRS.includes(n));for(const[n,r]of c.d)j[n]={values:r.map(v=>({datetime:new Date(v[0]).toISOString().slice(0,19),open:v[1],high:v[2],low:v[3],close:v[4]})).reverse()};
+  const o=readFx(j,N).out.filter(x=>x.raw[x.raw.length-1].u+H4>Date.now());if(!TOP4.every(n=>o.some(x=>x.n===n)))return;o.forEach(x=>{if(Date.now()-c.at>18e4)x.old=1;x.at=c.at});D=o;fill('csel',D,'');$('stamp').textContent=`Checked ${clock(c.at)}.`;draw();autoPick()}catch{}}
+async function swGet(N){ // load these pairs and put them with the others
+ const key=LS.get('key1'),mk=MK;spend(N.length);let j;
+ try{j=await(await fetch('https://api.twelvedata.com/time_series?'+new URLSearchParams({symbol:N.join(','),interval:'4h',outputsize:1500,timezone:'UTC',apikey:key}))).json()}catch{throw Error('Could not reach the price service. Check your internet and try again.')}
+ if(j.status==='error'){if(j.code===429)spend(8);const e=Error(j.code===401?'That key was not accepted. Fix it in the Guide tab.':j.code===429?'The free limit is used up. Try again in a minute.':'The price service could not answer. Try again later.');e.lim=j.code===429;throw e}
+ if(MK!==mk)return null;const r=readFx(j,N);if(!r.out.length)throw Error('No prices came back. Try again later.');
+ D=mk==='gold'?r.out:PAIRS.map(n=>r.out.find(x=>x.n===n)||D.find(x=>x.n===n)).filter(Boolean);return r}
+let rst=0,again1=0,swt=0;
+function restLoad(){ // the other pairs, for the list and charts. They wait until there is room, so Check now stays quick
+ clearTimeout(rst);if(MK!=='fx'||sty!=='swing'||!D.length||!LS.get('key1'))return;const N=REST4.filter(n=>!swFresh(D.find(x=>x.n===n)));if(!N.length)return;
+ const w=need(N.length+3);if(w>0||busy||document.hidden){rst=setTimeout(restLoad,Math.max(1500,Math.min(w||3000,2e4)));return}
+ busy=1;swGet(N).then(r=>{busy=0;if(!r)return;swSave();fill('csel',D,$('csel').value);list();if(!mode&&!$('p-chart').hidden)chart()}).catch(()=>{busy=0;rst=setTimeout(restLoad,9e4)})}
 async function check(){
- const say=t=>{if($('msg'))$('msg').textContent=t};if(busy)return;if(!NW)loadNews();const key=LS.get('key1');if(!key)return;
- const mk=MK,N=syms().length,wait=Math.ceil(need(N)/1e3);if(wait>0)return say(`Please wait ${wait} seconds. The free plan has a limit.`);
- busy=1;last=Date.now();spend(N);say(mk==='gold'?'Checking gold.':'Checking 8 pairs.');let err='';
- try{let j;try{j=await(await fetch('https://api.twelvedata.com/time_series?'+new URLSearchParams({symbol:syms().join(','),interval:'4h',outputsize:1500,timezone:'UTC',apikey:key}))).json()}catch{throw Error('Could not reach the price service. Check your internet and try again.')}
-  if(j.status==='error')throw Error(j.code===401?'That key was not accepted. Fix it in the Guide tab.':j.code===429?'The free limit is used up. Try again in a few minutes.':'The price service could not answer. Try again later.');
-  if(MK!==mk){busy=0;if(sty==='swing'&&!D.length)check();return}const{out,bad}=readFx(j);
-  if(!out.length)throw Error('No prices came back. Try again later.');
-  D=out;const c=$('csel').value;fill('csel',D,want||c);want='';mode=null;
-  $('stamp').textContent=`Checked ${clock(Date.now())}.${bad.length?' No data for '+bad.join(', ')+'.':''}`;
- }catch(e){err=e.message}
- busy=0;draw();if(!err)rate();if(err&&$('msg'))$('msg').textContent=err;else autoPick(!!pick)
+ clearTimeout(swt);if(busy||sty!=='swing')return;if(!NW)loadNews();if(!LS.get('key1'))return;
+ const say=t=>{if($('msg'))$('msg').textContent=t;if(!D.length&&!$('p-chart').hidden)$('cnote').textContent=t},N=swNames(),w=need(N.length);
+ if(w>0&&agoTxt(D,N))return say(agoTxt(D,N));
+ if(w>0){say(`Checking in ${Math.ceil(w/1e3)} seconds. The free plan allows 8 price checks a minute.`);swt=setTimeout(check,Math.min(w,1000));return}
+ busy=1;last=Date.now();say('Checking.');let err='',lim=0,r=null;
+ try{r=await swGet(N);if(!r){busy=0;if(sty==='swing'&&!D.length)check();return}
+  const c=$('csel').value;fill('csel',D,want||c);want='';mode=null;again1=0;swSave();
+  $('stamp').textContent=`Checked ${clock(Date.now())}.${r.bad.length?' No data for '+r.bad.join(', ')+'.':''}`;
+ }catch(e){err=e.message;lim=e.lim}
+ busy=0;draw();if(!err)rate();if(err&&$('msg'))$('msg').textContent=err;else autoPick(!!pick);
+ if(lim&&!again1){again1=1;swt=setTimeout(check,need(1)+500)}
+ restLoad()
 }
 $('key1').value=LS.get('key1')||'';$('bal2').value=LS.get('bal')||'1000';
 $('key1').onchange=()=>{LS.set('key1',$('key1').value.trim());last=0};$('bal2').onchange=()=>LS.set('bal',balance());$('rsk').value=LS.get('rsk')==='0.5'?'0.5':'0.25';$('rsk').onchange=()=>LS.set('rsk',$('rsk').value);
-$('csel').onchange=()=>{man=1;if(other($('csel').value))return;seq++;clearTimeout(cd);chart()};document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>page(b.dataset.p));
+$('csel').onchange=()=>{man=1;if(D.length&&PAIRS.includes($('csel').value)&&!D.some(x=>x.n===$('csel').value))setTimeout(()=>{if(MK==='fx')check()},0);if(other($('csel').value))return;seq++;clearTimeout(cd);chart()};document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>page(b.dataset.p));
 $('bcopy').onclick=async()=>{const t=JSON.stringify({f:LOG,c:CL,s:FL});try{await navigator.clipboard.writeText(t);$('bmsg').textContent='Copied. Paste it somewhere safe.'}catch{$('btext').hidden=false;$('btext').value=t;$('bmsg').textContent='Copy the text below.'}};
 $('brest').onclick=()=>{const b=$('btext');if(b.hidden||!b.value.trim()){b.hidden=false;b.focus();$('bmsg').textContent='Paste your backup, then tap Restore again.';return}
  try{const j=JSON.parse(b.value),a=Array.isArray(j)?j:j.f,c=Array.isArray(j)?[]:j.c,f=j.s||[];if(!Array.isArray(f)||f.some(t=>!(PAIRS.includes(t.n)||t.n===GOLD)||![t.id,t.d,t.e,t.st,t.tg,t.o,t.by].every(Number.isFinite)||t.r!==undefined&&![t.r,t.c].every(Number.isFinite)))throw 0;if(!Array.isArray(c)||c.some(t=>!COINS.includes(t.n)||![t.id,t.e,t.s,t.tg,t.amt,t.o,t.od].every(Number.isFinite)||t.r!==undefined&&![t.r,t.pl,t.c].every(Number.isFinite)))throw 0;if(!Array.isArray(a)||a.some(t=>!/^[A-Z]{3}\/[A-Z]{3}$/.test(t.n)||![t.id,t.d,t.e,t.st,t.tg,t.o].every(Number.isFinite)||t.r!==undefined&&!Number.isFinite(t.r)))throw 0;const m=new Map([...LOG,...a].map(t=>[t.id,t]));LOG=[...m.values()];save();CL=[...new Map([...CL,...c].map(t=>[t.id,t])).values()];csave();FL=[...new Map([...FL,...f].map(t=>[t.id,t])).values()];fsave();b.value='';b.hidden=true;$('bmsg').textContent='Restored.';draw();fdraw()}catch{$('bmsg').textContent='That is not a valid backup.'}};
@@ -511,13 +536,14 @@ function cscore(){const T=CL.filter(t=>t.r!==undefined&&!t.practice),n=T.length,
 function cdraw(){ccard();copenbox();clist();cscore();if(!$('p-crypto').hidden)cchart()}
 async function cload(force){
  clearTimeout(ctm);ctm=0;const key=LS.get('key1');if(!key||cbusy||$('p-crypto').hidden)return;if(!force&&!cstale())return;
+ if(!CD.length&&!force)try{const c=JSON.parse(LS.get('cxc')||'null');if(c&&Math.floor(c.at/DAY)===Math.floor(Date.now()/DAY)){const o=readCx(c.j).out;if(o.length&&o[0].n==='BTC'){CD=o;cat=c.at;cmsg=`Checked ${clock(cat)}.`;const ask=o.some(cready)||copen().length;if(!ask)return cdraw();CD=[]}}}catch{CD=[]}
  const w=need(8);if(w>0){cmsg=`Loading in ${Math.ceil(w/1e3)} seconds. The free plan allows 8 price checks a minute.`;ctm=setTimeout(()=>cload(1),Math.min(w,1000));if($('cmsg'))$('cmsg').textContent=cmsg;else ccard();return}
  cbusy=1;spend(8);cmsg='Checking 8 coins.';ccard();cmsg='';
  try{let j;try{j=await(await fetch('https://api.twelvedata.com/time_series?'+new URLSearchParams({symbol:COINS.map(c=>c+'/USD').join(','),interval:'1day',outputsize:300,timezone:'UTC',apikey:key}))).json()}catch{throw Error('Could not reach the price service. Check your internet and try again.')}
   if(j.status==='error')throw Error(j.code===401?'That key was not accepted. Fix it in the Guide tab.':j.code===429?'The free limit is used up. Try again in a few minutes.':'The price service could not answer. Try again later.');
   const{out,bad}=readCx(j);
   if(!out.length||out[0].n!=='BTC')throw Error('Bitcoin prices did not load, so nothing can be checked. Try again later.');
-  CD=out;cat=Date.now();cnew=[];
+  CD=out;cat=Date.now();cnew=[];LS.set('cxc',JSON.stringify({at:cat,j}));
   for(const t of copen()){const x=cx(t.n),q=x&&cend(t,x.fin.map(v=>[v.u,v.c]));if(q){t.r=+cR(t,q.c).toFixed(2);t.pl=cPL(t,q.c);t.c=q.d+DAY;cnew.push(t)}}
   if(cnew.length)csave();const c=$('csel2').value,r=CD.find(cready);$('csel2').value=r?r.n:c&&cx(c)?c:'BTC';
   cmsg=`Checked ${clock(cat)}.${bad.length?' No data for '+bad.join(', ')+'.':''}`;
@@ -560,9 +586,9 @@ function fstat(x){if(!x.s.dir)return{t:'Wait'};const W=x.s.dir>0?'Buy':'Sell';
  if(Math.abs(x.now-x.s.close)>x.s.risk*.15)return{t:W+' too late',why:'The price has already moved too far.'};
  const h=hold(x.n);if(h)return{t:W+' on hold',why:(h.load?'':'Big news: ')+h.why,hold:h};return{t:W+' signal',ok:1}}
 const fstale=()=>!FD.length||Date.now()>=Math.max(...FD.map(x=>x.last))+2*Q15;
-const fpick=()=>fstale()||fblock()?null:FD.filter(x=>fin1(x.last)&&fstat(x).ok).sort((a,b)=>b.s.risk/pip(b.n)-a.s.risk/pip(a.n))[0]||null;
-function readFast(j){const out=[],bad=[];if(MK==='gold'&&j.values)j={[GOLD]:j};for(const n of syms()){try{const raw=j[n].values.map(v=>({u:utc(v.datetime),o:+v.open,h:+v.high,l:+v.low,c:+v.close})).reverse(),fin=raw.filter(v=>v.u+Q15<=Date.now());if(fin.length<490||raw.some(v=>!(v.c>0&&v.u)))throw 0;
- out.push({n,raw,now:raw[raw.length-1].c,last:fin[fin.length-1].u,s:fsig(fin.map(v=>[v.o,v.h,v.l,v.c]),FS().sl)})}catch{bad.push(n)}}return{out,bad}}
+const fpick=()=>fstale()||fblock()?null:FD.filter(x=>x.last>=Math.max(...FD.map(q=>q.last))&&fin1(x.last)&&fstat(x).ok).sort((a,b)=>b.s.risk/pip(b.n)-a.s.risk/pip(a.n))[0]||null;
+function readFast(j,N=syms()){const out=[],bad=[];if(j.values)j={[N[0]]:j};for(const n of N){try{const raw=j[n].values.map(v=>({u:utc(v.datetime),o:+v.open,h:+v.high,l:+v.low,c:+v.close})).reverse(),fin=raw.filter(v=>v.u+Q15<=Date.now());if(fin.length<490||raw.some(v=>!(v.c>0&&v.u)))throw 0;
+ out.push({n,raw,at:Date.now(),now:raw[raw.length-1].c,last:fin[fin.length-1].u,s:fsig(fin.map(v=>[v.o,v.h,v.l,v.c]),FS().sl)})}catch{bad.push(n)}}return{out,bad}}
 function fsteps(x,d,practice){
  const n=x.n,risk=practice?Math.max(x.s.risk,fmin(n)*pip(n)):x.s.risk,e=practice?x.now:x.s.close,st=e-d*risk,tg=e+d*risk,r=fusd(n.slice(4)),one=r?unit(n)*risk*r:null,lots=practice||!one?.01:Math.max(.01,Math.floor(balance()*riskPct()/one+1e-6)/100),loss=one?lots*100*one:null,by=practice?Date.now()+FS().hold:x.last+Q15+FS().hold;
  const L=[['Open this pair',n.replace('/',''),1],['Set the chart to','M15 (15 minutes)',0],['Volume (top row)',lots.toFixed(2),1],['Left box, stop (SL)',fx(n,st),1],['Right box, target (TP)',fx(n,tg),1],['Press this button',(d>0?'BUY':'SELL')+' BY MARKET',0],['Close it yourself by',tm(by),0]];
@@ -601,7 +627,7 @@ async function floadTf(){clearTimeout(fcd);const n=$('fsel').value,t=ftf,id=++fs
  const w=need(1);if(w>0){$('fnote').textContent=`Loading ${t} in ${Math.ceil(w/1e3)} seconds. The free plan allows 8 price checks a minute.`;fcd=setTimeout(floadTf,Math.min(w,1000));return}
  spend(1);let err='';try{const j=await(await fetch('https://api.twelvedata.com/time_series?'+new URLSearchParams({symbol:n,interval:FTF[t][0],outputsize:80,timezone:'UTC',apikey:key}))).json();if(j.status==='error'||!Array.isArray(j.values))throw 0;const k=j.values.map(v=>[+v.open,+v.high,+v.low,+v.close,utc(v.datetime)]).reverse().filter(v=>!shut(v[4],FTF[t][1]));if(k.length<5||k.some(v=>!(v[3]>0&&v[4])))throw 0;CC[n+t]={k,at:Date.now()}}catch{err='Could not load this timeframe. Try again in a minute.'}
  if(id!==fseq)return;fchart(1);if(err)$('fnote').textContent=err}
-function fchart(noload){const x=fxd($('fsel').value),v=$('fsvg');$('fbox').style.display=x||LS.get('key1')?'':'none';if(!x){$('fct').textContent='Chart';$('fnote').textContent=FD.length?`No prices came back for ${$('fsel').value}. Try again later.`:'The chart appears here after the first check.';v.innerHTML=''}
+function fchart(noload){const x=fxd($('fsel').value),v=$('fsvg');$('fbox').style.display=x||LS.get('key1')?'':'none';if(!x){$('fct').textContent='Chart';$('fnote').textContent=FD.length?`Loading ${$('fsel').value}. If nothing shows, tap Check now.`:'The chart appears here after the first check.';v.innerHTML=''}
  $('ftfs').querySelectorAll('button').forEach(b=>{b.hidden=!(FTS[sty]||FTS.day).includes(b.dataset.t);b.setAttribute('aria-pressed',b.dataset.t===ftf)});if(!x)return;$('fct').textContent=x.n+' '+ftf;const W=v.clientWidth,H=v.clientHeight,F=H-24,main=ftf==='M15',cc=FTF[ftf][2]?{k:fagg(x.raw,FTF[ftf][1])}:CC[x.n+ftf];if(!W)return;v.setAttribute('viewBox',`0 0 ${W} ${H}`);if(!main&&!cc){v.innerHTML='';if(noload!==1)floadTf();return}
  const n=W<560?45:90,k=(main?x.raw.map(c=>[c.o,c.h,c.l,c.c,c.u]):cc.k).slice(-n),t=FL.find(q=>q.r===undefined&&q.n===x.n),sg=!t&&fpick()===x,G='#1fa67a',R='#e5484d',hi=Math.max(...k.map(c=>c[1])),lo=Math.min(...k.map(c=>c[2])),d=x.s.dir;
  let ls=t?[[t.d>0?'Bought':'Sold',t.e,'#6b6b6b'],['Stop',t.st,'#c22f39'],['Target',t.tg,'#178a64']]:sg?[[d>0?'Buy':'Sell',x.s.close,'#6b6b6b'],['Stop',x.s.close-d*x.s.risk,'#c22f39'],['Target',x.s.close+d*x.s.risk,'#178a64']]:[['24h high',x.s.nhi,'#178a64'],['24h low',x.s.nlo,'#c22f39'],['Now',x.now,'#6b6b6b']];
@@ -616,28 +642,31 @@ function fscore(){const me=sty==='scalp'?'scalp':'day',mine=FL.filter(t=>fst(t)=
  $('fscore').innerHTML=`<div class="row" style="gap:22px;margin-bottom:12px;flex-wrap:nowrap"><div><div class="big">${n}</div>of 50 trades</div><div><div class="big">${n?Math.round(100*T.filter(t=>t.r>0).length/n)+'%':'-'}</div>won</div><div><div class="big">${n?(a>0?'+':'')+a.toFixed(2)+'R':'-'}</div>average</div></div><p>${n<50?'Each style has its own score. In past prices, this rule '+fpast()+'.':a<=0?'This style is not making money for you. Do not use real money.':'Good so far, but 50 trades can still be luck. In past prices, this rule '+fpast()+'.'}</p>`;
  const A=mine.filter(t=>t.r!==undefined).sort((p,q)=>q.c-p.c);$('fhist').innerHTML=A.length?`<table><tr><th>Closed</th><th>Trade</th><th>Result</th></tr>${A.slice(0,60).map(t=>`<tr><td>${new Date(t.c).toLocaleString([],{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})}</td><td>${t.d>0?'Buy':'Sell'} ${esc(t.n)}${t.practice?' (practice)':''}</td><td>${t.r>0?'+':''}${t.r}R</td></tr>`).join('')}</table>`:''}
 function fdraw(){fcard();fopenbox();flist();fscore();if(!$('p-fast').hidden)fchart()}
-async function fcheck(){
+const fFresh=x=>x&&(x.last+2*Q15>Date.now()||Date.now()-x.at<18e4); // has the newest 15-minute candle, or was just asked for it
+let again2=0;
+async function fcheck(){ // loads as many pairs as the free limit allows right now, and the rest after that
  clearTimeout(ftm);ftm=0;const key=LS.get('key1');if(!key||fbusy||$('p-fast').hidden)return;if(!NW&&nbad)loadNews();
- const mk=MK,N=syms().length,w=need(N);if(w>0){fmsg=`Loading in ${Math.ceil(w/1e3)} seconds. The free plan allows 8 price checks a minute.`;ftm=setTimeout(fcheck,Math.min(w,1000));if($('fmsg'))$('fmsg').textContent=fmsg;else if(!fmode)fcard();return}
- fbusy=1;fat=Date.now();spend(N);fmsg=mk==='gold'?'Checking gold.':'Checking 8 pairs.';if($('fmsg'))$('fmsg').textContent=fmsg;fmsg='';
- try{let j;try{j=await(await fetch('https://api.twelvedata.com/time_series?'+new URLSearchParams({symbol:syms().join(','),interval:'15min',outputsize:640,timezone:'UTC',apikey:key}))).json()}catch{throw Error('Could not reach the price service. Check your internet and try again.')}
-  if(j.status==='error')throw Error(j.code===401?'That key was not accepted. Fix it in the Guide tab.':j.code===429?'The free limit is used up. Try again in a few minutes.':'The price service could not answer. Try again later.');
-  if(MK!==mk){fbusy=0;fcheck();return}const{out,bad}=readFast(j);if(!out.length)throw Error('No prices came back. Try again later.');
-  FD=out;const c=$('fsel').value,x=fpick();fill('fsel',FD,want||(x?x.n:c&&fxd(c)?c:'GBP/JPY'));want='';fmsg=`Checked ${tm(fat)}.${bad.length?' No data for '+bad.join(', ')+'.':''}`}
+ const mk=MK,sel=want||$('fsel').value,todo=syms().filter(n=>!fFresh(fxd(n))).sort((a,b)=>(b===sel)-(a===sel)),x0=fpick();
+ let N=todo.length?todo:[...new Set([sel,...(x0?[x0.n]:[])])].filter(n=>syms().includes(n));if(!N.length)N=syms().slice(0,1);
+ const w=need(1);if(w>0&&!todo.length&&agoTxt(FD,N)){fmsg=agoTxt(FD,N);if($('fmsg'))$('fmsg').textContent=fmsg;return}
+ if(w>0){const d=FD.filter(fFresh).length;fmsg=`${d?`Checked ${d} of ${syms().length} pairs. The rest`:'Loading'} in ${Math.ceil(w/1e3)} seconds. The free plan allows 8 price checks a minute.`;ftm=setTimeout(fcheck,Math.min(w,1000));if($('fmsg'))$('fmsg').textContent=fmsg;else if(!fmode)fcard();return}
+ N=N.slice(0,left());fbusy=1;fat=Date.now();spend(N.length);fmsg='Checking.';if($('fmsg'))$('fmsg').textContent=fmsg;fmsg='';let more=0;
+ try{let j;try{j=await(await fetch('https://api.twelvedata.com/time_series?'+new URLSearchParams({symbol:N.join(','),interval:'15min',outputsize:640,timezone:'UTC',apikey:key}))).json()}catch{throw Error('Could not reach the price service. Check your internet and try again.')}
+  if(j.status==='error'){if(j.code===429){spend(8);if(!again2){again2=1;more=1}}throw Error(j.code===401?'That key was not accepted. Fix it in the Guide tab.':j.code===429?'The free limit is used up. Try again in a minute.':'The price service could not answer. Try again later.')}
+  if(MK!==mk){fbusy=0;fcheck();return}const{out,bad}=readFast(j,N);if(!out.length)throw Error('No prices came back. Try again later.');again2=0;
+  FD=mk==='gold'?out:PAIRS.map(n=>out.find(x=>x.n===n)||fxd(n)).filter(Boolean);more=todo.length>N.length;const c=$('fsel').value,x=fpick();fill('fsel',FD,want||(x?x.n:c&&fxd(c)?c:'GBP/JPY'));want='';fmsg=`Checked ${tm(fat)}.${bad.length?' No data for '+bad.join(', ')+'.':''}`}
  catch(e){fmsg=e.message}
+ if(more)ftm=setTimeout(fcheck,300);
  fbusy=0;if(fmode||[...$('fopen').querySelectorAll('[id^=fe]')].some(e=>!e.hidden)){flist();fchart();if($('fmsg'))$('fmsg').textContent=fmsg}else fdraw()}
-let swt=0;function swload(){ // Swing prices: wait for the free limit, and say so
- clearTimeout(swt);if(sty!=='swing'||D.length||busy)return;const w=need(syms().length);if(w<=0)return void check();
- const t=`Loading in ${Math.ceil(w/1e3)} seconds. The free plan allows 8 price checks a minute.`;if($('msg'))$('msg').textContent=t;if(!$('p-chart').hidden)$('cnote').textContent=t;swt=setTimeout(swload,Math.min(w,1000))}
 function setSty(s){const n=$(sty==='swing'?'csel':'fsel').value;if(s!==sty){tf='H4';ftf='M15';seq++;fseq++;clearTimeout(cd);clearTimeout(fcd)}if(n)$('csel').value=$('fsel').value=n;
- sty=s;LS.set('style',s);fmode=null;fset();page('trade');if(!LS.get('key1'))return;if(s!=='swing'){if(fstale())fcheck();else{const x=fpick();if(x)$('fsel').value=x.n;fchart()}}else if(!D.length)swload();else autoPick(!!pick)}
+ sty=s;LS.set('style',s);fmode=null;fset();page('trade');if(!LS.get('key1'))return;if(s!=='swing'){if(fstale())fcheck();else{const x=fpick();if(x)$('fsel').value=x.n;fchart()}}else if(!D.length)check();else{autoPick(!!pick);restLoad()}}
 const DS={fx:[[],[]],gold:[[],[]]};
 function setMk(m){DS[MK]=[D,FD];MK=m;LS.set('mk',m);[D,FD]=DS[m];mode=fmode=pick=null;seq++;fseq++;fsaid='';
  fill('csel',D,want);fill('fsel',FD,want);if(sty==='swing'?D.length:FD.length)want='';fmsg='';$('stamp').textContent='';setSty(sty)}
 fill('csel',D,'');fill('fsel',FD,'');
 $('sty').onchange=()=>setSty($('sty').value);
 $('ftfs').innerHTML=Object.keys(FTF).map(t=>`<button data-t="${t}">${t}</button>`).join('');$('ftfs').querySelectorAll('button').forEach(b=>b.onclick=()=>{ftf=b.dataset.t;fseq++;clearTimeout(fcd);fchart()});
-$('fsel').onchange=()=>{if(other($('fsel').value))return;fseq++;clearTimeout(fcd);fchart()};const ro3=new ResizeObserver(()=>{if(!$('p-fast').hidden)fchart()});ro3.observe($('fsvg'));
+$('fsel').onchange=()=>{if(other($('fsel').value))return;if(FD.length&&!fxd($('fsel').value)&&!ftm)fcheck();fseq++;clearTimeout(fcd);fchart()};const ro3=new ResizeObserver(()=>{if(!$('p-fast').hidden)fchart()});ro3.observe($('fsvg'));
 setInterval(()=>{if(document.hidden||$('p-fast').hidden)return;$('fopen').querySelectorAll('[data-t]').forEach(p=>{const t=FL.find(q=>q.id==p.dataset.t);if(t)p.textContent=ftime(t)});
  if(!FD.length||fmode||fbusy||ftm)return;const live=FL.some(t=>t.r===undefined)||fin1(Date.now()-Q15);if(live&&Date.now()>Math.max(...FD.map(x=>x.last))+2*Q15+15e3&&Date.now()-fat>18e4)fcheck();else{const k=(fpick()||{n:''}).n+(fblock()||{t:''}).t;if(fcard.k!==undefined&&fcard.k!==k){fcard();flist()}fcard.k=k}},2e4);
 // ---------- Scorecard: replays every signal on one pair, for all three styles. New signals are added each time it updates ----------
@@ -814,7 +843,7 @@ newest();$('ver').textContent='Site version: '+day(Date.parse(document.lastModif
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)newest()});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&Date.now()-born>216e5&&!mode&&!fmode&&!/INPUT|TEXTAREA/.test(document.activeElement.tagName))location.reload()}); // an app can stay open for days
 addEventListener('hashchange',()=>{const h=location.hash;if(h==='#crypto')page('crypto');else if(h==='#scorecard')page('score');else if(h==='#app')page('guide');else if(h==='#swing'){sty='swing';setMk('fx')}});
-const toC=/^#(crypto|scorecard)$/.test(location.hash);page(toC?location.hash==='#crypto'?'crypto':'score':location.hash==='#app'?'guide':'trade');loadNews();setInterval(loadNews,18e5);if(LS.get('key1')&&!toC&&location.hash!=='#app'){if(sty!=='swing')fcheck();else check()}alerts();
+const toC=/^#(crypto|scorecard)$/.test(location.hash);page(toC?location.hash==='#crypto'?'crypto':'score':location.hash==='#app'?'guide':'trade');loadNews();setInterval(loadNews,18e5);if(LS.get('key1')&&!toC&&location.hash!=='#app'){if(sty!=='swing')fcheck();else{swCache();check()}}alerts();
 let lk='';setInterval(()=>{if(!D.length||mode||document.hidden)return;const k=blocks()+D.map(x=>status(x).t).join();if(lk&&k!==lk){card();list()}lk=k},3e4);
 setInterval(()=>{if(document.hidden||busy||!D.length||mode||sty!=='swing')return;if(Date.now()>nextCheckRaw()+12e4&&Date.now()-last>9e5&&!/closed/.test(blocks()))check()},3e4);
 }</script></body></html>
