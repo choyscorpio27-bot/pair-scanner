@@ -305,7 +305,7 @@ function card(){
  const bind=()=>{$('chk').onclick=check};
  if(!D.length){I.innerHTML='<h1>'+(busy?'Checking':'Ready')+'</h1><p class="sub">Tap Check now to see if there is a trade.</p>'+again;bind();return}
  if(mode){const x=D.find(z=>z.n===mode.n),W=mode.d>0?'BUY':'SELL',q=steps(x,mode.d,1);
-  I.innerHTML=`<h1>Practice ${W}</h1><p class="sub">${esc(x.n)}. For learning the MT5 buttons only. This is not a signal and does not count in your test.</p>${WHENP}${q.html}<div class="row"><button class="white" id="placed">I placed this trade</button><button id="back">Back</button></div>`;
+  I.innerHTML=`<h1>Practice ${W}</h1><p class="sub">${esc(x.n)}. For learning the MT5 buttons only. This is not a signal and does not count in your test.</p>${WHENP(x.n,q,.25)}${q.html}<div class="row"><button class="white" id="placed">I placed this trade</button><button id="back">Back</button></div>`;
   wire(I,x,mode.d,q,1);$('back').onclick=()=>{mode=null;card()};return}
  const stale=Date.now()>nextCheckRaw(),bl=blocks(),ok=D.filter(x=>status(x).ok).sort((a,b)=>fits(b)-fits(a)||(b.g===1)-(a.g===1)||past(b)-past(a));
  pick=!bl&&!stale&&ok[0]||null;
@@ -326,7 +326,7 @@ function goldNote(L){const x=MK==='gold'&&L[0],b=balance();if(!x||x.s.risk<=b*.0
 const till=t=>new Date(t).toDateString()===new Date().toDateString()?new Date(t).toLocaleTimeString([],{hour:'numeric',minute:'2-digit'}):clock(t);
 const whenEnd=(end,no)=>{for(let t=Math.ceil((Date.now()+1)/3e5)*3e5;t<end;t+=3e5)if(no(t))return t;return end}; // the signal ends early if a pause or big news starts first
 const whenIn=(end,lo,hi)=>`<p class="note"><b>When to enter: now, until ${till(end)}.</b> Only if the price in MT5 is between <b>${lo}</b> and <b>${hi}</b>. If the time has passed or the price is outside, skip this trade.</p>`;
-const WHENP='<p class="note"><b>When to enter: any time, because this is practice.</b> A real signal shows the last time to enter and the price range here.</p>';
+const WHENP=(n,q,k)=>{const r=Math.abs(q.e-q.st)*k;return`<p class="note"><b>When to enter: now.</b> Only if the price in MT5 is between <b>${fx(n,q.e-r)}</b> and <b>${fx(n,q.e+r)}</b>. This is practice. A real signal also shows the last time to enter.</p>`};
 const WHENW=tf=>`<p class="note"><b>When to enter: not now.</b> Wait until this page says BUY or SELL. The stop (SL) and target (TP) will show here with Copy buttons.<br><b>Chart to use: ${tf}.</b></p>`;
 const cpBtns=t=>`<div class="row" style="margin:8px 0"><button data-cp="${fx(t.n,t.st)}">Copy stop ${fx(t.n,t.st)}</button><button data-cp="${fx(t.n,t.tg)}">Copy target ${fx(t.n,t.tg)}</button></div>`; // for trades already open
 document.addEventListener('click',async e=>{const b=e.target.closest&&e.target.closest('[data-cp]');if(!b||b.dataset.w)return;const o=b.textContent;b.dataset.w=1;try{await navigator.clipboard.writeText(b.dataset.cp);b.textContent='Copied'}catch{b.textContent='Type '+b.dataset.cp}setTimeout(()=>{b.textContent=o;delete b.dataset.w},1800)});
@@ -529,7 +529,7 @@ function fcard(){
   $('fkgo').onclick=()=>{const v=$('fk0').value.trim();if(v){LS.set('key1',v);$('key1').value=v;fdraw();fcheck()}};return}
  const again=w=>`<div class="row"><button class="${w}" id="fchk">Check now</button><span id="fmsg" role="status"></span></div>`,bind=()=>{$('fchk').onclick=()=>fcheck();$('fmsg').textContent=fmsg};
  if(!FD.length){I.innerHTML=`<h1>${fbusy||ftm?'Loading':'Ready'}</h1><p class="sub">${MK==='gold'?'Checking gold.':'Checking 8 pairs.'}</p>${again('white')}`;bind();return}
- if(fmode){const x=fxd(fmode.n),q=fsteps(x,fmode.d,1);I.innerHTML=`<h1>Practice ${fmode.d>0?'BUY':'SELL'}</h1><p class="sub">${esc(x.n)}. For learning the steps only. This is not a signal and does not count in your score.</p>${WHENP}${q.html}<div class="row"><button class="white" id="fplaced">I placed this trade</button><button id="fback">Back</button></div>`;fwire(I,x,fmode.d,q,1);$('fback').onclick=()=>{fmode=null;fcard()};return}
+ if(fmode){const x=fxd(fmode.n),q=fsteps(x,fmode.d,1);I.innerHTML=`<h1>Practice ${fmode.d>0?'BUY':'SELL'}</h1><p class="sub">${esc(x.n)}. For learning the steps only. This is not a signal and does not count in your score.</p>${WHENP(x.n,q,.15)}${q.html}<div class="row"><button class="white" id="fplaced">I placed this trade</button><button id="fback">Back</button></div>`;fwire(I,x,fmode.d,q,1);$('fback').onclick=()=>{fmode=null;fcard()};return}
  const x=fpick();
  if(x){const d=x.s.dir,W=d>0?'BUY':'SELL',q=fsteps(x,d);C.style.setProperty('--k',d>0?'var(--buy)':'var(--sell)');document.title=`${W} ${x.n}`;
   I.innerHTML=`<h1>${W} ${esc(x.n)}</h1><p class="sub">${FS().name} signal, demo only. The price broke ${d>0?'above its highest':'below its lowest'} point of the last 24 hours, in the same direction as the past week.</p>${whenIn(whenEnd(x.last+2*Q15,t=>fblock(t)||hold(x.n,t)),fx(x.n,x.s.close-x.s.risk*.15),fx(x.n,x.s.close+x.s.risk*.15))}<p>${toneLine(x.n,d)}</p>${q.html}${safe(q.loss)}<div class="row"><button class="white" id="fplaced">I placed this trade</button><button id="fchk">Check again</button><span id="fmsg" role="status"></span></div><p style="margin:14px 0 0;font-size:15px">In 9 years of past ${MK==='gold'?'gold ':''}prices, this rule ${fpast()}. Use it to practise, not to make money.</p>`;
