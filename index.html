@@ -16,8 +16,8 @@ button,input,select,textarea{font:inherit;color:inherit;background:transparent;b
 button{cursor:pointer;font-weight:600}button:disabled{opacity:.5}input,textarea{width:100%}.solid{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 :focus-visible{outline:3px solid #3d7be0;outline-offset:2px}[hidden]{display:none!important}
 .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.soft{color:var(--soft);font-size:15px}
-nav{position:fixed;inset:auto 0 0;background:var(--bg);border-top:1px solid var(--line);display:grid;grid-template-columns:1fr 1fr 1.4fr 1fr 1fr;padding-bottom:env(safe-area-inset-bottom)}
-nav button{border:0;border-radius:0;min-height:62px;padding:4px 0;font-size:15px;border-top:4px solid transparent}nav [aria-current=true]{border-top-color:var(--ink)}
+#cvbar{position:fixed;inset:auto 0 calc(66px + env(safe-area-inset-bottom));background:#f3c53d;color:#141211;z-index:2}#cvbar .in{padding:8px 16px}#cvbar .row{gap:6px;margin-top:4px;flex-wrap:nowrap}#cvbar button{min-height:44px;padding:4px 10px;font-size:14px;flex:1 1 auto}#cvst{margin-left:8px;font-size:15px}body.cvt{padding-bottom:180px}#pay{width:min(440px,calc(100vw - 24px));max-height:calc(100dvh - 24px);border:0;border-radius:12px;padding:20px;background:var(--bg);color:var(--ink)}#pay::backdrop{background:#000b}.pack{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;align-items:baseline;width:100%;text-align:left;margin:0 0 10px;padding:13px 14px;border:1.5px solid var(--line)}.pack[aria-pressed=true]{border:3px solid var(--buy);padding:11.5px 12.5px}.pack .p{font:800 30px/1 "Sofia Sans Condensed",sans-serif}.pack span{font-weight:400;font-size:15px;color:var(--soft)}nav{position:fixed;inset:auto 0 0;background:var(--bg);border-top:1px solid var(--line);display:flex;padding-bottom:env(safe-area-inset-bottom)}
+nav button{flex:1 1 auto;border:0;border-radius:0;min-height:62px;padding:4px 3px;font-size:15px;border-top:4px solid transparent}nav [aria-current=true]{border-top-color:var(--ink)}
 table{width:100%;border-collapse:collapse;font-size:15px}td,th{text-align:left;padding:8px 8px 8px 0;border-top:1px solid var(--line);vertical-align:top}th{border:0;color:var(--soft)}
 #card,#ccard,#fcard,#scard{background:var(--k,var(--wait));color:#fff}#card h1,#ccard h1,#fcard h1,#sver h1{font-size:clamp(50px,15vw,84px)}#card .sub,#ccard .sub,#fcard .sub,#sver .sub{font-size:19px;margin:6px 0 14px}
 #card .white,#ccard .white,#fcard .white,#sver .white{background:#fff;color:#141211;border-color:#fff}
@@ -60,6 +60,11 @@ table{width:100%;border-collapse:collapse;font-size:15px}td,th{text-align:left;p
 
 <section id="p-news" hidden><div class="in"><h2>News check</h2><div id="nbox"></div></div></section>
 
+<section id="p-price" hidden><div class="in"><h2>Pricing</h2><p>Your first <b>3 strong signals are free</b>. After that, buy a pack. One payment, no monthly bill.</p><div id="plist"></div><p id="pleft" class="tr" style="margin-top:12px"></p>
+<h3>What uses 1 signal?</h3><p>Only a signal rated <b>strong</b>, and only when you tap to open it. Pairs that move together at the same time count as one signal. Signals that are not strong are free to see, and the app tells you to skip them. Unused signals do not expire.</p>
+<h3>How many will I get?</h3><p>About <b>8 strong signals a month</b> in our tests, over 3 years of prices. It changes a lot: some months had none, and one had 20.</p>
+<h3>How we compare</h3><table><tr><th></th><th>FX Pair Scanner</th><th>Other services</th></tr><tr><td>Price</td><td><b>$5 to $29, once</b></td><td>About $39 to $97 a month</td></tr><tr><td>For 1 signal</td><td><b>$0.29 to $0.50</b></td><td>About $1 to $20 when sold one by one</td></tr><tr><td>Monthly bill</td><td><b>None</b></td><td>Usually yes</td></tr><tr><td>Number of signals</td><td>About 8 a month</td><td>Often several a day</td></tr></table><p class="soft" style="margin-top:8px">Prices of others come from review sites, checked December 26, 2026. They can change.</p>
+<h3>Please read this first</h3><p>This is a practice tool for <b>demo accounts</b>. In past tests, strong signals won about 36 of 100 on these pairs. Wins are about twice as big as losses, so that came out only slightly ahead. It could be luck. We do not promise profit, and this is not financial advice.</p></div></section>
 <section id="p-guide" hidden><div class="in"><div id="app"><h2>Get the app</h2>
 <div id="appyes" hidden><p>Put this site on your phone with its own icon and full screen. It is free.</p><button class="solid" id="appgo">Install app</button></div>
 <div id="appno"><p>Put this site on your phone with its own icon and full screen. It is free.</p><ul style="padding-left:22px"><li><b>Android:</b> open this page in Chrome, tap the three dots, then <b>Add to Home screen</b>, then <b>Install</b>.</li><li><b>iPhone:</b> open this page in Safari, tap the Share button, then <b>Add to Home Screen</b>.</li></ul></div>
@@ -69,13 +74,15 @@ table{width:100%;border-collapse:collapse;font-size:15px}td,th{text-align:left;p
 <label for="bal2">MT5 demo balance in dollars</label><input id="bal2" inputmode="numeric" value="1000"><p class="soft">Update it as your balance changes.</p>
 <label for="rsk">Risk on each forex or gold trade</label><select id="rsk" style="width:100%"><option value="0.25">Careful: 0.25% of the balance</option><option value="0.5">Normal: 0.5% of the balance</option></select><p class="soft">Careful halves every win and every loss. The smallest size in MT5 can risk a bit more than this, but never more than 1%.</p>
 
-<h2 style="margin-top:30px">Email alerts</h2>
+<div id="ownbox"><h2 style="margin-top:30px">Client view</h2><p>See the app the way a client will see it. Choose the tabs they get, then test the free signals and the payment message.</p><div id="ctl"></div><button class="solid" id="cvgo" style="margin-top:6px">Open client view</button><p class="soft" style="margin-top:10px">Your trades and settings are not touched. The tabs you tick here change only your own test.</p></div>
+<div id="mailbox"><h2 style="margin-top:30px">Email alerts</h2>
 <p id="alst" role="status">Checking status.</p>
 <p>GitHub can check prices for you, even when this site is closed, and email you when there is a trade. It uses the same rules as this site. Set it up once:</p>
 <ol style="padding-left:22px"><li>Open <a href="https://github.com/choyscorpio27-bot/pair-scanner/settings/secrets/actions/new" style="color:inherit">this GitHub page</a> and sign in.</li><li>In <b>Name</b>, type <b>TWELVE_DATA_KEY</b></li><li>In <b>Secret</b>, paste your Twelve Data key.</li><li>Tap <b>Add secret</b>.</li></ol>
 <p>GitHub keeps the key hidden. You then get an email that says your alerts are working.</p>
 <ul style="padding-left:22px"><li>Forex alerts are for Swing trader only. They are checked after each 4-hour candle, and crypto after 8 AM Manila time. GitHub can run late, sometimes by hours, or skip a check.</li><li>Always open the site before you trade. It knows your open trades and has the latest price. If it says WAIT, do not trade.</li><li>Real alerts come from <b>github-actions</b>. Ignore any other message that says it is from this site.</li><li>GitHub pauses the checks if this site has no updates for 60 days.</li></ul>
 
+</div>
 <h2 style="margin-top:30px" id="candles">7 candle patterns</h2>
 <p>These help you read a chart. <b>They are for learning, not signals.</b> We tested each one the way the lesson teaches it, on prices from 2012 to 2026, 8 pairs and gold. On the 4-hour chart, all 7 lost money after fees. The site's BUY and SELL do not use them.</p>
 <p><b>How to read one candle:</b> the thick part is the body, from the open to the close. The thin lines are wicks, the highest and lowest price. Green means buyers won. Red means sellers won.</p>
@@ -160,12 +167,23 @@ table{width:100%;border-collapse:collapse;font-size:15px}td,th{text-align:left;p
 <ul style="padding-left:22px"><li>Use only apps on the Bangko Sentral list, such as PDAX or Maya, and check the list and the news first. The SEC has warned against Binance, Bybit, OKX and others.</li><li>Never send crypto to someone who promises profit, and never share your recovery phrase.</li><li>Use only money you can afford to lose completely.</li></ul>
 <p class="soft">Tested on daily closing prices from Coin Metrics, with 0.5% cost to buy and 0.5% to sell. More than 60 rules and settings were tried, so some of the result may be luck. The live prices come from Twelve Data and can differ a little. Past results do not predict the future.</p><p class="soft" id="ver"></p></div></section>
 </main>
-<nav aria-label="Pages"><button data-p="trade">Forex</button><button data-p="crypto">Crypto</button><button data-p="score">Scorecard</button><button data-p="news">News</button><button data-p="guide">Guide</button></nav>
+<nav aria-label="Pages"><button data-p="trade">Forex</button><button data-p="crypto">Crypto</button><button data-p="score">Scorecard</button><button data-p="news">News</button><button data-p="price">Pricing</button><button data-p="guide">Guide</button></nav>
+<div id="cvbar" hidden><div class="in"><b>Client view test</b><span id="cvst"></span><div class="row"><button id="cvsend">Send a test signal</button><button id="cvreset">Start over</button><button id="cvexit">Leave test</button></div></div></div>
+<dialog id="pay" aria-labelledby="payh"></dialog>
 <script>{
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
 const LS={get:k=>{try{return localStorage.getItem('pls-'+k)}catch{return null}},set:(k,v)=>{try{localStorage.setItem('pls-'+k,v)}catch{}}};
+// ---------- Client view: chosen tabs, 3 free strong signals, then a pack. ?view=client opens it. This runs in the browser only, so it is a test, not a real lock ----------
+const FREE=3,SHOP={open:false,packs:[{n:10,p:5,w:''},{n:30,p:12,w:''},{n:100,p:29,w:''}]}; // w: the Wise link for that pack
+const CTABS=['score','guide']; // tabs clients see besides Forex and Pricing
+const CVT=LS.get('cvt')==='1',CLINK=/[?&]view=client/.test(location.search);if(CLINK&&!LS.get('key1')&&!LS.get('log'))LS.set('cv','1'); // a client's own phone stays in client view
+const CV=CVT||CLINK||LS.get('cv')==='1';
+const ctabs=()=>{if(!CVT)return CTABS;try{const a=JSON.parse(LS.get('ctabs'));if(Array.isArray(a))return a}catch{}return CTABS},CTAB=p=>p==='trade'||p==='price'||ctabs().includes(p);
+const CRK=CVT?'crt':'cr';let CR={paid:0,used:[],pop:[]};try{const c=JSON.parse(LS.get(CRK)||'null');if(c&&Array.isArray(c.used)&&Array.isArray(c.pop)&&c.paid>=0)CR=c}catch{}
+const crSave=()=>LS.set(CRK,JSON.stringify(CR)),crLeft=()=>Math.max(0,FREE+CR.paid-CR.used.length),sigKey=x=>x.n+x.next+x.s.dir;let tsig=null,tn=0,psel=1;
+const leftTxt=()=>{const l=crLeft();return!l?'No signals left':`${l} ${CR.paid?'':'free '}signal${l>1?'s':''} left`};
 const PAIRS=['EUR/USD','GBP/USD','USD/JPY','AUD/USD','USD/CAD','USD/CHF','EUR/JPY','GBP/JPY'],H4=144e5,GOLD='XAU/USD';
-const OPENT=(()=>{try{return JSON.parse(LS.get('flog')||'[]').find(t=>t.r===undefined&&!t.practice)||null}catch{return null}})(); // a real short trade that still needs watching
+const OPENT=typeof CV!=='undefined'&&CV?null:(()=>{try{return JSON.parse(LS.get('flog')||'[]').find(t=>t.r===undefined&&!t.practice)||null}catch{return null}})(); // a real short trade that still needs watching
 let MK=OPENT&&OPENT.n===GOLD?'gold':'fx';const syms=()=>MK==='gold'?[GOLD]:PAIRS,inMk=t=>(t.n===GOLD)===(MK==='gold'),unit=n=>n===GOLD?1:1e3; // unit: how much 0.01 lot moves in the second currency per 1.00 of price
 let D=[],last=0,busy=0,pick=null,LOG=[],timer=0;
 try{LOG=JSON.parse(LS.get('log')||'[]');if(!Array.isArray(LOG))LOG=[]}catch{}
@@ -332,7 +350,8 @@ async function loadTf(){
  if(id!==seq)return;chart(1);if(err)$('cnote').textContent=err;
 }
 const GS={1:[38,.081],0:[33,-.080]}; // the past test, 2016 to 2026, 7,582 signals: won of 100, average R after fees
-const gbox=g=>`<p class="note">${g===undefined?'<b>Strength: checking.</b> This can take up to a minute.':g===null?'<b>Strength: not known.</b> There were not enough prices to rate this signal.':g?`<b>Strength: STRONG.</b> In the past test, strong signals won ${GS[1][0]} of 100 and made a small profit.`:`<b>Strength: NOT STRONG.</b> In the past test, signals like this won ${GS[0][0]} of 100 and lost money. It is better to skip it.`}</p>`;
+const GP={1:36,0:34}; // won of 100 on the 4 pairs that can give a signal, 3,441 signals
+const gbox=g=>`<p class="note">${g===undefined?'<b>Strength: checking.</b> This can take up to a minute.':g===null?'<b>Strength: not known.</b> There were not enough prices to rate this signal.':g?`<b>Strength: STRONG.</b> In the past test, strong signals won ${GP[1]} of 100 on these pairs. Wins are about twice as big as losses, so that came out slightly ahead.`:`<b>Strength: NOT STRONG.</b> In the past test, signals like this won ${GP[0]} of 100 on these pairs and lost a little. It is better to skip it.`}</p>`;
 const GR={};let gtm=0;async function rate(){ // each signal needs one more price check to be rated
  clearTimeout(gtm);if(sty!=='swing'||$('p-trade').hidden||!LS.get('key1')||blocks())return;for(const x of D)if(x.g===undefined&&(x.n+x.next+x.s.dir)in GR)x.g=GR[x.n+x.next+x.s.dir];
  const x=D.find(x=>x.g===undefined&&status(x).ok);if(!x){if(!mode){card();autoPick()}return}const w=need(1);if(w>0||busy){gtm=setTimeout(rate,Math.min(w||1000,3000));return}
@@ -342,11 +361,26 @@ const GR={};let gtm=0;async function rate(){ // each signal needs one more price
 let man=0; // 1 after she picks a pair herself
 const toGo=x=>Math.min(x.s.nhi-x.now,x.now-x.s.nlo)/x.s.risk;
 function best(){if(MK==='gold')return null;if(pick)return pick;const P=D.filter(x=>past(x)>0&&!x.s.dir&&!allOpen().some(t=>t.n===x.n));return P.sort((a,b)=>toGo(a)-toGo(b))[0]||null}
-function bline(){const b=sty==='swing'?best():null,o=$('bline');for(const q of $('csel').options)q.textContent=(b&&b.g!==0&&b.n===q.value?'★ ':'')+q.value+(q.value===GOLD?' gold':'');
+function bline(){const b=sty==='swing'?best():null,o=$('bline');for(const q of $('csel').options)q.textContent=(b&&b.g!==0&&!lockd(b)&&b.n===q.value?'★ ':'')+q.value+(q.value===GOLD?' gold':'');
  o.hidden=!LS.get('key1');o.innerHTML=sty==='scalp'?'<b>Scalper lost money in past tests.</b> Swing is the style to follow.':sty==='day'?'<b>Day roughly broke even in past tests.</b> Swing is the style to follow.':MK==='gold'?'Gold is checked on its own. Choose a currency pair to see the best one.':!D.length?'Finding the best pair.':!b?'No pair stands out right now.':
- pick===b?`<b>${b.g===0?'':'★ '}${b.s.dir>0?'BUY':'SELL'} ${b.n}.</b> ${b.g===1?`Rated strong. Strong signals won ${GS[1][0]} of 100 in past tests.`:b.g===0?'It is not strong, so it is better to skip it.':b.g===null?'Its strength is not known.':'Checking how strong it is.'}`:
+ pick===b&&lockd(b)?'<b>★ A new signal is ready.</b> Open it below the graph.':pick===b?`<b>${b.g===0?'':'★ '}${b.s.dir>0?'BUY':'SELL'} ${b.n}.</b> ${b.g===1?`Rated strong. Strong signals won ${GP[1]} of 100 in past tests.`:b.g===0?'It is not strong, so it is better to skip it.':b.g===null?'Its strength is not known.':'Checking how strong it is.'}`:
  `<b>★ Watch ${b.n} first.</b> It passed our test (won ${PAST[b.n][1]} of 100) and is nearest to a signal.`}
-function autoPick(force){const b=best();bline();if(b&&(force||!man)&&$('csel').value!==b.n){$('csel').value=b.n;if(!$('p-chart').hidden)chart()}}
+function autoPick(force){const b=best();bline();if(b&&lockd(b))return;if(b&&(force||!man)&&$('csel').value!==b.n){$('csel').value=b.n;if(!$('p-chart').hidden)chart()}}
+const paidBet=x=>CR.used.includes(sigKey(x))||D.some(y=>y!==x&&y.s.dir&&CR.used.includes(sigKey(y))&&sameBet(x.n,x.s.dir,[{n:y.n,d:y.s.dir}])); // pairs that move together count as one signal
+const lockd=x=>CV&&!!x.s.dir&&x.g!==0&&x.g!==null&&!paidBet(x)&&!!status(x).ok; // a strong signal the client has not opened
+function lockCard(I,k,test,wait){ // says a signal is ready, without the pair or direction
+ const l=crLeft();I.innerHTML=`<h1>NEW SIGNAL</h1><p class="sub">${test?'Test signal, not real. ':''}${wait?'A new signal came in. Checking if it is strong.':l?`A <b>strong</b> Swing signal is ready. You have ${leftTxt().replace(' left','')} left.`:'A <b>strong</b> Swing signal is ready, but you have no signals left.'}</p>${wait?'':`<button class="white" id="unl">${l?'Show this signal (uses 1)':'Get more signals'}</button>`}<p style="margin:14px 0 0;font-size:15px">Demo practice only. Many strong signals still lose.</p>`;
+ if(wait)return;$('unl').onclick=()=>{if(crLeft()<1)return payPop();if(!CR.used.includes(k))CR.used.push(k);crSave();draw();cvDraw()};
+ if(!l&&!CR.pop.includes(k)){CR.pop.push(k);crSave();setTimeout(payPop,400)}}
+const packBtns=()=>SHOP.packs.map((q,i)=>`<button class="pack" data-pk="${i}" aria-pressed="${i===psel}"><b>${q.n} strong signals</b><b class="p">$${q.p}</b><span>${i===0?'About 1 month':i===1?'About 4 months':'About 1 year'}</span><span>$${(q.p/q.n).toFixed(2)} each</span></button>`).join('');
+const payBtns=()=>{const q=SHOP.packs[psel],ok=SHOP.open&&/^https:\/\/(www\.)?wise\.com\//.test(q.w);return`${ok?`<a class="solid" style="display:block;text-align:center;text-decoration:none;font-weight:600;border-radius:6px;padding:12px" href="${esc(q.w)}" target="_blank" rel="noopener">Pay $${q.p} with Wise</a>`:`<button class="solid" style="width:100%" disabled>Pay $${q.p} with Wise (opens soon)</button>`}${CVT?`<button data-fake="1" style="width:100%;margin-top:8px">Test only: pretend I paid $${q.p}</button>`:''}`};
+function payWire(B,re){B.querySelectorAll('[data-pk]').forEach(b=>b.onclick=()=>{psel=+b.dataset.pk;re()});const f=B.querySelector('[data-fake]');if(f)f.onclick=()=>{CR.paid+=SHOP.packs[psel].n;crSave();if($('pay').open)$('pay').close();cvDraw();if($('p-price').hidden)draw();else priceDraw()}}
+function payPop(){const P=$('pay');P.innerHTML=`<h2 id="payh" style="margin-bottom:8px">${CR.paid?'You used all your signals':'Your 3 free signals are used'}</h2><p>Choose a pack to open the next strong signal. One payment, no monthly bill.</p>${packBtns()}${payBtns()}<div class="row" style="margin-top:8px"><button id="payall">See pricing</button><button id="paynot">Not now</button></div><p class="soft" style="margin:12px 0 0">For demo practice. Signals can lose and no profit is promised.</p>`;
+ payWire(P,payPop);$('payall').onclick=()=>{P.close();page('price')};$('paynot').onclick=()=>P.close();if(!P.open)P.showModal()}
+function priceDraw(){$('plist').innerHTML=packBtns()+payBtns();payWire($('plist'),priceDraw);$('pleft').innerHTML=CV?`<b>${leftTxt()}.</b> You have opened ${CR.used.length}.`:'<b>You are the owner, so nothing is locked for you.</b> To test this as a client, open the Guide tab and tap Open client view.'}
+function cvDraw(){if(CVT)$('cvst').textContent=leftTxt()+'.'}
+function testSig(){ // a made-up signal, only for trying the free signals and the payment message
+ if(sty!=='swing'||MK!=='fx'||!D.length){page('trade');return}const P=D.filter(x=>past(x)>0),x=P[tn++%P.length];tsig={n:x.n,d:tn%2?1:-1,k:'test'+Date.now()};mode=null;page('trade');$('card').scrollIntoView()}
 function card(){
  const C=$('card'),I=$('cardin');C.style.removeProperty('--k');
  if(!LS.get('key1')){I.innerHTML='<h1>Set up first</h1><p class="sub">Paste your free Twelve Data key to get live prices.</p><input id="k0" type="password" autocomplete="off" aria-label="Twelve Data key" style="margin-bottom:10px"><button class="white" id="kgo">Save and check</button><p style="margin-top:12px">No key yet? Get one at <a href="https://twelvedata.com/register" style="color:#fff">twelvedata.com/register</a>.</p><p id="msg" role="status"></p>';
@@ -357,13 +391,16 @@ function card(){
  if(mode){const x=D.find(z=>z.n===mode.n),W=mode.d>0?'BUY':'SELL',q=steps(x,mode.d,1);
   I.innerHTML=`<h1>Practice ${W}</h1><p class="sub">${esc(x.n)}. For learning the MT5 buttons only. This is not a signal and does not count in your test.</p>${WHENP(x.n,q,.25)}${q.html}<div class="row"><button class="white" id="placed">I placed this trade</button><button id="back">Back</button></div>`;
   wire(I,x,mode.d,q,1);$('back').onclick=()=>{mode=null;card()};return}
+ if(tsig){const x=D.find(z=>z.n===tsig.n);if(!CR.used.includes(tsig.k)){pick=null;lockCard(I,tsig.k,1);return}
+  const W=tsig.d>0?'BUY':'SELL',q=steps(x,tsig.d,1);pick=null;C.style.setProperty('--k',tsig.d>0?'var(--buy)':'var(--sell)');I.innerHTML=`<h1>${W} ${esc(x.n)}</h1><p class="sub"><b>Test signal, not real.</b> A client sees the steps like this.</p>${WHENP(x.n,q,.25)}${q.html}<div class="row"><button class="white" id="tdone">Close test signal</button></div>`;I.querySelectorAll('[data-c]').forEach(b=>{b.onclick=async()=>{const o=b.textContent;try{await navigator.clipboard.writeText(b.dataset.c);b.textContent='Copied'}catch{b.textContent='Type it'}setTimeout(()=>b.textContent=o,1800)}});$('tdone').onclick=()=>{tsig=null;draw()};return}
  const stale=Date.now()>nextCheckRaw(),bl=blocks(),ok=D.filter(x=>status(x).ok).sort((a,b)=>fits(b)-fits(a)||(b.g===1)-(a.g===1)||past(b)-past(a));
  pick=!bl&&!stale&&ok[0]||null;
+ if(pick&&lockd(pick)){lockCard(I,sigKey(pick),0,pick.g===undefined);return}
  if(pick){const d=pick.s.dir,W=d>0?'BUY':'SELL',q=steps(pick,d);C.style.setProperty('--k',d>0?'var(--buy)':'var(--sell)');
   I.innerHTML=`<h1>${W} ${esc(pick.n)}</h1><p class="sub">Demo only. The price broke ${d>0?'above its 20-candle high, so the idea is that it keeps going up':'below its 20-candle low, so the idea is that it keeps going down'}. </p>${whenIn(whenEnd(nextCheckRaw(),t=>blocks(t)||hold(pick.n,t)),fx(pick.n,pick.s.close-pick.s.risk*.25),fx(pick.n,pick.s.close+pick.s.risk*.25))}${gbox(pick.g)}<p>${toneLine(pick.n,d)}</p><p>Copy these into MT5 in order.</p>${q.html}${safe(q.loss)}<div class="row"><button class="white" id="placed">I placed this trade</button><button id="chk">Check again</button><span id="msg" role="status"></span></div><p style="margin:14px 0 0;font-size:15px">${pick.n===GOLD?'This rule was tested on 9 years of gold prices, but the past does not promise the future.':'This pair passed the past test, but the past does not promise the future.'} About 2 of every 3 trades with this rule lose. The wins are twice as big, so it roughly breaks even.</p>`;
   wire(I,pick,d,q);bind();return}
- const hd=D.map(x=>({x,s:status(x)})).find(q=>q.s.hold),nh=!bl&&hd?`There is a ${hd.x.s.dir>0?'buy':'sell'} signal on ${hd.x.n}, ${holdTxt(hd.s.hold)}${hd.s.hold.load?'':` Check again after ${clock(hd.s.hold.until)}.`}`:'';
- const bg=D.find(x=>status(x).big),w=ok.length&&bl?`There is a ${ok[0].s.dir>0?'buy':'sell'} signal on ${ok[0].n}, but now is not a good time.`:'';
+ const hd=CV?null:D.map(x=>({x,s:status(x)})).find(q=>q.s.hold),nh=!bl&&hd?`There is a ${hd.x.s.dir>0?'buy':'sell'} signal on ${hd.x.n}, ${holdTxt(hd.s.hold)}${hd.s.hold.load?'':` Check again after ${clock(hd.s.hold.until)}.`}`:'';
+ const bg=D.find(x=>status(x).big),w=ok.length&&bl&&!CV?`There is a ${ok[0].s.dir>0?'buy':'sell'} signal on ${ok[0].n}, but now is not a good time.`:'';
  I.innerHTML=`<h1>WAIT</h1><p class="sub">${stale?'A new candle has finished, so these results are old. Tap Check now.':bl?esc(w+' '+bl):nh?esc(nh):bg?esc(bigText(bg)):MK==='gold'?'No trade right now. Gold has not broken out of its range.':'No trade right now. No pair has a good signal that also passed the past test.'}</p>${WHENW('H4 (4 hours)')}${stale?'':quiet(Date.now())?`<p>Next chance: <b>${day(swNext())}</b></p>`:`<p>Next check: <b>${clock(nextCheck())}</b></p>`}${again}${goldNote(D)}<p style="margin:18px 0 8px">Want to try the stop, target and Copy buttons now?</p><button id="prac">Practise a trade</button>${alLine()}`;
  bind();$('prac').onclick=()=>{const x=D[0],c=x.k;mode={n:x.n,d:x.now>=c[c.length-20][3]?1:-1};card();$('card').scrollIntoView()};
 }
@@ -395,8 +432,8 @@ function openbox(){
   else{t.r=+r;t.c=Date.now()}save();draw()});
 }
 function list(){
- bline();
- $('list').innerHTML=D.length?D.map(x=>{const s=status(x),a=x.s.nlo,b=x.s.nhi,p=Math.max(0,Math.min(100,100*(x.now-a)/(b-a))),up=(b-x.now)/pip(x.n),dn=(x.now-a)/pip(x.n);
+ bline();const hide=D.some(lockd);
+ $('list').innerHTML=D.length?D.map(x=>{const lk=lockd(x),hid=!lk&&hide&&x.s.dir,s=lk?{t:'Locked',why:'A signal you have not opened yet'}:hid?{t:'Wait',why:'Hidden until you open the signal'}:status(x),a=x.s.nlo,b=x.s.nhi,p=lk||hid?50:Math.max(0,Math.min(100,100*(x.now-a)/(b-a))),up=(b-x.now)/pip(x.n),dn=(x.now-a)/pip(x.n);
   return`<button class="pr" data-n="${esc(x.n)}"><b>${esc(x.n)}</b><span><span class="bar" style="display:block"><i style="left:calc(${p}% - 2px)"></i></span><span class="soft">${esc(s.why||(x.s.dir?'':up<dn?`${gap(x.n,b-x.now)} below its high`:`${gap(x.n,x.now-a)} above its low`))}</span></span><b style="color:${s.ok?(x.s.dir>0?'light-dark(#0f7552,#4cc79a)':'light-dark(#b52a35,#ff7f88)'):'inherit'}">${esc(s.t)}</b></button>`}).join('')+(MK==='fx'&&D.length<8?'<p class="soft" style="margin-top:8px">The other pairs load in a moment. They did not pass the past test, so they cannot give a signal.</p>':'')+goRow()+'<p class="soft" style="margin-top:8px">The mark shows where the price sits between its 20-candle low and high. A close outside is a signal. Tap a pair for its chart.</p><button id="golearn">Learn the 7 candle patterns</button>':goRow()+'<p class="soft">The rest appear here after the first check.</p>';wireGo('list');if($('golearn'))$('golearn').onclick=()=>{page('guide');$('candles').scrollIntoView()};
  $('list').querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>{man=1;$('csel').value=b.dataset.n;chart();scrollTo(0,0)});
 }
@@ -404,6 +441,7 @@ function chart(noload){
  const x=D.find(z=>z.n===$('csel').value),v=$('svg');
  $('cbox').style.display=x||LS.get('key1')?'':'none';$('tfs').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===tf));
  if(!x){$('ctitle').textContent='Chart';$('cnote').textContent=D.length?`Loading ${$('csel').value}. If nothing shows, tap Check now.`:'The chart appears here after the first check.';v.innerHTML='';return}
+ if(lockd(x)||x.s.dir&&!paidBet(x)&&D.some(lockd)){$('ctitle').textContent='Locked';$('cnote').textContent=lockd(x)?'This pair has a new signal. Open it below to see its graph.':'This graph opens after you open the new signal below.';v.innerHTML='';return}
  const W=v.clientWidth,H=v.clientHeight,F=H-24;if(!W)return;const main=tf==='H4',cc=CC[x.n+tf],s=status(x);
  $('ctitle').textContent=x.n+(main?': '+s.t:' '+tf);
  if(!main&&!cc){v.setAttribute('viewBox',`0 0 ${W} ${H}`);v.innerHTML='';if(noload!==1)loadTf();return}
@@ -433,7 +471,7 @@ function journal(){
  const o=LS.get('trades');$('old').hidden=!o;$('oldt').textContent=o||'';
 }
 function draw(){card();openbox();list();journal();if(!$('p-chart').hidden)chart()}
-function page(p){const sw=p==='trade'&&sty==='swing';for(const q of['trade','chart','journal'])$('p-'+q).hidden=!sw;for(const q of['style','backup'])$('p-'+q).hidden=p!=='trade';for(const q of['crypto','score','news','guide'])$('p-'+q).hidden=q!==p;$('p-fast').hidden=p!=='trade'||sw;$('sty').value=sty;$('cpick').hidden=sty!=='swing';$('fpickl').hidden=sty==='swing';document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-current',b.dataset.p===p));scrollTo(0,0);if(p==='trade'){bline();if(sw)draw();else fdraw()}if(p==='news')news();if(p==='guide')cnow();if(p==='crypto'){cdraw();cload()}if(p==='score'){sdraw();sload()}}
+function page(p){if(CV&&!CTAB(p))p='trade';const sw=p==='trade'&&sty==='swing';for(const q of['trade','chart','journal'])$('p-'+q).hidden=!sw;for(const q of['style','backup'])$('p-'+q).hidden=p!=='trade';for(const q of['crypto','score','news','price','guide'])$('p-'+q).hidden=q!==p;$('p-fast').hidden=p!=='trade'||sw;$('sty').value=sty;$('cpick').hidden=sty!=='swing';$('fpickl').hidden=sty==='swing';document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-current',b.dataset.p===p));scrollTo(0,0);if(p==='trade'){bline();if(sw)draw();else fdraw()}if(p==='news')news();if(p==='guide')cnow();if(p==='price')priceDraw();if(p==='crypto'){cdraw();cload()}if(p==='score'){sdraw();sload()}}
 const swFresh=x=>x&&x.next>Date.now(); // the 4-hour candle has not changed since this pair was loaded
 function swNames(){ // the fewest pairs that can change the answer
  if(MK==='gold')return[GOLD];const sel=want||(man?$('csel').value:'');
@@ -457,7 +495,7 @@ function restLoad(){ // the other pairs, for the list and charts. They wait unti
 async function check(){
  clearTimeout(swt);if(busy||sty!=='swing')return;if(!NW)loadNews();if(!LS.get('key1'))return;
  const say=t=>{if($('msg'))$('msg').textContent=t;if(!D.length&&!$('p-chart').hidden)$('cnote').textContent=t},N=swNames(),w=need(N.length);
- if(w>0&&agoTxt(D,N))return say(agoTxt(D,N));
+ if(w>0&&agoTxt(D,N)){say(agoTxt(D,N));rate();restLoad();return}
  if(w>0){say(`Checking in ${Math.ceil(w/1e3)} seconds. The free plan allows 8 price checks a minute.`);swt=setTimeout(check,Math.min(w,1000));return}
  busy=1;last=Date.now();say('Checking.');let err='',lim=0,r=null;
  try{r=await swGet(N);if(!r){busy=0;if(sty==='swing'&&!D.length)check();return}
@@ -774,7 +812,7 @@ function gold7(fold,c,card){
 function sdraw(){
  const n=$('ssel').value,key=LS.get('key1'),c=key?sdata():null,B=$('sbox'),V=$('sver'),all=sall(),Z=STUDY[all?'ALL':n];$('spick').hidden=$('sdat').value!=='pick';if(!key)$('smsg').textContent='';
  const bal=balance(),one=bal*riskPct(),W=Math.max(200,B.clientWidth-28),[r0,r1]=srange(),R=Object.fromEntries(SA.map(y=>[y,c&&c[y]?c[y].filter(t=>t[0]>=r0&&t[0]<=r1):[]])),end=r=>`${usd0(bal)} <span style="font-weight:400" aria-label="became">&rarr;</span> ${usd0(Math.max(0,bal+r*one))}`;
- const open=y=>!c||!c.open[y]?[]:(all?c.open[y]:c.open[y]?[c.open[y]]:[]).filter(t=>t[0]>=r0&&t[0]<=r1),span=y=>[Math.max(r0,y==='swing'||y==='choch'||y==='gtrend'?c.from.w:c.from.f),Math.min(r1,c.at)];
+ const open=y=>CV||!c||!c.open[y]?[]:(all?c.open[y]:c.open[y]?[c.open[y]]:[]).filter(t=>t[0]>=r0&&t[0]<=r1),span=y=>[Math.max(r0,y==='swing'||y==='choch'||y==='gtrend'?c.from.w:c.from.f),Math.min(r1,c.at)];
  const G=SN.map(y=>({y,v:sgrade(Z[y][0],Z[y][3])})),win=G.filter(g=>g.v===3).map(g=>SNAME[g.y]),tot=SN.reduce((a,y)=>a+Z[y][0],0),k=win.length?3:G.some(g=>g.v===2)?2:1;
  $('scard').style.setProperty('--k',k===3?'var(--buy)':k===1?'var(--sell)':'var(--wait)');
  V.innerHTML=`<p style="margin:0 0 4px">Do ${all?'the':n} signals make money?</p><h1>${k===3?'YES, SO FAR':k===2?'NOT YET':'NO'}</h1><p class="sub" style="margin-bottom:0">The big study checked ${num(tot)} past trades. ${k===3?`${win.join(' and ')} made a clear profit. Keep testing on demo.`:'No style made a clear profit after fees. Use them for demo practice only.'}</p>`;
@@ -843,6 +881,12 @@ newest();$('ver').textContent='Site version: '+day(Date.parse(document.lastModif
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)newest()});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&Date.now()-born>216e5&&!mode&&!fmode&&!/INPUT|TEXTAREA/.test(document.activeElement.tagName))location.reload()}); // an app can stay open for days
 addEventListener('hashchange',()=>{const h=location.hash;if(h==='#crypto')page('crypto');else if(h==='#scorecard')page('score');else if(h==='#app')page('guide');else if(h==='#swing'){sty='swing';setMk('fx')}});
+document.querySelectorAll('nav button').forEach(b=>b.hidden=CV&&!CTAB(b.dataset.p));
+if(CV){$('ownbox').hidden=$('mailbox').hidden=true;$('sty').parentElement.hidden=true;$('sty').parentElement.parentElement.style.gridTemplateColumns='1fr'}
+if(CVT){$('cvbar').hidden=false;document.body.classList.add('cvt');cvDraw();$('cvsend').onclick=testSig;$('cvreset').onclick=()=>{CR={paid:0,used:[],pop:[]};crSave();tsig=null;cvDraw();page('trade')};$('cvexit').onclick=()=>{LS.set('cvt','0');location.reload()}}
+$('ctl').innerHTML=[['crypto','Crypto'],['score','Scorecard'],['news','News'],['guide','Guide']].map(([k,l])=>`<label style="display:flex;gap:10px;align-items:center;min-height:44px"><input type="checkbox" data-ct="${k}" style="width:22px;height:22px;min-height:0">${l}</label>`).join('')+'<p class="soft">Forex and Pricing are always there.</p>';
+{let a=CTABS;try{const q=JSON.parse(LS.get('ctabs'));if(Array.isArray(q))a=q}catch{}$('ctl').querySelectorAll('[data-ct]').forEach(c=>{c.checked=a.includes(c.dataset.ct);c.onchange=()=>LS.set('ctabs',JSON.stringify([...$('ctl').querySelectorAll('[data-ct]:checked')].map(q=>q.dataset.ct)))})}
+$('cvgo').onclick=()=>{LS.set('cvt','1');location.reload()};
 const toC=/^#(crypto|scorecard)$/.test(location.hash);page(toC?location.hash==='#crypto'?'crypto':'score':location.hash==='#app'?'guide':'trade');loadNews();setInterval(loadNews,18e5);if(LS.get('key1')&&!toC&&location.hash!=='#app'){if(sty!=='swing')fcheck();else{swCache();check()}}alerts();
 let lk='';setInterval(()=>{if(!D.length||mode||document.hidden)return;const k=blocks()+D.map(x=>status(x).t).join();if(lk&&k!==lk){card();list()}lk=k},3e4);
 setInterval(()=>{if(document.hidden||busy||!D.length||mode||sty!=='swing')return;if(Date.now()>nextCheckRaw()+12e4&&Date.now()-last>9e5&&!/closed/.test(blocks()))check()},3e4);
