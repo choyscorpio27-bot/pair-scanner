@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-23T17:05:00Z",
+  "updated": "2026-12-25T06:06:06Z",
   "events": [
     {
       "t": "2026-12-23T13:30:00Z",
@@ -57,6 +57,13 @@
         "USD"
       ],
       "n": "US producer prices (PPI)"
+    },
+    {
+      "t": "2027-01-15T13:30:00Z",
+      "c": [
+        "USD"
+      ],
+      "n": "US retail sales"
     },
     {
       "t": "2027-01-18T13:30:00Z",
@@ -201,63 +208,63 @@
   "tone": {
     "USD": {
       "v": "strong",
-      "why": "Close to its highest level in about 21 months as traders expect more US rate rises."
+      "why": "It slipped a little on December 24, but it is still close to its highest level in 21 months. Traders see about an 85% chance of another US rate rise in January."
     },
     "EUR": {
       "v": "weak",
-      "why": "Near its lowest level in about 21 months against the dollar."
+      "why": "Near its lowest level of the year against the dollar. It was little changed in quiet trade on December 24."
     },
     "GBP": {
-      "v": "weak",
-      "why": "Near multi-month lows against the dollar after mixed UK data."
+      "v": "mixed",
+      "why": "It fell a little on December 23 and won back a little on December 24. There is no clear direction in quiet holiday trade."
     },
     "JPY": {
-      "v": "mixed",
-      "why": "Little changed in quiet trade. Japan raised its rate to 1.5% on December 18."
+      "v": "weak",
+      "why": "One dollar costs close to 162 yen, near the most this week. Tokyo prices rose 3.1% in the year to December, but this gave the yen little help."
     }
   },
   "caution": [],
-  "brief": "US inflation figures are out. Prices rose 3.8% in the year to November, slightly above the 3.7% forecast. The dollar stayed strong and gold slipped. Few people are trading around Christmas, so prices can jump more than usual.",
+  "brief": "It is Christmas Day, so the US and UK markets are closed and there is very little trading. On December 24 the dollar slipped a little, and gold and Bitcoin rose. In Japan, Tokyo prices rose 3.1% in the year to December, up from 2.8% the month before. The next big news on the list is the US factory survey and job openings on January 5.",
   "sources": [
     {
-      "n": "TMGM",
-      "u": "https://www.tmgm.com/eng/analysis/market-news/article/forex-today-us-dollar-gathers-strength-as-pce-inflation-data-takes-centre-stage-202612230649"
+      "n": "1Trader",
+      "u": "https://1trader.com/en/forex-news-2026-12-24/"
     },
     {
-      "n": "FinScans",
-      "u": "https://finscans.com/news/2026/12/23/us-dollar-hits-21-month-high-as-markets-price-in-fed-rate"
+      "n": "NDFX Bonus (December 25 update)",
+      "u": "https://www.ndfxbonus.com/tokyo-cpi-japan-jobs-daily-market-update-dec-25-2026/"
     },
     {
-      "n": "MacroSetup (Bank of Japan)",
-      "u": "https://www.macrosetup.com/economic-calendar/boj-rate-decision"
-    },
-    {
-      "n": "CoinGabbar",
-      "u": "https://www.coingabbar.com/en/crypto-news-dec-23-market-signals-traders-are-watching-closely"
-    },
-    {
-      "n": "Bytes Europe",
-      "u": "https://www.byteseu.com/2607810/"
+      "n": "investingLive",
+      "u": "https://investinglive.com/central-banks/tokyo-core-inflation-tops-3-in-december-but-falls-just-short-of-forecast/"
     },
     {
       "n": "Admiral Markets",
-      "u": "https://admiralmarkets.com/analytics/traders-blog/gold-price-today-23-december-2026"
+      "u": "https://admiralmarkets.com/analytics/traders-blog/gold-price-today-24-december-2026"
     },
     {
-      "n": "Global View",
-      "u": "https://global-view.com/market-desk/november-pce-inflation-core-3-4/"
+      "n": "FinScans",
+      "u": "https://finscans.com/news/2026/12/24/bitcoin-hits-50000-and-gold-rallies-074-on-christmas-eve"
     },
     {
-      "n": "PrimeXBT",
-      "u": "https://primexbt.com/news/gold-falls-after-u-s-core-pce-inflation-tops-forecasts-at-3-4-in-november/"
+      "n": "VuFine",
+      "u": "https://vufine.com/bitcoin-price-today-december-24-2026/"
+    },
+    {
+      "n": "US Bureau of Labor Statistics",
+      "u": "https://www.bls.gov/schedule/2027/01_sched_list.htm"
+    },
+    {
+      "n": "US Census Bureau",
+      "u": "https://census.gov/retail/release_schedule.html"
     }
   ],
   "crypto": {
-    "v": "weak",
-    "why": "Bitcoin bounced to about $47,000 on December 23, but it is still well below late November, when it was near $60,000."
+    "v": "mixed",
+    "why": "Bitcoin was near $47,000 early on December 24. A later report said it jumped about 5% that day to nearly $50,000. Prices are moving fast in quiet holiday trade."
   },
   "gold": {
-    "v": "weak",
-    "why": "Near $3,590 an ounce, and lower after the US inflation figures. It is more than 35% below its January 2026 record of about $5,595. High US interest rates and a strong dollar tend to hold it down."
+    "v": "mixed",
+    "why": "It rose about 1% on December 24 to near $3,650 an ounce as the dollar slipped. It had dipped to about $3,574 the day before, and it is still down almost 16% this year."
   }
 }
