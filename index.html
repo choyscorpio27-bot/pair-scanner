@@ -76,8 +76,16 @@ table{width:100%;border-collapse:collapse;font-size:15px}td,th{text-align:left;p
 <p>GitHub keeps the key hidden. You then get an email that says your alerts are working.</p>
 <ul style="padding-left:22px"><li>Forex alerts are for Swing trader only. They are checked after each 4-hour candle, and crypto after 8 AM Manila time. GitHub can run late, sometimes by hours, or skip a check.</li><li>Always open the site before you trade. It knows your open trades and has the latest price. If it says WAIT, do not trade.</li><li>Real alerts come from <b>github-actions</b>. Ignore any other message that says it is from this site.</li><li>GitHub pauses the checks if this site has no updates for 60 days.</li></ul>
 
+<h2 style="margin-top:30px" id="candles">7 candle patterns</h2>
+<p>These help you read a chart. <b>They are for learning, not signals.</b> We tested each one the way the lesson teaches it, on prices from 2012 to 2026, 8 pairs and gold. On the 4-hour chart, all 7 lost money after fees. The site's BUY and SELL do not use them.</p>
+<p><b>How to read one candle:</b> the thick part is the body, from the open to the close. The thin lines are wicks, the highest and lowest price. Green means buyers won. Red means sellers won.</p>
+<div id="cnow"></div><div id="cpats"></div>
+<h3>Look at these 5 things before you enter</h3>
+<ol style="padding-left:22px"><li><b>Is the candle finished?</b> A pattern can disappear before the candle closes.</li><li><b>Where is it?</b> The lesson says a pattern at a strong high or low matters more. In our test, this did not reliably help.</li><li><b>Did the next candle agree?</b> Never enter on a hammer or doji alone.</li><li><b>Where is the stop?</b> Put it just past the end of the pattern. If that is too far, skip the trade.</li><li><b>Does the site say BUY or SELL too?</b> If it says WAIT, only watch.</li></ol>
+<p class="soft">Lesson: "The Only 7 Candlestick Patterns Every Beginner Needs to Learn", shared by Mshana WaseNingizimu. Results are for 4-hour candles with a target twice as big as the stop. You need about 35 wins of 100 to cover fees.</p>
+
 <h2 style="margin-top:30px">Which style?</h2>
-<p>Choose it from the list at the top of the Forex page. The site remembers it, and each style has its own score.</p>
+<p>Choose it from the list at the top of the Forex page. The app opens on Swing each time, and each style has its own score.</p>
 <table><tr><th></th><th>Scalper</th><th>Day trader</th><th>Swing trader</th></tr><tr><td>Trade lasts</td><td>Up to 1 hour</td><td>Up to 4 hours</td><td>About 4 days</td></tr><tr><td>Trades</td><td>1 or 2 a day</td><td>3 or 4 a week</td><td>2 or 3 a week</td></tr><tr><td>Won in the past</td><td>48%</td><td>52%</td><td>36%, but wins are twice as big</td></tr><tr><td>Past average</td><td>-0.02R</td><td>+0.02R</td><td>+0.05R</td></tr><tr><td>Email alerts</td><td>No</td><td>No</td><td>Yes</td></tr></table>
 <h3>How to use Scalper and Day trader</h3>
 <ol style="padding-left:22px"><li>Open the Forex page in the afternoon or evening and keep it open. It checks every 15 minutes.</li><li>If it says BUY or SELL, copy the steps into MT5 straight away. A signal lasts 15 minutes at most.</li><li>Tap <b>I placed this trade</b>. The site shows when to close it.</li><li>If it has not hit the stop or target by then, close it in MT5 yourself and save the closing price.</li></ol>
@@ -214,6 +222,34 @@ function toneLine(n,d){if(nOld())return'News check is not up to date. Look at <a
  const[a,b]=n.split('/'),v=c=>({strong:1,weak:-1}[NW.tone[c]?.v]||0),z=Math.sign(v(a)-v(b)),t=c=>`${c} ${NW.tone[c]?.v||'no clear news'}`;
  return`News: ${a==='XAU'?'':t(a)+', '}${t(b)}. ${!z?'It does not lean either way.':z===d?'It agrees with this trade.':'<b>It leans against this trade</b>, so skipping it is fine.'}`}
 const day=t=>new Date(t).toLocaleString([],{weekday:'short',month:'short',day:'numeric',hour:'numeric',minute:'2-digit'});
+// ---------- 7 candle patterns, for learning only. They never make or change a signal ----------
+/*CLOGIC*/
+function cpats(F){ // F: real finished candles. What the newest one shows: [pattern number, 1 buy or -1 sell, price to wait for or 0 when confirmed]
+ const O=[],n=F.length-1;if(n<30)return O;let a=0;const A=F.map((x,i)=>{const t=i?Math.max(x.h-x.l,Math.abs(x.h-F[i-1].c),Math.abs(x.l-F[i-1].c)):x.h-x.l;return a=i<14?a+t/14:(a*13+t)/14}),B=x=>Math.abs(x.c-x.o),R=x=>x.h-x.l||1e-9,up=x=>x.c>x.o;
+ for(const d of[1,-1]){const G=d>0?F:F.map(x=>({o:-x.o,h:-x.l,l:-x.h,c:-x.c})),dn=j=>G[j-10].c-G[j].c>=1.5*A[j+1],add=(k,w)=>O.push([k,d,w?w*d:0]);
+  const ham=i=>{const x=G[i];return dn(i-1)&&R(x)>.6*A[i]&&B(x)<=.35*R(x)&&Math.min(x.o,x.c)-x.l>=.6*R(x)&&x.h-Math.max(x.o,x.c)<=.15*R(x)},doj=i=>{const x=G[i];return dn(i-1)&&R(x)>.4*A[i]&&B(x)<=.1*R(x)},x=G[n],p=G[n-1],q=G[n-2];
+  if(ham(n))add(1,x.h);else if(ham(n-1)&&x.c>p.h)add(1);
+  if(dn(n-1)&&!up(p)&&up(x)&&B(p)>.1*A[n]&&x.c>p.o&&x.o<=p.c+.02*A[n]&&B(x)>B(p))add(2);
+  if(doj(n)&&!ham(n))add(3,x.h);else if(doj(n-1)&&!ham(n-1)&&x.c>p.h)add(3);
+  if(dn(n-2)&&!up(q)&&B(q)>.6*A[n]&&B(p)<=.35*B(q)&&up(x)&&x.c>(q.o+q.c)/2)add(4);
+  if(x.h<p.h&&x.l>p.l&&p.c-G[n-11].c>=1.5*A[n])add(5,p.h);
+  for(let i=n-1;i>n-6;i--){const y=G[i],m=G[i-1];if(!(y.h<m.h&&y.l>m.l&&m.c-G[i-11].c>=1.5*A[i]))continue;let ok=x.c>m.h;for(let j=i+1;j<n;j++)if(G[j].c>m.h||G[j].c<m.l)ok=false;if(ok){add(5);break}}
+  if(dn(n-1)&&!up(p)&&up(x)&&Math.abs(x.l-p.l)<=.07*A[n]&&B(p)>.3*A[n]&&B(x)>.3*A[n])add(6);
+  if(up(q)&&up(p)&&up(x)&&p.c>q.c&&x.c>p.c&&[q,p,x].every(z=>B(z)>.4*A[n]&&B(z)>.55*R(z))&&!(G[n-3].c-G[n-13].c>1.5*A[n]))add(7,x.h)}
+ return O}
+/*CEND*/
+const CP=[0,
+ ['Hammer and shooting star','Small body with one long wick. The price was pushed far, then came all the way back.','Wait for the next candle to close past the hammer. Then enter.','Just past the end of the long wick.','Do not enter on the hammer itself. Wait one candle.',30,45,[[9,9.2,6.8,7],[7,7.2,5,5.2],[5,5.2,1.5,5.1],[5.2,8,5,7.8]]],
+ ['Engulfing','The second candle fully covers the body of the first one, in the other colour.','When the second candle closes.','Just past both candles.','A big second candle means more than one that barely covers the first.',34,13,[[9,9.2,7,7.2],[7.2,7.4,5.2,5.4],[5.4,5.6,3.6,4],[3.8,7,3.5,6.8]]],
+ ['Doji','The open and close are almost the same. Buyers and sellers are tied.','Only after the next candle closes past the doji. That candle shows who won.','Past the other side of the doji.','A doji is a warning, not a signal. Never use it alone.',32,29,[[9,9.2,7,7.2],[7.2,7.4,5,5.2],[5.1,6.6,3.6,5.15],[5.2,8,5,7.8]]],
+ ['Morning star and evening star','A big candle, then a small pause, then a big candle back the other way.','When the third candle closes past the middle of the first one.','Just past the small middle candle.','If the third candle does not reach the middle, skip it.',35,6,[[9,9.2,8,8.2],[8.2,8.4,4,4.2],[3.6,4,2.8,3.3],[3.6,7.6,3.4,7.4]]],
+ ['Inside bar','A small candle that fits inside the one before it. The market is resting.','When a candle closes outside the big candle, in the direction of the trend.','On the other side of the big candle.','Do not enter while the price is still inside.',32,27,[[2,3.4,1.8,3.2],[3.2,7,3,6.6],[5.8,6.2,4.6,4.9],[5,8.8,4.8,8.5]]],
+ ['Tweezer top and bottom','Two candles stop at the same price. Something is holding the price there.','When the second candle closes in the other colour.','Just past the shared high or low.','The lesson says to use it only at a strong level.',34,19,[[9,9.2,7.2,7.4],[7.4,7.6,5.6,5.8],[5.8,6,2.4,3],[3,6.2,2.4,6]]],
+ ['Three soldiers and three crows','Three big candles in a row, each closing further than the last.','Wait for a small pullback, then enter when a candle closes past the third one.','Past the end of the pullback.','Do not chase. After three big candles you are already late.',33,17,[[2,3.6,1.8,3.4],[3.4,5.2,3.2,5],[5,6.9,4.8,6.7],[6.6,6.8,5.6,5.8],[5.8,8.6,5.7,8.4]]]];
+const csvg=(K,d)=>{const n=K.length,w=130/n;return`<svg viewBox="0 0 130 100" style="width:100%;max-width:170px;height:auto;display:block" aria-hidden="true">${K.map((c,i)=>{const[o,h,l,e]=d>0?c:c.map(v=>11-v),hi=Math.max(h,l),lo=Math.min(h,l),y=v=>100-v*9.2,u=e>=o,x=w*i+w/2,f=u?'#1fa67a':'#e5484d';return`<path d="M${x} ${y(hi)}V${y(lo)}" stroke="${f}" stroke-width="2"/><rect x="${x-w*.3}" y="${y(Math.max(o,e))}" width="${w*.6}" height="${Math.max(2.5,Math.abs(o-e)*9.2)}" fill="${f}"/>`}).join('')}</svg>`};
+$('cpats').innerHTML=CP.slice(1).map((c,i)=>`<details class="tr"><summary style="min-height:30px"><b>${i+1}. ${c[0]}</b></summary><div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:12px 0"><div>${csvg(c[7],1)}<b>Buy version</b></div><div>${csvg(c[7],-1)}<b>Sell version</b></div></div><p>${c[1]}</p><p><b>When to enter:</b> ${c[2]}</p><p><b>Stop:</b> ${c[3]}</p><p><b>Look out for:</b> ${c[4]}</p><p style="margin:0"><b>Our test:</b> won ${c[5]} of 100. With $2.50 at risk, 100 trades lost about $${c[6]}.</p></details>`).join('');
+function cnow(){const L=D.flatMap(x=>{const F=x.raw.filter(v=>v.u+H4<=Date.now()&&!shut(v.u,H4));return cpats(F).map(q=>[x.n,...q])});
+ $('cnow').innerHTML=D.length?`<div class="tr"><b>On the newest finished H4 candle</b>${L.length?L.map(([n,k,d,w])=>`<p style="margin:8px 0 0"><b>${n}</b>: ${CP[k][0].toLowerCase()}, ${d>0?'buy':'sell'} version. ${k===7&&w?'Wait for a pullback first.':w?`Not confirmed. It needs a close ${d>0?'above':'below'} ${fx(n,w)}.`:'Confirmed.'}</p>`).join(''):'<p style="margin:8px 0 0">No pattern on any pair right now.</p>'}<p class="soft" style="margin:8px 0 0">Practise finding it on your chart. Do not trade it.</p></div>`:'<p class="soft">Open the Forex page on Swing first. Then this shows which pairs have a pattern right now.</p>'}
 function news(){const b=$('nbox');if(!NW){b.innerHTML=`<p>${nbad?'The news file could not be loaded.':'Loading.'} You can check <a href="https://www.forexfactory.com/calendar" style="color:inherit">Forex Factory</a> for red news.</p>`;return}
  const now=Date.now(),E=NW.ev.filter(e=>e.t+e.m+AFTER>now).slice(0,14);
  b.innerHTML=`${nOld()?'<p class="note"><b>This news is old.</b> Check Forex Factory yourself until it updates.</p>':''}<p>${esc(NW.brief)}</p>${NW.caution.filter(c=>c.until>now).map(c=>`<p class="note"><b>Avoid ${c.c.join(' and ')} until ${day(c.until)}.</b> ${esc(c.why)}</p>`).join('')}
@@ -357,7 +393,7 @@ function openbox(){
 function list(){
  bline();
  $('list').innerHTML=D.length?D.map(x=>{const s=status(x),a=x.s.nlo,b=x.s.nhi,p=Math.max(0,Math.min(100,100*(x.now-a)/(b-a))),up=(b-x.now)/pip(x.n),dn=(x.now-a)/pip(x.n);
-  return`<button class="pr" data-n="${esc(x.n)}"><b>${esc(x.n)}</b><span><span class="bar" style="display:block"><i style="left:calc(${p}% - 2px)"></i></span><span class="soft">${esc(s.why||(x.s.dir?'':up<dn?`${gap(x.n,b-x.now)} below its high`:`${gap(x.n,x.now-a)} above its low`))}</span></span><b style="color:${s.ok?(x.s.dir>0?'light-dark(#0f7552,#4cc79a)':'light-dark(#b52a35,#ff7f88)'):'inherit'}">${esc(s.t)}</b></button>`}).join('')+goRow()+'<p class="soft" style="margin-top:8px">The mark shows where the price sits between its 20-candle low and high. A close outside is a signal. Tap a pair for its chart.</p>':goRow()+'<p class="soft">The rest appear here after the first check.</p>';wireGo('list');
+  return`<button class="pr" data-n="${esc(x.n)}"><b>${esc(x.n)}</b><span><span class="bar" style="display:block"><i style="left:calc(${p}% - 2px)"></i></span><span class="soft">${esc(s.why||(x.s.dir?'':up<dn?`${gap(x.n,b-x.now)} below its high`:`${gap(x.n,x.now-a)} above its low`))}</span></span><b style="color:${s.ok?(x.s.dir>0?'light-dark(#0f7552,#4cc79a)':'light-dark(#b52a35,#ff7f88)'):'inherit'}">${esc(s.t)}</b></button>`}).join('')+goRow()+'<p class="soft" style="margin-top:8px">The mark shows where the price sits between its 20-candle low and high. A close outside is a signal. Tap a pair for its chart.</p><button id="golearn">Learn the 7 candle patterns</button>':goRow()+'<p class="soft">The rest appear here after the first check.</p>';wireGo('list');if($('golearn'))$('golearn').onclick=()=>{page('guide');$('candles').scrollIntoView()};
  $('list').querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>{man=1;$('csel').value=b.dataset.n;chart();scrollTo(0,0)});
 }
 function chart(noload){
@@ -393,7 +429,7 @@ function journal(){
  const o=LS.get('trades');$('old').hidden=!o;$('oldt').textContent=o||'';
 }
 function draw(){card();openbox();list();journal();if(!$('p-chart').hidden)chart()}
-function page(p){const sw=p==='trade'&&sty==='swing';for(const q of['trade','chart','journal'])$('p-'+q).hidden=!sw;for(const q of['style','backup'])$('p-'+q).hidden=p!=='trade';for(const q of['crypto','score','news','guide'])$('p-'+q).hidden=q!==p;$('p-fast').hidden=p!=='trade'||sw;$('sty').value=sty;$('cpick').hidden=sty!=='swing';$('fpickl').hidden=sty==='swing';document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-current',b.dataset.p===p));scrollTo(0,0);if(p==='trade'){bline();if(sw)draw();else fdraw()}if(p==='news')news();if(p==='crypto'){cdraw();cload()}if(p==='score'){sdraw();sload()}}
+function page(p){const sw=p==='trade'&&sty==='swing';for(const q of['trade','chart','journal'])$('p-'+q).hidden=!sw;for(const q of['style','backup'])$('p-'+q).hidden=p!=='trade';for(const q of['crypto','score','news','guide'])$('p-'+q).hidden=q!==p;$('p-fast').hidden=p!=='trade'||sw;$('sty').value=sty;$('cpick').hidden=sty!=='swing';$('fpickl').hidden=sty==='swing';document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-current',b.dataset.p===p));scrollTo(0,0);if(p==='trade'){bline();if(sw)draw();else fdraw()}if(p==='news')news();if(p==='guide')cnow();if(p==='crypto'){cdraw();cload()}if(p==='score'){sdraw();sload()}}
 async function check(){
  const say=t=>{if($('msg'))$('msg').textContent=t};if(busy)return;if(!NW)loadNews();const key=LS.get('key1');if(!key)return;
  const mk=MK,N=syms().length,wait=Math.ceil(need(N)/1e3);if(wait>0)return say(`Please wait ${wait} seconds. The free plan has a limit.`);
