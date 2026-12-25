@@ -41,7 +41,7 @@ async function crypto(){
 async function forex(){
  const bl=S.blocks(t0);if(bl){st.note.fx='WAIT, '+bl;return}
  if(t0<st.fxAt)return;
- const{out}=S.readFx(await prices({symbol:S.PAIRS.join(','),interval:'4h',outputsize:2100}));if(!out.length)throw Error('No forex prices came back');good++;
+ const{out}=S.readFx(await prices({symbol:S.PAIRS.join(','),interval:'4h',outputsize:1500}));if(!out.length)throw Error('No forex prices came back');good++;
  const next=Math.max(...out.map(x=>x.next)),now=Date.now();
  if(now>next){if(++st.fxTry>3){st.fxAt=now+36e5;st.fxTry=0}return console.log('Forex: the newest candle is not in yet')}
  st.fxTry=0;
