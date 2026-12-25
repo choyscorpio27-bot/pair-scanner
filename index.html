@@ -115,7 +115,7 @@ table{width:100%;border-collapse:collapse;font-size:15px}td,th{text-align:left;p
 <p style="margin-top:12px"><b>What to copy from them:</b> keep each loss small, set the stop before you enter, and accept that many trades will lose.</p>
 <p class="soft">These traders have nothing to do with this site.</p>
 
-<div id="ownbox"><h2 style="margin-top:30px">Client view</h2><p>See the app the way a client will see it. Choose the tabs they get, then test the free signals and the payment message.</p><div id="ctl"></div><button class="solid" id="cvgo" style="margin-top:6px">Open client view</button><p class="soft" style="margin-top:10px">Your trades and settings are not touched. The tabs you tick here change only your own test.</p></div>
+<div id="ownbox"><h2 style="margin-top:30px">Client view</h2><p>See the app the way a client will see it. Choose the tabs they get, then test the free signals and the payment message.</p><div id="ctl"></div><button class="solid" id="cvgo" style="margin-top:6px">Open client view</button><p class="soft" style="margin-top:10px">Your trades and settings are not touched. The tabs you tick here change only your own test.</p><p class="soft"><b>Every new phone opens in client view.</b> If you get a new phone, open the Guide there and tap <b>Site version</b> at the bottom 7 times quickly to get your view.</p></div>
 <div id="mailbox"><h2 style="margin-top:30px">Email alerts</h2>
 <p id="alst" role="status">Checking status.</p>
 <p>GitHub can check prices for you, even when this site is closed, and email you when there is a trade. It uses the same rules as this site. Set it up once:</p>
@@ -200,8 +200,8 @@ const LS={get:k=>{try{return localStorage.getItem('pls-'+k)}catch{return null}},
 // ---------- Client view: chosen tabs, 3 free strong signals, then a pack. ?view=client opens it. This runs in the browser only, so it is a test, not a real lock ----------
 const FREE=3,SHOP={open:false,packs:[{n:10,p:5,w:''},{n:30,p:12,w:''},{n:100,p:29,w:''}]}; // w: the Wise link for that pack
 const CTABS=['score','guide']; // tabs clients see besides Forex and Pricing
-const CVT=LS.get('cvt')==='1',CLINK=/[?&]view=client/.test(location.search);if(CLINK&&!LS.get('key1')&&!LS.get('log'))LS.set('cv','1'); // a client's own phone stays in client view
-const CV=CVT||CLINK||LS.get('cv')==='1';
+const CVT=LS.get('cvt')==='1',CLINK=/[?&]view=client/.test(location.search);if(LS.get('own')!=='1'&&LS.get('cv')!=='1')LS.set(!CLINK&&['key1','log','flog','clog'].some(LS.get)?'own':'cv','1'); // every new phone is a client. A phone that was already in use before this rule is the owner's
+const CV=CVT||CLINK||LS.get('own')!=='1';
 const ctabs=()=>{if(!CVT)return CTABS;try{const a=JSON.parse(LS.get('ctabs'));if(Array.isArray(a))return a}catch{}return CTABS},CTAB=p=>p==='trade'||p==='price'||ctabs().includes(p);
 const CRK=CVT?'crt':'cr';let CR={paid:0,used:[],pop:[]};try{const c=JSON.parse(LS.get(CRK)||'null');if(c&&Array.isArray(c.used)&&Array.isArray(c.pop)&&c.paid>=0)CR=c}catch{}
 const crSave=()=>LS.set(CRK,JSON.stringify(CR)),crLeft=()=>Math.max(0,FREE+CR.paid-CR.used.length),sigKey=x=>x.n+x.next+x.s.dir;let tsig=null,tn=0,psel=1;
@@ -912,7 +912,8 @@ if(CVT){$('cvbar').hidden=false;document.body.classList.add('cvt');cvDraw();$('c
 $('ctl').innerHTML=[['crypto','Crypto'],['score','Scorecard'],['news','News'],['guide','Guide']].map(([k,l])=>`<label style="display:flex;gap:10px;align-items:center;min-height:44px"><input type="checkbox" data-ct="${k}" style="width:22px;height:22px;min-height:0">${l}</label>`).join('')+'<p class="soft">Forex and Pricing are always there.</p>';
 {let a=CTABS;try{const q=JSON.parse(LS.get('ctabs'));if(Array.isArray(q))a=q}catch{}$('ctl').querySelectorAll('[data-ct]').forEach(c=>{c.checked=a.includes(c.dataset.ct);c.onchange=()=>LS.set('ctabs',JSON.stringify([...$('ctl').querySelectorAll('[data-ct]:checked')].map(q=>q.dataset.ct)))})}
 $('cvgo').onclick=()=>{LS.set('cvt','1');location.reload()};
-const toC=/^#(crypto|scorecard)$/.test(location.hash);page(toC?location.hash==='#crypto'?'crypto':'score':location.hash==='#app'?'guide':'trade');loadNews();setInterval(loadNews,18e5);if(LS.get('key1')&&!toC&&location.hash!=='#app'){if(sty!=='swing')fcheck();else{swCache();check()}}alerts();
+{let n=0,t=0;$('ver').onclick=()=>{n=Date.now()-t<1500?n+1:1;t=Date.now();if(n>=7&&LS.get('own')!=='1'){LS.set('own','1');LS.set('cv','0');location.href='./'}}} // the owner's new phone: 7 quick taps on the site version
+const toC=/^#(crypto|scorecard)$/.test(location.hash)&&CTAB(location.hash==='#crypto'?'crypto':'score');page(toC?location.hash==='#crypto'?'crypto':'score':location.hash==='#app'?'guide':'trade');loadNews();setInterval(loadNews,18e5);if(LS.get('key1')&&!toC&&location.hash!=='#app'){if(sty!=='swing')fcheck();else{swCache();check()}}alerts();
 let lk='';setInterval(()=>{if(!D.length||mode||document.hidden)return;const k=blocks()+D.map(x=>status(x).t).join();if(lk&&k!==lk){card();list()}lk=k},3e4);
 setInterval(()=>{if(document.hidden||busy||!D.length||mode||sty!=='swing')return;if(Date.now()>nextCheckRaw()+12e4&&Date.now()-last>9e5&&!/closed/.test(blocks()))check()},3e4);
 }</script></body></html>

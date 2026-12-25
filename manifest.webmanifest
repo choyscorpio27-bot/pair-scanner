@@ -2,7 +2,7 @@
   "id": "./",
   "name": "FX Pair Scanner",
   "short_name": "FX Pair Scanner",
-  "description": "Forex and crypto demo practice: clear buy, sell or wait.",
+  "description": "Forex and gold demo practice: clear buy, sell or wait.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
@@ -15,6 +15,6 @@
     { "src": "icons/maskable-512.png?v=2", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
   ],
   "shortcuts": [
-    { "name": "Crypto", "url": "./#crypto", "icons": [{ "src": "icons/icon-192.png?v=2", "sizes": "192x192" }] }
+    { "name": "Scorecard", "url": "./#scorecard", "icons": [{ "src": "icons/icon-192.png?v=2", "sizes": "192x192" }] }
   ]
 }
