@@ -15,7 +15,7 @@ rep('href="manifest.webmanifest"','href="../manifest.webmanifest"');rep('href="i
 rep('content="FX Pair Scanner">','content="FX Scanner">')
 cut('<section id="p-price" hidden>','<section id="p-guide" hidden>','<section id="p-price" hidden></section>\n')
 cut('<section id="p-team" hidden>','<section id="p-price" hidden></section>');cut('.tm{display:grid;','</style></head><body>')
-rep("if($('p-team')){$('p-team').hidden=p!=='team';if(p==='team')team()}",'');rep("else if(h==='#team')page('team');",'');rep("location.hash==='#team'&&!CV?'team':",'')
+rep("if($('p-team')){$('p-team').hidden=p!=='team';if(p==='team')team();$('p-contacts').hidden=p!=='contacts';if(p==='contacts')contacts()}",'');rep("else if(h==='#team')page('team');else if(h==='#contacts')page('contacts');",'');rep("/^#(team|contacts)$/.test(location.hash)&&!CV?location.hash.slice(1):",'')
 # Ace is only for the owner
 cut('<div id="acesc" hidden','<div class="in" style="padding-top:12px;padding-bottom:12px"><div style="display:grid');rep("function sdraw(){aceTally();\n","function sdraw(){\n");rep("const GF={},GR={};","const GR={};");rep("${gbox(pick.g,pick.n)}${aceSay(pick)}","${gbox(pick.g,pick.n)}");cut("if(!CV)GF[x.n","}catch{}\n GR[")
 cut('<div id="candbox">','<h2 style="margin-top:30px" id="g-less">')
@@ -23,7 +23,7 @@ cut('<div id="ownbox">','<p class="soft" id="ver">')
 cut('<div id="cryhow">','<h2 style="margin-top:30px">Settings</h2>')
 cut('<h3>Opening a strong signal</h3>','<h2 style="margin-top:30px">Settings</h2>','<h3>Your 10 free signals</h3><p>A strong Swing signal shows as <b>NEW SIGNAL</b>. Tap <b>Show this signal</b> to see the pair, the direction and the steps. That uses 1 of your 10 free signals, and it stays open on this phone. After 10, new strong signals need a paid pack.</p><p>WAIT, signals that are not strong, Scalper and Day are always free.</p>\n<h3 id="g-buy">Buy more signals</h3><div id="paybox"></div>\n')
 rep('<button data-j="candles">Candles</button>','')
-for q in('crypto','news','price','team'):s,k=re.subn(rf'<button data-p="{q}">[^<]*</button>','',s);assert k==1
+for q in('crypto','news','price','team','contacts'):s,k=re.subn(rf'<button data-p="{q}">[^<]*</button>','',s);assert k==1
 cut('<div id="cvbar" hidden>','<dialog id="pay"')
 rep('Forex and crypto trades are saved only in this browser.','Your trades are saved only in this browser.')
 rep('<section id="p-style"><div class="in" style="padding-top:8px;padding-bottom:12px">','<section id="p-style"><div class="in" style="padding-top:10px;padding-bottom:12px"><div id="now" class="tr" role="status" style="margin-bottom:12px"></div>')

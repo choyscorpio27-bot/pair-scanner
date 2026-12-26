@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-26T21:12:00Z",
+ "updated": "2026-12-26T21:44:00Z",
  "run": {
   "start": "2026-12-26T14:30:00Z",
   "end": "2026-12-26T14:30:00Z"
@@ -43,7 +43,7 @@
    "role": "Buyers and testers",
    "job": "Writes the reply to every buyer message in a warm, honest way. You read it and send it.",
    "status": "done",
-   "doing": "Ready to write replies. Paste a buyer message on your private codes page."
+   "doing": "Working in the new Contacts tab. Paste a buyer message there and she finds the reply."
   },
   {
    "id": "rex",
@@ -72,7 +72,7 @@
    "steps": [
     "Ask a friend with Telegram to open the free app, then Guide, then Buy more signals.",
     "They tap Message us on Telegram and send the message.",
-    "Make a small gift code on your private codes page and send it to them.",
+    "Paste their message in Contacts, then make a small gift code and send it to them.",
     "They paste it in the app and check that the signals were added."
    ],
    "due": "2026-12-28",
@@ -211,6 +211,11 @@
   }
  ],
  "log": [
+  {
+   "at": "2026-12-26T21:44:00Z",
+   "who": "cora",
+   "text": "Moved into the new Contacts tab, with replies in English and Taglish and a list of buyers."
+  },
   {
    "at": "2026-12-26T21:12:00Z",
    "who": "cora",
