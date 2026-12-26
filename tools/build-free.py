@@ -50,6 +50,8 @@ rep("choch:'CHoCH',gtrend:'Gold trend'","choch:'',gtrend:''")
 rep("}alerts();\n","}\n")
 rep("register('sw.js')","register('../sw.js')")
 cut("if(CV){$('ownbox')","$('gjump').querySelectorAll");cut("if(CVT){$('cvbar')","const toC=")
+for x,y in(('Twelve Data key','Twelve Data API key'),('No key yet?','No API key yet?'),('That key was not accepted','That API key was not accepted'),('paste your key again','paste your API key again'),('Add your price key below','Add your Twelve Data API key below')):
+    assert x in s,x;s=s.replace(x,y)
 s=re.sub(r"\bCVT\b","false",s);s=re.sub(r"(?<![\w'])CV(?![\w'])","true",s)
 i=s.index('<script>{')+8;j=s.index('</script></body>');js=s[i:j]
 m=subprocess.run([os.environ.get('ESBUILD','esbuild'),'--minify','--target=es2020','--charset=utf8'],input=js,capture_output=True,text=True);assert m.returncode==0,m.stderr[:900]
