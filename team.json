@@ -1,8 +1,8 @@
 {
- "updated": "2026-12-26T22:27:00Z",
+ "updated": "2026-12-26T23:18:00Z",
  "run": {
-  "start": "2026-12-26T14:30:00Z",
-  "end": "2026-12-26T14:30:00Z"
+  "start": "2026-12-26T23:18:00Z",
+  "end": "2026-12-26T23:18:00Z"
  },
  "members": [
   {
@@ -19,7 +19,7 @@
    "role": "News and checking",
    "job": "Updates the news every weekday. Counts Ace's results a second time, so nobody checks his own work.",
    "status": "off",
-   "doing": "The next news update is on Monday. The first check of Ace's numbers is in January."
+   "doing": "The next news update is on Monday. In January she also checks the after-news count."
   },
   {
    "id": "finn",
@@ -59,7 +59,7 @@
    "role": "Trading",
    "job": "Owns the signals: studies them, counts wins and losses, and tests new ideas. No rule changes without your yes.",
    "status": "done",
-   "doing": "Counting strong signals from January 4, with the weaker hours counted apart."
+   "doing": "Tested about 100 strategies. Kept the news clock, dropped the hours warning. Counting starts January 4."
   }
  ],
  "tasks": [
@@ -211,7 +211,7 @@
    "who": "ace",
    "kind": "team",
    "title": "Count strong signals from January 4",
-   "why": "We compare the live results with the past test, good or bad. Weaker hours are counted apart.",
+   "why": "We compare the live results with the past test, good or bad. Signals after big news are counted apart.",
    "due": "2027-01-08",
    "status": "open"
   },
@@ -236,6 +236,16 @@
   }
  ],
  "log": [
+  {
+   "at": "2026-12-26T23:18:00Z",
+   "who": "ace",
+   "text": "Tested about 100 strategies on prices from 2005 to 2026. The best find: signals soon after big news won more often."
+  },
+  {
+   "at": "2026-12-26T23:18:00Z",
+   "who": "ace",
+   "text": "Removed the hours warning. On more years of prices it was only luck."
+  },
   {
    "at": "2026-12-26T22:27:00Z",
    "who": "max",
