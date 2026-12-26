@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-26T16:57:00Z",
+ "updated": "2026-12-26T21:12:00Z",
  "run": {
   "start": "2026-12-26T14:30:00Z",
   "end": "2026-12-26T14:30:00Z"
@@ -41,9 +41,9 @@
    "id": "cora",
    "name": "Cora",
    "role": "Buyers and testers",
-   "job": "Prepares replies, unlock steps, refunds and tester questions. You send them.",
+   "job": "Writes the reply to every buyer message in a warm, honest way. You read it and send it.",
    "status": "done",
-   "doing": "Waiting for your test of the buying steps."
+   "doing": "Ready to write replies. Paste a buyer message on your private codes page."
   },
   {
    "id": "rex",
@@ -51,7 +51,7 @@
    "role": "Rules and money",
    "job": "Follows the SEC, Twelve Data, Wise and hosting questions, and what each one costs.",
    "status": "off",
-   "doing": "Two emails to prepare: SEC and Twelve Data."
+   "doing": "The Wise, Twelve Data and SEC letters are in the January checklist, ready to send."
   },
   {
    "id": "ace",
@@ -70,10 +70,10 @@
    "title": "Test the buying steps on the real app",
    "why": "We need to know that a buyer never gets stuck.",
    "steps": [
-    "Open the free app, then Guide, then Buy more signals.",
-    "Tap Message us to pay and send the email.",
-    "Make a code on your private unlock codes page.",
-    "Paste the code in the app and check that the signals were added."
+    "Ask a friend with Telegram to open the free app, then Guide, then Buy more signals.",
+    "They tap Message us on Telegram and send the message.",
+    "Make a small gift code on your private codes page and send it to them.",
+    "They paste it in the app and check that the signals were added."
    ],
    "due": "2026-12-28",
    "url": "https://choyscorpio27-bot.github.io/pair-scanner/free/app/",
@@ -91,7 +91,7 @@
     "Send the address to Claude."
    ],
    "due": "2027-01-02",
-   "status": "open"
+   "status": "done"
   },
   {
    "id": "accounts",
@@ -140,9 +140,9 @@
    "id": "fix-email",
    "who": "finn",
    "kind": "fix",
-   "title": "Replace the test contact",
-   "why": "It is only for your test. It should be changed as soon as you finish.",
-   "label": "Waiting for the new contact",
+   "title": "Replace the test email",
+   "why": "Telegram is the main contact now. The email under it is still the test one.",
+   "label": "Waiting for the new email",
    "status": "open"
   },
   {
@@ -179,7 +179,7 @@
    "title": "Prepare the SEC and Twelve Data emails",
    "why": "Both answers decide what can be sold, and they can take weeks.",
    "due": "2026-12-29",
-   "status": "open"
+   "status": "done"
   },
   {
    "id": "videos",
@@ -211,6 +211,16 @@
   }
  ],
  "log": [
+  {
+   "at": "2026-12-26T21:12:00Z",
+   "who": "cora",
+   "text": "Started writing replies to buyers, and made the ready replies sound more natural."
+  },
+  {
+   "at": "2026-12-26T21:12:00Z",
+   "who": "finn",
+   "text": "Connected the message button in the free app to Telegram."
+  },
   {
    "at": "2026-12-26T16:57:00Z",
    "who": "finn",
