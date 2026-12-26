@@ -45,6 +45,8 @@ export const LESSONS=[
  'Count the costs: the spread, and a fee for each night.',
  'WAIT is also a decision. It is the most common one.']],
 ['What I tested and left out',[
+ 'The session trade from a video: New York breaks the Asian high, then falls to the London low. I tested it over 3,900 times. It won 41 to 49 of 100 and lost money after fees.',
+ 'After London breaks one side of Asia, the day ends the other way only 5 of 10 times. That is a coin flip.',
  'The 7 candle patterns: hammer, engulfing, doji, morning star, inside bar, tweezer and three soldiers. All 7 lost money on the 4-hour chart after fees. Good for reading a chart, not for signals.',
  'Smart money ideas and other common rules: 64 were tried in 3 separate periods. None made money in all 3.',
  'Your 7 research prompts: pullbacks, strong trends only, active hours, failed setups, waiting for an entry pattern and the dollar check all still lost. The journal is kept.',
@@ -61,6 +63,7 @@ export const LESSONS=[
  'New: waiting for a small pullback before entering. No gain, and you miss trades.',
  'New: other pairs agreeing or disagreeing, round numbers close by, the end of the month, and summer. Nothing I can trust.']],
 ['What I am watching',[
+ 'Hours: strong signals from the checks at 4 to 5 PM and 8 to 9 PM, Manila time, won 67 of 100. The other hours won 73. It did not help on the other pairs, so it may be luck. I only warn you for now.',
  'Fridays: strong signals on Fridays won 61 of 100, less than other days, in both the older and newer years. It is only 88 trades, so it is not a rule yet.',
  'The newest years: from 2023 to 2026, strong signals won 69 of 100 and were about even. I am watching if the small gain comes back.',
  'EUR/USD: it is not one of your 4 pairs, but its strong signals also won 71 of 100. A possible 5th pair.',
@@ -80,6 +83,7 @@ export const LESSONS=[
  'Lower US rates, falling bond yields, a weaker dollar or fear in the markets usually help gold.',
  'About half of the breaks past the high or low of the day before are gone by the end of the day.',
  'New York moves gold the most, then Asia, then London.',
+ 'On 56 of 100 days, gold makes its high or low of the day from 9 PM to 1 AM Manila time (8 PM to 12 AM in the US summer). It is a clue, not a signal. Never tighten your stop just before it.',
  'In the hour after the US jobs report, gold moves about twice as much as normal.',
  'The dollar explains gold today, but not tomorrow. The next day it was right 5 of 10 times.',
  'Gold needs a bigger demo balance. The smallest trade can risk $20 to $70.']],

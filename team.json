@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-26T22:08:00Z",
+ "updated": "2026-12-26T22:18:00Z",
  "run": {
   "start": "2026-12-26T14:30:00Z",
   "end": "2026-12-26T14:30:00Z"
@@ -59,7 +59,7 @@
    "role": "Trading expert and strategist",
    "job": "Studies every Swing signal, keeps the wins and losses on the Scorecard, and tests new ideas on old prices. He changes no trading rule without your yes.",
    "status": "done",
-   "doing": "Changed the Swing plan, as Joy asked, to win more often: about 71 of 100 in the past test, up from 34."
+   "doing": "Watching if signals at weaker hours keep winning less. He only warns for now."
   }
  ],
  "tasks": [
@@ -211,6 +211,11 @@
   }
  ],
  "log": [
+  {
+   "at": "2026-12-26T22:18:00Z",
+   "who": "ace",
+   "text": "Tested 2 videos about trading hours. Kept one warning, and left out the session trade because it lost money."
+  },
   {
    "at": "2026-12-26T22:08:00Z",
    "who": "finn",
