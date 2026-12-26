@@ -1,6 +1,6 @@
 // Checks team.json before it is published. Run: node tools/check-team.mjs
 import{readFileSync}from'node:fs';
-const t=JSON.parse(readFileSync('team.json','utf8')),raw=JSON.stringify(t),bad=[],has=(c,m)=>{if(!c)bad.push(m)},iso=x=>/^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ$/.test(x||''),ids=['max','sage','finn','luna','cora','rex'];
+const t=JSON.parse(readFileSync('team.json','utf8')),raw=JSON.stringify(t),bad=[],has=(c,m)=>{if(!c)bad.push(m)},iso=x=>/^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ$/.test(x||''),ids=['max','sage','finn','luna','cora','rex','ace'];
 has(iso(t.updated)&&Math.abs(Date.now()-Date.parse(t.updated))<2*36e5,'"updated" must be the current UTC time');
 has(t.run&&iso(t.run.start)&&(!t.run.end||iso(t.run.end)),'run needs start, and end when finished');
 has(t.members.map(m=>m.id).join()===ids.join(),'members must be exactly '+ids.join());

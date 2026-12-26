@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-26T14:30:00Z",
+ "updated": "2026-12-26T15:36:00Z",
  "run": {
   "start": "2026-12-26T14:30:00Z",
   "end": "2026-12-26T14:30:00Z"
@@ -52,6 +52,14 @@
    "job": "Follows the SEC, Twelve Data, Wise and hosting questions, and what each one costs.",
    "status": "off",
    "doing": "Two emails to prepare: SEC and Twelve Data."
+  },
+  {
+   "id": "ace",
+   "name": "Ace",
+   "role": "Trading expert and strategist",
+   "job": "Studies how strong signals really do, tests new ideas on old prices, and tells you what is worth changing. He changes no trading rule without your yes.",
+   "status": "done",
+   "doing": "Wrote the first strategy rule: judge the signals after 100 strong trades, not after one bad week."
   }
  ],
  "tasks": [
@@ -190,9 +198,24 @@
    "why": "We compare the live results with the past test, good or bad.",
    "due": "2027-01-08",
    "status": "open"
+  },
+  {
+   "id": "strategy-plan",
+   "who": "ace",
+   "kind": "team",
+   "title": "Prepare the January demo test plan",
+   "why": "So you know before January 4 what to write down, how much to risk on demo, and when a result really means something.",
+   "steps": [],
+   "due": "2027-01-02",
+   "status": "open"
   }
  ],
  "log": [
+  {
+   "at": "2026-12-26T15:36:00Z",
+   "who": "ace",
+   "text": "Joined the team and checked how many losses in a row are normal."
+  },
   {
    "at": "2026-12-26T14:15:00Z",
    "who": "finn",
