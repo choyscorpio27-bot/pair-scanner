@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-26T16:01:00Z",
+ "updated": "2026-12-26T16:35:00Z",
  "run": {
   "start": "2026-12-26T14:30:00Z",
   "end": "2026-12-26T14:30:00Z"
@@ -59,7 +59,7 @@
    "role": "Trading expert and strategist",
    "job": "Studies every Swing signal, keeps the wins and losses on the Scorecard, and tests new ideas on old prices. He changes no trading rule without your yes.",
    "status": "done",
-   "doing": "Learned 57 lessons, tested 14 new ideas on 10,106 past signals, and started the tally."
+   "doing": "Changed the Swing plan, as Joy asked, to win more often: about 71 of 100 in the past test, up from 34."
   }
  ],
  "tasks": [
@@ -211,6 +211,16 @@
   }
  ],
  "log": [
+  {
+   "at": "2026-12-26T16:35:00Z",
+   "who": "ace",
+   "text": "Tested 90 plans and 9 new ratings. Kept one change: only first signals, with a closer target."
+  },
+  {
+   "at": "2026-12-26T16:35:00Z",
+   "who": "sage",
+   "text": "Checked the new counting with a second program. All 2,626 trades matched."
+  },
   {
    "at": "2026-12-26T16:01:00Z",
    "who": "ace",

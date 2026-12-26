@@ -17,7 +17,7 @@ cut('<section id="p-price" hidden>','<section id="p-guide" hidden>','<section id
 cut('<section id="p-team" hidden>','<section id="p-price" hidden></section>');cut('.tm{display:grid;','</style></head><body>')
 rep("if($('p-team')){$('p-team').hidden=p!=='team';if(p==='team')team()}",'');rep("else if(h==='#team')page('team');",'');rep("location.hash==='#team'&&!CV?'team':",'')
 # Ace is only for the owner
-cut('<div id="acesc" hidden','<div class="in" style="padding-top:12px;padding-bottom:12px"><div style="display:grid');rep("function sdraw(){aceTally();\n","function sdraw(){\n");rep("const GF={},GR={};","const GR={};");rep("${gbox(pick.g)}${aceSay(pick)}","${gbox(pick.g)}");cut("if(!CV)GF[x.n","}catch{}\n GR[")
+cut('<div id="acesc" hidden','<div class="in" style="padding-top:12px;padding-bottom:12px"><div style="display:grid');rep("function sdraw(){aceTally();\n","function sdraw(){\n");rep("const GF={},GR={};","const GR={};");rep("${gbox(pick.g,pick.n)}${aceSay(pick)}","${gbox(pick.g,pick.n)}");cut("if(!CV)GF[x.n","}catch{}\n GR[")
 cut('<div id="candbox">','<h2 style="margin-top:30px" id="g-less">')
 cut('<div id="ownbox">','<p class="soft" id="ver">')
 cut('<div id="cryhow">','<h2 style="margin-top:30px">Settings</h2>')
