@@ -1,0 +1,233 @@
+{
+ "updated": "2026-12-26T14:30:00Z",
+ "run": {
+  "start": "2026-12-26T14:30:00Z",
+  "end": "2026-12-26T14:30:00Z",
+  "next": "2026-12-28T07:36:00Z"
+ },
+ "members": [
+  {
+   "id": "max",
+   "name": "Max",
+   "role": "Manager and final checker",
+   "job": "Plans the week, checks everything before you see it, and writes one short report.",
+   "status": "done",
+   "doing": "Set up this team and the list below."
+  },
+  {
+   "id": "sage",
+   "name": "Sage",
+   "role": "Signals and news",
+   "job": "Updates the news every weekday. Counts how strong signals really do.",
+   "status": "off",
+   "doing": "Counting starts on January 4, when Swing signals return."
+  },
+  {
+   "id": "finn",
+   "name": "Finn",
+   "role": "App and website",
+   "job": "Checks both apps and the website, finds problems and plans the fix. He asks you before he changes anything.",
+   "status": "done",
+   "doing": "Finished the free app, its website and the unlock codes."
+  },
+  {
+   "id": "luna",
+   "name": "Luna",
+   "role": "Marketing",
+   "job": "Writes the posts and video scripts, and watches which ones people like.",
+   "status": "done",
+   "doing": "The launch kit is ready. Next are the first 3 videos."
+  },
+  {
+   "id": "cora",
+   "name": "Cora",
+   "role": "Buyers and testers",
+   "job": "Prepares replies, unlock steps, refunds and tester questions. You send them.",
+   "status": "done",
+   "doing": "Waiting for your test of the buying steps."
+  },
+  {
+   "id": "rex",
+   "name": "Rex",
+   "role": "Rules and money",
+   "job": "Follows the SEC, Twelve Data, Wise and hosting questions, and what each one costs.",
+   "status": "off",
+   "doing": "Two emails to prepare: SEC and Twelve Data."
+  }
+ ],
+ "tasks": [
+  {
+   "id": "test-buying",
+   "who": "cora",
+   "kind": "joy",
+   "title": "Test the buying steps on the real app",
+   "why": "We need to know that a buyer never gets stuck.",
+   "steps": [
+    "Open the free app, then Guide, then Buy more signals.",
+    "Tap Message us to pay and send the email.",
+    "Make a code on your private unlock codes page.",
+    "Paste the code in the app and check that the signals were added."
+   ],
+   "due": "2026-12-28",
+   "url": "https://choyscorpio27-bot.github.io/pair-scanner/free/app/",
+   "link": "Open the free app",
+   "status": "open"
+  },
+  {
+   "id": "buyer-contact",
+   "who": "cora",
+   "kind": "joy",
+   "title": "Choose where buyers write to you",
+   "why": "The app shows your test email in public now. Use a new business email or a Facebook Page before the launch.",
+   "steps": [
+    "Make a new email or a Facebook Page for FX Scanner.",
+    "Send the address to Claude."
+   ],
+   "due": "2027-01-02",
+   "status": "open"
+  },
+  {
+   "id": "accounts",
+   "who": "luna",
+   "kind": "joy",
+   "title": "Open the YouTube and TikTok accounts",
+   "why": "The videos need a place to go before January 4.",
+   "steps": [
+    "Use the name FX Pair Scanner.",
+    "Add the logo, the profile text and the free website link."
+   ],
+   "due": "2027-01-02",
+   "url": "https://claude.ai/artifact/FwBg9cLobAfjYP5fVgkAnu",
+   "link": "Open the launch kit",
+   "status": "open"
+  },
+  {
+   "id": "testers",
+   "who": "cora",
+   "kind": "joy",
+   "title": "Message 5 people to test the app",
+   "why": "Their questions show us what is confusing.",
+   "steps": [
+    "Copy the tester message from the launch kit.",
+    "Send it to 5 people you know, one by one."
+   ],
+   "due": "2027-01-03",
+   "url": "https://claude.ai/artifact/FwBg9cLobAfjYP5fVgkAnu",
+   "link": "Open the launch kit",
+   "status": "open"
+  },
+  {
+   "id": "wise",
+   "who": "rex",
+   "kind": "joy",
+   "title": "Check if Wise approved the business account",
+   "why": "A personal Wise account cannot be used for sales.",
+   "steps": [
+    "Open Wise and look at the business account status.",
+    "Tell the team: approved, waiting or refused."
+   ],
+   "due": "2027-01-08",
+   "status": "open"
+  },
+  {
+   "id": "fix-email",
+   "who": "finn",
+   "kind": "fix",
+   "title": "Replace the test contact",
+   "why": "It is only for your test. It should be changed as soon as you finish.",
+   "label": "Waiting for the new contact",
+   "status": "open"
+  },
+  {
+   "id": "fix-reset",
+   "who": "finn",
+   "kind": "fix",
+   "title": "Make the free limit stronger",
+   "why": "It works for normal use. Real client logins would make it solid.",
+   "label": "Fix before selling",
+   "status": "open"
+  },
+  {
+   "id": "fix-code",
+   "who": "finn",
+   "kind": "fix",
+   "title": "Protect the signals better",
+   "why": "A private server would keep the work behind the signals safe.",
+   "label": "Fix before selling",
+   "status": "open"
+  },
+  {
+   "id": "fix-host",
+   "who": "finn",
+   "kind": "fix",
+   "title": "The app must move to new hosting",
+   "why": "GitHub does not allow selling from its free hosting.",
+   "label": "Fix before selling",
+   "status": "open"
+  },
+  {
+   "id": "emails",
+   "who": "rex",
+   "kind": "team",
+   "title": "Prepare the SEC and Twelve Data emails",
+   "why": "Both answers decide what can be sold, and they can take weeks.",
+   "due": "2026-12-29",
+   "status": "open"
+  },
+  {
+   "id": "videos",
+   "who": "luna",
+   "kind": "team",
+   "title": "Prepare videos 1, 2 and 3",
+   "why": "The hammer candle, 7 candle patterns, and scalping counted.",
+   "due": "2027-01-02",
+   "status": "open"
+  },
+  {
+   "id": "score",
+   "who": "sage",
+   "kind": "team",
+   "title": "Count strong signals from January 4",
+   "why": "We compare the live results with the past test, good or bad.",
+   "due": "2027-01-08",
+   "status": "open"
+  }
+ ],
+ "log": [
+  {
+   "at": "2026-12-26T14:15:00Z",
+   "who": "finn",
+   "text": "Added why and how to get the API key, and the message button."
+  },
+  {
+   "at": "2026-12-26T13:22:00Z",
+   "who": "finn",
+   "text": "Added the list of pairs with a strong signal at the top of the free app."
+  },
+  {
+   "at": "2026-12-26T13:22:00Z",
+   "who": "cora",
+   "text": "Made the private page for unlock codes."
+  },
+  {
+   "at": "2026-12-26T12:42:00Z",
+   "who": "finn",
+   "text": "Set the free app to 10 free signals."
+  },
+  {
+   "at": "2026-12-26T08:57:00Z",
+   "who": "finn",
+   "text": "Put the free app and its website live."
+  },
+  {
+   "at": "2026-12-26T08:49:00Z",
+   "who": "luna",
+   "text": "Finished the free launch kit."
+  },
+  {
+   "at": "2026-12-25T06:06:00Z",
+   "who": "sage",
+   "text": "Updated the news and the big-news calendar."
+  }
+ ]
+}
