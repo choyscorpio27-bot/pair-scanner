@@ -23,6 +23,8 @@ s,k=re.subn(r'<tr><td[^>]*><b>Locked</b></td><td>.*?</td></tr>','',s);assert k==
 for q in('crypto','news','price'):s,k=re.subn(rf'<button data-p="{q}">[^<]*</button>','',s);assert k==1
 cut('<div id="cvbar" hidden>','<script>{')
 rep('Forex and crypto trades are saved only in this browser.','Your trades are saved only in this browser.')
+rep('</header>','</header><p id="beta" style="max-width:none;margin:2px 0 0;text-align:center;font-size:14px;color:var(--soft)">Free while we\'re testing</p>')
+rep('It is free.</p>','It is free while we are testing.</p>',2)
 # ---- script
 rep("'pls-'+k","'fxf-'+k",2);rep("'pls-up'","'fxf-up'",2)
 cut('// ---------- Client view: chosen tabs',"const PAIRS=","const CTAB=p=>['trade','score','guide'].includes(p),sigKey=x=>0;\n")
