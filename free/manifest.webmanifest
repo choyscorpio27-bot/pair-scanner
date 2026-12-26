@@ -1,8 +1,8 @@
 {
   "id": "./app/",
-  "name": "FX Pair Scanner Free",
+  "name": "FX Scanner",
   "short_name": "FX Scanner",
-  "description": "Free forex practice for demo accounts: clear BUY, SELL or WAIT.",
+  "description": "Forex practice for demo accounts: clear BUY, SELL or WAIT.",
   "start_url": "./app/",
   "scope": "./",
   "display": "standalone",
