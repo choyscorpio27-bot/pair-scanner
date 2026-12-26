@@ -89,8 +89,15 @@ export const LESSONS=[
  'Closing after 5 days, or following the price with a moving stop. Slightly worse.',
  'Waiting for a small pullback before entering. No gain, and you miss trades.',
  'Other pairs agreeing or disagreeing, round numbers close by, the end of the month, and summer. Nothing I can trust.']],
+['January plan',[
+ 'Start on January 4. Take only STRONG signals on your 4 pairs, and skip the ones where I say skip.',
+ 'Same small size on every trade. Demo only.',
+ 'After 30 trades: 16 wins or fewer means stop, and ask me for a review.',
+ 'After 50 trades: 29 wins or fewer means stop.',
+ 'After 100 trades: 62 or fewer means the signals do not work now. From 63 to 74 means about even, so it stays practice. 75 or more is a real good sign.',
+ 'You do not need to take every trade. The Scorecard counts every strong signal for you, so the test goes on while you work.']],
 ['What I am watching',[
- 'Gold, daily chart: buy a close above the highest price of 55 days, or sell below the lowest, with the target at half the stop. It won 78 of 100 in 262 trades from 2006 to 2026, and came out ahead. It gives about 1 trade a month. In 2023 it won only 11 of 18, and on silver it was about even. Not in the app yet.',
+ 'Gold, daily chart: buy a close above the highest price of 55 days, or sell below the lowest, with the target at half the stop. It won 78 of 100 in 262 trades from 2006 to 2026, and came out ahead. It gives about 1 trade a month. In 2023 it won only 11 of 18, and on silver it was about even. I left it out of the app: the smallest trade risks $25 to $84, so you need about $5,000 to stay at 1%.',
  'Fridays: strong signals on Fridays won 62 of 100, and 68 on other days, from 2010 to 2026. It is only 149 trades, so it is not a rule yet.',
  'The newest years: from 2023 to 2026, strong signals won 69 of 100 and were about even. I am watching if the small gain comes back.',
  'EUR/USD: it is not one of your 4 pairs, but its strong signals also won 71 of 100. A possible 5th pair.',

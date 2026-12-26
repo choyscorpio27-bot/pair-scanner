@@ -1,8 +1,8 @@
 {
- "updated": "2026-12-26T23:18:00Z",
+ "updated": "2026-12-26T23:42:00Z",
  "run": {
-  "start": "2026-12-26T23:18:00Z",
-  "end": "2026-12-26T23:18:00Z"
+  "start": "2026-12-26T23:41:00Z",
+  "end": "2026-12-26T23:41:00Z"
  },
  "members": [
   {
@@ -35,7 +35,7 @@
    "role": "Marketing",
    "job": "Talks to everyone in public: posts, videos and the launch kit. Rex checks her claims before you post.",
    "status": "done",
-   "doing": "The launch kit is ready. Next are the first 3 videos."
+   "doing": "Added 2 new video scripts: 100 strategies tested, and trying to break our own app."
   },
   {
    "id": "cora",
@@ -59,7 +59,7 @@
    "role": "Trading",
    "job": "Owns the signals: studies them, counts wins and losses, and tests new ideas. No rule changes without your yes.",
    "status": "done",
-   "doing": "Tested about 100 strategies. Kept the news clock, dropped the hours warning. Counting starts January 4."
+   "doing": "The January plan is ready in his brain. Counting starts January 4."
   }
  ],
  "tasks": [
@@ -232,10 +232,25 @@
    "why": "So you know before January 4 what to write down, how much to risk on demo, and when a result really means something.",
    "steps": [],
    "due": "2027-01-02",
-   "status": "open"
+   "status": "done"
   }
  ],
  "log": [
+  {
+   "at": "2026-12-26T23:42:00Z",
+   "who": "luna",
+   "text": "Wrote 2 new video scripts from the big test. They are in the launch kit as videos 8 and 9."
+  },
+  {
+   "at": "2026-12-26T23:41:00Z",
+   "who": "ace",
+   "text": "Finished the January plan, with clear numbers for when to stop. Left the 55-day gold signal out: too big for a small balance."
+  },
+  {
+   "at": "2026-12-26T23:41:00Z",
+   "who": "rex",
+   "text": "Added the older, weaker test result to the website, the sales page and the launch kit."
+  },
   {
    "at": "2026-12-26T23:18:00Z",
    "who": "ace",
