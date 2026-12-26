@@ -1,17 +1,17 @@
 // Ace: studies each signal, keeps the tally on the Scorecard, and holds every lesson so far. Owner only: the free app never loads this file.
-// He never makes, changes or removes a signal. ace-past.bin holds 10,106 past Swing signals, November 2012 to September 2026, with their results after fees.
+// He never makes, changes or removes a signal. ace-past.bin holds 10,836 past first Swing signals, November 2012 to September 2026, with their results after fees, using the rule from December 27, 2026.
 export const FOUR=['USD/JPY','USD/CAD','EUR/JPY','GBP/JPY'];
-const PN=['EUR/USD','GBP/USD','USD/JPY','AUD/USD','USD/CAD','USD/CHF','EUR/JPY','GBP/JPY','XAU/USD'],DAY=864e5,WIN=.363;
-const MU=[1.0367, 1.0076, 0.71645, 9.6453, 11.269, 11.231, 12.23, 0.12584, 1.3698, 0.52405],SD=[0.31186, 0.20023, 0.35078, 5.8049, 14.175, 30.914, 52.88, 0.52869, 1.0047, 0.49942];
+const PN=['EUR/USD','GBP/USD','USD/JPY','AUD/USD','USD/CAD','USD/CHF','EUR/JPY','GBP/JPY','XAU/USD'],DAY=864e5,WIN=.706;
+const MU=[0.99938, 0.99997, 0.62802, 7.9417, 9.5568, 9.2349, 9.9716, 0.14328, 1.3508, 0.52399],SD=[0.28065, 0.19663, 0.28858, 4.6202, 13.717, 30.184, 51.807, 0.52264, 0.97769, 0.49942];
 const FROM=Date.UTC(2016,0,1);
 let A=null,wait=null;
 export function load(){return A?Promise.resolve(A):wait||(wait=fetch('ace-past.bin').then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).then(b=>{
  const v=new DataView(b),n=b.byteLength/18|0,q=new Float32Array(n*12),L=[];
  for(let i=0;i<n;i++){const o=i*18,h=v.getUint8(o+7)/24*2*Math.PI;q[i*12]=Math.sin(h);q[i*12+1]=Math.cos(h);for(let k=0;k<10;k++)q[i*12+2+k]=v.getInt8(o+8+k)/31;const p=v.getUint8(o+4);L.push({t:v.getUint32(o,true)*6e4,n:PN[p>>1],d:p&1?1:-1,g:v.getUint8(o+5),r:v.getUint8(o+6)/50-2})}
  return A={q,L}}).catch(e=>{wait=null;throw e}))}
-// the 100 past moments that looked most like this one, only from before it
-export function lookBack(f,t,N=100){const{q,L}=A,h=f[0]/24*2*Math.PI,x=[Math.sin(h),Math.cos(h),...MU.map((m,i)=>Math.max(-4,Math.min(4,(f[i+1]-m)/SD[i])))],D=[];
- for(let i=0;i<L.length&&L[i].t<t-DAY/2;i++){let s=0;for(let k=0;k<12;k++)s+=(q[i*12+k]-x[k])**2;D.push([s,i])}
+// the 100 past moments that looked most like this one, only from before it. Gold is compared with gold, because its target is different
+export function lookBack(f,t,gold,N=100){const{q,L}=A,h=f[0]/24*2*Math.PI,x=[Math.sin(h),Math.cos(h),...MU.map((m,i)=>Math.max(-4,Math.min(4,(f[i+1]-m)/SD[i])))],D=[];
+ for(let i=0;i<L.length&&L[i].t<t-DAY/2;i++){if((L[i].n==='XAU/USD')!==!!gold)continue;let s=0;for(let k=0;k<12;k++)s+=(q[i*12+k]-x[k])**2;D.push([s,i])}
  D.sort((a,b)=>a[0]-b[0]);const T=D.slice(0,N).map(z=>L[z[1]]);return{n:T.length,w:T.filter(z=>z.r>0).length,near:T[0]}}
 // strong signals on her 4 pairs in the same week of the year, 2016 to 2025
 export function sameWeek(now){const y0=Date.UTC(new Date(now).getUTCFullYear(),0,1),k=(now-y0)/DAY,T=A.L.filter(x=>x.g===1&&FOUR.includes(x.n)&&x.t>=FROM&&(()=>{const a=(x.t-Date.UTC(new Date(x.t).getUTCFullYear(),0,1))/DAY-k;return a>=0&&a<7})());return{n:T.length,w:T.filter(x=>x.r>0).length,y:[...new Set(T.map(x=>new Date(x.t).getUTCFullYear()))].length}}
@@ -31,10 +31,11 @@ export function reading(T){ // T: results in order, plus or minus
 export const LESSONS=[
 ['What I use on every signal',[
  'Wait until a 4-hour candle closes above the highest, or below the lowest, price of the 20 candles before it. A touch is not enough.',
- 'Rate the strength before anything else. On your 4 pairs, strong signals won 36 of 100. The rest won 34 of 100 and lost a little. Skip the rest.',
+ 'Take only the first breakout. If the price already broke out the same way in the last 4 candles, it is a repeat. Strong repeats won only 31 of 100 with the old target and lost money.',
+ 'Rate the strength before anything else. On your 4 pairs, 71 of 100 strong signals won and came out slightly ahead. The rest won 66 of 100 and lost money. Skip the rest.',
  'Trade only the pairs that passed the older test: USD/JPY, USD/CAD, EUR/JPY and GBP/JPY.',
  'Set the stop before you enter. It sits 1.75 average candles away, and never more than 1.2% of the price.',
- 'The target is twice the stop. That is why 36 wins of 100 can still come out slightly ahead.',
+ 'For currencies, the target is half the stop distance. It is hit more often, but one loss costs about two wins. For gold, the target stays twice the stop.',
  'Risk about 0.25% of the balance, or 0.5% on Normal. Never more than 1%.',
  'No more than 2 trades open, and never the same bet twice. EUR/JPY and GBP/JPY often move together.',
  'Stop for the day after 2 losses.',
@@ -49,27 +50,32 @@ export const LESSONS=[
  'Your 7 research prompts: pullbacks, strong trends only, active hours, failed setups, waiting for an entry pattern and the dollar check all still lost. The journal is kept.',
  'More than 2,500 fast rules on the 15-minute chart. None of the plain ones made money in the older years.',
  'Winning 90 of 100 with a tiny target: it lost 420 times the risk, because one loss wipes out many small wins.',
+ 'Winning 84 to 87 of 100 with a far stop and a small target: it lost a little, because one loss wipes out 6 or 7 wins.',
  'A closer stop on Scalper lost about 3 times as much. Normal price movement hits it.',
- 'Bigger targets and adding to winners did not help.',
+ 'Adding to winners did not help.',
  'New: looking for similar past moments. The 100 closest did not predict the next result, so I show them as history only.',
  'New: moving the stop to the entry price after the trade is up by the amount risked. No gain.',
- 'New: a target of 1.5 or 3 times the risk. No clear gain.',
+ 'New: a smarter rating with 36 market facts, and 7 ratings voting together. Neither did better than the simple rating I use now.',
+ 'New: trades on any candle, not only breakouts. They lost a little, even the best-rated ones.',
  'New: closing after 5 days, or following the price with a moving stop. Slightly worse.',
  'New: waiting for a small pullback before entering. No gain, and you miss trades.',
  'New: other pairs agreeing or disagreeing, round numbers close by, the end of the month, and summer. Nothing I can trust.']],
 ['What I am watching',[
- 'Fridays: strong signals on Fridays lost a little in the past, in both the older and newer years. It is only 244 trades, so it is not a rule yet.',
- 'After a win on the same pair, the next strong signal won 36 of 100, against 40 after a loss. It may be luck.',
+ 'Fridays: strong signals on Fridays won 61 of 100, less than other days, in both the older and newer years. It is only 88 trades, so it is not a rule yet.',
+ 'The newest years: from 2023 to 2026, strong signals won 69 of 100 and were about even. I am watching if the small gain comes back.',
+ 'EUR/USD: it is not one of your 4 pairs, but its strong signals also won 71 of 100. A possible 5th pair.',
  'CHoCH, from your video: the trend breaks its last low or high. I am counting 100 new trades first.',
  'Gold trend, the best of 24 gold rules. Most of its money came from a few strong years, so I only watch it.',
  'Day trader: about even in the past. Fine for practice.',
  'Scalper: it lost a little. You wanted it to stay, so use it only to practise the steps.']],
 ['What to expect',[
- 'Most trades lose. About 64 of 100 strong signals lose, and that is normal.',
- 'In 100 trades, 8 losses in a row is normal. The worst run in the past test was 13.',
+ 'About 7 of every 10 strong signals win. But one loss is as big as about two wins, so you need about 70 of 100 just to be even.',
+ 'Winning often feels good, but watch the money, not only the wins.',
+ '3 losses in a row is normal in 100 trades. The worst run in the past test was 6.',
  'About 8 strong signals come each month, so 100 trades takes about a year.',
- 'After 8 trades, even this plan is behind about 4 times in 10. After 100, about 3 times in 10.',
- 'The edge is small and could be luck. Nobody can promise that you win.']],
+ 'With $2.50 at risk, 100 trades made about $5 in the past test. It could easily be luck.',
+ 'If your broker has a wide spread, the small gain disappears. Look for 1.5 pips or less.',
+ 'Nobody can promise that you win.']],
 ['Gold',[
  'Lower US rates, falling bond yields, a weaker dollar or fear in the markets usually help gold.',
  'About half of the breaks past the high or low of the day before are gone by the end of the day.',
@@ -83,7 +89,7 @@ export const LESSONS=[
  'It can say WAIT for months. Staying out was the best thing it did.']],
 ['From famous traders',[
  'Bruce Kovner: risk very little, set the stop first, and avoid similar bets.',
- 'George Soros and Stanley Druckenmiller: win more when right than you lose when wrong.',
+ 'George Soros and Stanley Druckenmiller: win more when right than you lose when wrong. We do this only on gold.',
  'Bill Lipschutz: expect to be wrong often.',
  'John R. Taylor Jr.: follow the same fixed rule each time.',
  'Andrew Krieger made one huge bet with borrowed money. Do not copy that.']],
@@ -93,5 +99,6 @@ export const LESSONS=[
  'Is the price still inside the entry range?',
  'Are the stop and target typed in?',
  'Is the size the one the app gave you?',
+ 'Is the spread 1.5 pips or less?',
  'If one answer is no, skip it. There is always another trade.']]];
 export const COUNT=LESSONS.reduce((a,[,L])=>a+L.length,0);
