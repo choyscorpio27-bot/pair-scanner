@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-26T22:18:00Z",
+ "updated": "2026-12-26T22:27:00Z",
  "run": {
   "start": "2026-12-26T14:30:00Z",
   "end": "2026-12-26T14:30:00Z"
@@ -8,32 +8,32 @@
   {
    "id": "max",
    "name": "Max",
-   "role": "Manager and final checker",
-   "job": "Plans the week, checks everything before you see it, and writes one short report.",
+   "role": "Manager",
+   "job": "Decides who does what and by when, and gives you one short report. He does none of the work himself.",
    "status": "done",
-   "doing": "Set up this team and the list below."
+   "doing": "Made every role clear, so no two people do the same job."
   },
   {
    "id": "sage",
    "name": "Sage",
-   "role": "Signals and news",
-   "job": "Updates the news every weekday. Counts how strong signals really do.",
+   "role": "News and checking",
+   "job": "Updates the news every weekday. Counts Ace's results a second time, so nobody checks his own work.",
    "status": "off",
-   "doing": "Counting starts on January 4, when Swing signals return."
+   "doing": "The next news update is on Monday. The first check of Ace's numbers is in January."
   },
   {
    "id": "finn",
    "name": "Finn",
    "role": "App and website",
-   "job": "Checks both apps and the website, finds problems and plans the fix. He asks you before he changes anything.",
+   "job": "Builds, tests and fixes the apps, the website and the codes page. He asks you before he changes anything.",
    "status": "done",
-   "doing": "Finished the free app, its website and the unlock codes."
+   "doing": "Waiting for your new email address, to replace the test one."
   },
   {
    "id": "luna",
    "name": "Luna",
    "role": "Marketing",
-   "job": "Writes the posts and video scripts, and watches which ones people like.",
+   "job": "Talks to everyone in public: posts, videos and the launch kit. Rex checks her claims before you post.",
    "status": "done",
    "doing": "The launch kit is ready. Next are the first 3 videos."
   },
@@ -41,25 +41,25 @@
    "id": "cora",
    "name": "Cora",
    "role": "Buyers and testers",
-   "job": "Writes the reply to every buyer message in a warm, honest way. You read it and send it.",
+   "job": "Talks to one person at a time: buyer replies, codes, refunds and testers. You press send. Bugs go to Finn.",
    "status": "done",
-   "doing": "Working in the new Contacts tab. Paste a buyer message there and she finds the reply."
+   "doing": "Working in the Contacts tab. Paste a buyer message there and she finds the reply."
   },
   {
    "id": "rex",
    "name": "Rex",
    "role": "Rules and money",
-   "job": "Follows the SEC, Twelve Data, Wise and hosting questions, and what each one costs.",
+   "job": "Follows the SEC, Twelve Data and Wise, and what everything costs. He tells you when all the answers are in.",
    "status": "off",
-   "doing": "The Wise, Twelve Data and SEC letters are in the January checklist, ready to send."
+   "doing": "The 3 letters are ready. He is waiting for you to send them."
   },
   {
    "id": "ace",
    "name": "Ace",
-   "role": "Trading expert and strategist",
-   "job": "Studies every Swing signal, keeps the wins and losses on the Scorecard, and tests new ideas on old prices. He changes no trading rule without your yes.",
+   "role": "Trading",
+   "job": "Owns the signals: studies them, counts wins and losses, and tests new ideas. No rule changes without your yes.",
    "status": "done",
-   "doing": "Watching if signals at weaker hours keep winning less. He only warns for now."
+   "doing": "Counting strong signals from January 4, with the weaker hours counted apart."
   }
  ],
  "tasks": [
@@ -78,6 +78,22 @@
    "due": "2026-12-28",
    "url": "https://choyscorpio27-bot.github.io/pair-scanner/free/app/",
    "link": "Open the free app",
+   "status": "open"
+  },
+  {
+   "id": "send-letters",
+   "who": "rex",
+   "kind": "joy",
+   "title": "Send the 3 letters: Wise, Twelve Data and SEC",
+   "why": "We cannot sell until they answer, and that can take weeks.",
+   "steps": [
+    "Open the January checklist.",
+    "Copy each letter, add your details and send it.",
+    "Tell the team when each one is sent."
+   ],
+   "due": "2026-12-28",
+   "url": "https://claude.ai/artifact/YYALDA3uwwZbpGKaPNv3Ga",
+   "link": "Open the checklist",
    "status": "open"
   },
   {
@@ -192,11 +208,20 @@
   },
   {
    "id": "score",
-   "who": "sage",
+   "who": "ace",
    "kind": "team",
    "title": "Count strong signals from January 4",
-   "why": "We compare the live results with the past test, good or bad.",
+   "why": "We compare the live results with the past test, good or bad. Weaker hours are counted apart.",
    "due": "2027-01-08",
+   "status": "open"
+  },
+  {
+   "id": "check-count",
+   "who": "sage",
+   "kind": "team",
+   "title": "Count Ace's January results a second time",
+   "why": "If both counts match, you can trust the number on the Scorecard.",
+   "due": "2027-01-29",
    "status": "open"
   },
   {
@@ -211,6 +236,11 @@
   }
  ],
  "log": [
+  {
+   "at": "2026-12-26T22:27:00Z",
+   "who": "max",
+   "text": "Made each role clear. Ace now does all the counting, and Sage checks his numbers."
+  },
   {
    "at": "2026-12-26T22:18:00Z",
    "who": "ace",
