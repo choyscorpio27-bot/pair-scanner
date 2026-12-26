@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-26T15:36:00Z",
+ "updated": "2026-12-26T16:01:00Z",
  "run": {
   "start": "2026-12-26T14:30:00Z",
   "end": "2026-12-26T14:30:00Z"
@@ -57,9 +57,9 @@
    "id": "ace",
    "name": "Ace",
    "role": "Trading expert and strategist",
-   "job": "Studies how strong signals really do, tests new ideas on old prices, and tells you what is worth changing. He changes no trading rule without your yes.",
+   "job": "Studies every Swing signal, keeps the wins and losses on the Scorecard, and tests new ideas on old prices. He changes no trading rule without your yes.",
    "status": "done",
-   "doing": "Wrote the first strategy rule: judge the signals after 100 strong trades, not after one bad week."
+   "doing": "Learned 57 lessons, tested 14 new ideas on 10,106 past signals, and started the tally."
   }
  ],
  "tasks": [
@@ -211,6 +211,21 @@
   }
  ],
  "log": [
+  {
+   "at": "2026-12-26T16:01:00Z",
+   "who": "ace",
+   "text": "Tested 14 new ideas on old prices. None was clearly better, so the rules stay the same."
+  },
+  {
+   "at": "2026-12-26T16:01:00Z",
+   "who": "ace",
+   "text": "Took over the Scorecard tally and started studying each signal."
+  },
+  {
+   "at": "2026-12-26T16:01:00Z",
+   "who": "finn",
+   "text": "Built the trading floor with the huge TV and the time machine."
+  },
   {
    "at": "2026-12-26T15:36:00Z",
    "who": "ace",
