@@ -28,6 +28,7 @@ cut('<div id="cvbar" hidden>','<dialog id="pay"')
 rep('Forex and crypto trades are saved only in this browser.','Your trades are saved only in this browser.')
 rep('<section id="p-style"><div class="in" style="padding-top:8px;padding-bottom:12px">','<section id="p-style"><div class="in" style="padding-top:10px;padding-bottom:12px"><div id="now" class="tr" role="status" style="margin-bottom:12px"></div>')
 rep('It is free.</p>','Your first 10 strong signals are free.</p>',2)
+rep('Sofia+Sans+Condensed:wght@600;800&','Sofia+Sans+Condensed:wght@800&')
 # ---- script
 rep("'pls-'+k","'fxf-'+k",2);rep("'pls-up'","'fxf-up'",2)
 cut('// ---------- Client view: chosen tabs',"const PAIRS=","""const CTAB=p=>['trade','score','guide'].includes(p),FREE=10,SHOP={open:false,packs:[{n:10,p:5,w:''},{n:30,p:12,w:''},{n:100,p:29,w:''}]};
