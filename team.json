@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-26T23:42:00Z",
+ "updated": "2026-12-26T23:51:00Z",
  "run": {
   "start": "2026-12-26T23:41:00Z",
   "end": "2026-12-26T23:41:00Z"
@@ -49,9 +49,9 @@
    "id": "rex",
    "name": "Rex",
    "role": "Rules and money",
-   "job": "Follows the SEC, Twelve Data and Wise, and what everything costs. He tells you when all the answers are in.",
+   "job": "Follows the rules, the Wise account and what everything costs. He tells you when something changes.",
    "status": "off",
-   "doing": "The 3 letters are ready. He is waiting for you to send them."
+   "doing": "Next, he checks what the new hosting would cost."
   },
   {
    "id": "ace",
@@ -78,22 +78,6 @@
    "due": "2026-12-28",
    "url": "https://choyscorpio27-bot.github.io/pair-scanner/free/app/",
    "link": "Open the free app",
-   "status": "open"
-  },
-  {
-   "id": "send-letters",
-   "who": "rex",
-   "kind": "joy",
-   "title": "Send the 3 letters: Wise, Twelve Data and SEC",
-   "why": "We cannot sell until they answer, and that can take weeks.",
-   "steps": [
-    "Open the January checklist.",
-    "Copy each letter, add your details and send it.",
-    "Tell the team when each one is sent."
-   ],
-   "due": "2026-12-28",
-   "url": "https://claude.ai/artifact/YYALDA3uwwZbpGKaPNv3Ga",
-   "link": "Open the checklist",
    "status": "open"
   },
   {
@@ -189,15 +173,6 @@
    "status": "open"
   },
   {
-   "id": "emails",
-   "who": "rex",
-   "kind": "team",
-   "title": "Prepare the SEC and Twelve Data emails",
-   "why": "Both answers decide what can be sold, and they can take weeks.",
-   "due": "2026-12-29",
-   "status": "done"
-  },
-  {
    "id": "videos",
    "who": "luna",
    "kind": "team",
@@ -236,6 +211,11 @@
   }
  ],
  "log": [
+  {
+   "at": "2026-12-26T23:51:00Z",
+   "who": "max",
+   "text": "Took the letters off the list, as Joy asked."
+  },
   {
    "at": "2026-12-26T23:42:00Z",
    "who": "luna",
