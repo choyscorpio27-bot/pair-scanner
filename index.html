@@ -177,7 +177,7 @@ const CRK=CVT?'crt':'cr';let CR={paid:0,used:[],pop:[]};try{const c=JSON.parse(L
 const crSave=()=>LS.set(CRK,JSON.stringify(CR)),crLeft=()=>Math.max(0,FREE+CR.paid-CR.used.length),sigKey=x=>x.n+x.next+x.s.dir;let tsig=null,tn=0,psel=1;
 const leftTxt=()=>{const l=crLeft();return!l?'No signals left':`${l} ${CR.paid?'':'free '}signal${l>1?'s':''} left`};
 const PAIRS=['EUR/USD','GBP/USD','USD/JPY','AUD/USD','USD/CAD','USD/CHF','EUR/JPY','GBP/JPY'],H4=144e5,GOLD='XAU/USD';
-const OPENT=typeof CVT!=='undefined'&&CVT?null:saved('flog',okT).find(t=>t.r===undefined&&!t.practice)||null; // a real short trade that still needs watching
+const OPENT=typeof CVT!=='undefined'&&CVT?null:(()=>{try{return JSON.parse(LS.get('flog')||'[]').find(t=>t&&PAIRS.concat(GOLD).includes(t.n)&&t.r===undefined&&!t.practice)||null}catch{return null}})(); // a real short trade that still needs watching
 let MK=OPENT&&OPENT.n===GOLD?'gold':'fx';const syms=()=>MK==='gold'?[GOLD]:PAIRS,inMk=t=>(t.n===GOLD)===(MK==='gold'),unit=n=>n===GOLD?1:1e3; // unit: how much 0.01 lot moves in the second currency per 1.00 of price
 let D=[],last=0,busy=0,pick=null,LOG=[],timer=0;
 LOG=saved('log',okT);

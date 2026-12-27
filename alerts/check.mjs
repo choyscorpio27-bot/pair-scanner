@@ -2,15 +2,20 @@
 // GitHub then emails the owner of this repository. It never places trades.
 import{readFileSync}from'node:fs';
 const KEY=process.env.TWELVE_DATA_KEY,TOKEN=process.env.GITHUB_TOKEN,REPO=process.env.GITHUB_REPOSITORY,API=process.env.GITHUB_API_URL||'https://api.github.com';
-if(!KEY){console.log('Alerts are off. Add the TWELVE_DATA_KEY secret to turn them on.');process.exit(0)}
-const[OWNER,NAME]=REPO.split('/'),SITE=`https://${OWNER}.github.io/${NAME}/`,H4=144e5,DAY=864e5,MIN=6e4;
+const TEST=process.argv.includes('--rules'); // only checks that the rules can still be read. tools/check-site.mjs runs it before every update
+if(!KEY&&!TEST){console.log('Alerts are off. Add the TWELVE_DATA_KEY secret to turn them on.');process.exit(0)}
+const[OWNER,NAME]=(REPO||'owner/name').split('/'),SITE=`https://${OWNER}.github.io/${NAME}/`,H4=144e5,DAY=864e5,MIN=6e4;
 
 // ---------- The rules come straight from the site, so alerts and site cannot disagree ----------
 const html=readFileSync('index.html','utf8'),cut=(a,b)=>{const i=html.indexOf(a),j=html.indexOf(b,i);if(i<0||j<0)throw Error('Could not find the rules in index.html');return html.slice(i,j)};
-const S=new Function('LS','$','esc',`${cut('const PAIRS=','\nfunction steps(')}\n${cut('const utc=','\n')}\n${cut('const COINS=','\nfunction ccard(')}
+const S=new Function('LS','$','esc','saved','okT','num1','CV',`${cut('const PAIRS=','\nfunction steps(')}\n${cut('const utc=','\n')}\n${cut('const COINS=','\nfunction ccard(')}
 ${cut('/*GLOGIC*/','/*GEND*/')}
-return{TGT,strong,shut,utc,PAIRS,COINS,CNAME,readFx,readCx,signal,blocks,status,past,fits,sameBet,toneLine,clean,cready,cplan,fx,cp,clock,setD:d=>{D=d},setNews:n=>{NW=n}}`)({get:()=>null,set(){}},()=>({value:'10000'}),x=>x);
+return{TGT,strong,shut,utc,PAIRS,COINS,CNAME,readFx,readCx,signal,blocks,status,past,fits,sameBet,toneLine,clean,cready,cplan,fx,cp,clock,setD:d=>{D=d},setNews:n=>{NW=n}}`)({get:()=>null,set(){}},()=>({value:'10000'}),x=>x,()=>[],()=>true,()=>true,false);
 try{S.setNews(S.clean(JSON.parse(readFileSync('news.json','utf8'))))}catch{console.log('news.json could not be read')}
+if(TEST){ // made-up prices through the real rules
+ const k=[],j={};for(let i=0,p=1.1;i<700;i++){const o=p;p+=Math.sin(i/9)*.002+(i>690?.004:0);k.push({datetime:new Date(Date.now()-(700-i)*H4).toISOString().slice(0,19).replace('T',' '),open:o,high:Math.max(o,p)+.0005,low:Math.min(o,p)-.0005,close:p})}
+ for(const n of S.PAIRS)j[n]={values:[...k].reverse()};const o=S.readFx(j).out;if(o.length!==8||!o.every(x=>x.s.dir===1&&x.s.risk>0))throw Error('The rules do not give the expected signal');S.setD(o);S.blocks();o.map(x=>S.status(x).t);
+ console.log('OK: the trade alerts can read the rules');process.exit(0)}
 
 const gh=async(path,method='GET',body)=>{const r=await fetch(`${API}/repos/${REPO}/${path}`,{method,headers:{authorization:`Bearer ${TOKEN}`,accept:'application/vnd.github+json','x-github-api-version':'2022-11-28'},body:body&&JSON.stringify(body)});if(!r.ok)throw Error(`GitHub ${method} ${path.split('?')[0]}: ${r.status}`);return r.json()};
 const issue=(title,body,labels)=>gh('issues','POST',{title,body:`@${OWNER}\n\n${body}`,labels});
