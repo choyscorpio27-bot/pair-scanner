@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-27T00:07:00Z",
+ "updated": "2026-12-27T13:05:00Z",
  "run": {
   "start": "2026-12-26T23:41:00Z",
   "end": "2026-12-26T23:41:00Z"
@@ -51,7 +51,7 @@
    "role": "Rules and money",
    "job": "Follows the rules, the Wise account and what everything costs. He tells you when something changes.",
    "status": "off",
-   "doing": "Target: open the paid packs on Monday, January 11. New hosting costs $0."
+   "doing": "Did the 20 safety checks on the public website. Some pages are missing before we can sell."
   },
   {
    "id": "ace",
@@ -91,7 +91,7 @@
     "Tell Claude when it is done. Claude gives you the next taps.",
     "Never send your password in the chat."
    ],
-   "due": "2027-01-05",
+   "due": "2027-01-03",
    "url": "https://dash.cloudflare.com/sign-up",
    "link": "Open Cloudflare",
    "status": "open"
@@ -224,9 +224,23 @@
    "steps": [],
    "due": "2027-01-02",
    "status": "done"
+  },
+  {
+   "id": "site-safe",
+   "who": "rex",
+   "kind": "fix",
+   "title": "Add the missing safety pages to the website",
+   "why": "The 20 checks found no privacy page, terms, refund rule or contact details on the public website.",
+   "label": "Fix before selling",
+   "status": "open"
   }
  ],
  "log": [
+  {
+   "at": "2026-12-27T13:05:00Z",
+   "who": "rex",
+   "text": "The 20 safety checks are now a habit before any website goes live. The first run found missing pages."
+  },
   {
    "at": "2026-12-27T00:07:00Z",
    "who": "max",
