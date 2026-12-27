@@ -5,7 +5,7 @@ self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addA
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(n=>n.startsWith('pair-scanner-')&&n!==CACHE).map(n=>caches.delete(n)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{
  const u=new URL(e.request.url),root=new URL('./',self.location);
- if(e.request.method!=='GET'||u.origin!==root.origin||!u.pathname.startsWith(root.pathname))return;
+ if(e.request.method!=='GET'||u.origin!==root.origin||!u.pathname.startsWith(root.pathname)||u.pathname.startsWith(root.pathname+'free/')&&!u.pathname.endsWith('.woff2'))return; // the free app has its own copy
  const page=e.request.mode==='navigate',key=page?root.href:u.origin+u.pathname;
  e.respondWith((async()=>{
   const c=await caches.open(CACHE);

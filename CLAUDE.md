@@ -15,5 +15,8 @@ This repository is public. Never put in it: passwords, keys, unlock codes, email
 - Never show the 71 of 100 alone. Add that one loss costs about two wins, and the 63 of 100 on older prices.
 - Write to Joy in short, very simple English.
 
+- When Joy opens the paid packs, set `open:true` in `SHOP` in `tools/build-free.py`, build again, and change the "not open yet" lines on the website.
+- `tools/build-free.py` cuts parts out of `index.html`. After a change there, open the free app and try the buttons too.
+
 ## Before a website goes live, or gets a new page, form, price or tracking
 Do the 20 checks. Run `node tools/check-live.mjs`, then look at the ones that a computer cannot judge. Say plainly what passed, what was fixed and what needs Joy. Never call it ready while a check is open.

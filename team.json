@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-27T13:26:00Z",
+ "updated": "2026-12-27T13:59:15Z",
  "run": {
   "start": "2026-12-26T23:41:00Z",
   "end": "2026-12-26T23:41:00Z"
@@ -236,6 +236,11 @@
   }
  ],
  "log": [
+  {
+   "who": "rex",
+   "at": "2026-12-27T13:59:15Z",
+   "text": "Made the app and website easier to use: the answer is at the top, wrong taps can be undone, and the logos are no longer cut off. The trading rules did not change."
+  },
   {
    "at": "2026-12-27T13:26:00Z",
    "who": "finn",
