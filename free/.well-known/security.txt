@@ -1,3 +1,4 @@
+Contact: mailto:fxpairscanner.help@gmail.com
 Contact: https://t.me/FXPairScanner
 Expires: 2027-12-01T00:00:00.000Z
 Preferred-Languages: en, tl

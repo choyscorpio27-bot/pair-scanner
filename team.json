@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-27T20:23:38Z",
+ "updated": "2026-12-27T21:26:04Z",
  "run": {
   "start": "2026-12-26T23:41:00Z",
   "end": "2026-12-26T23:41:00Z"
@@ -157,9 +157,8 @@
    "who": "finn",
    "kind": "fix",
    "title": "Replace the test email",
-   "why": "The test email is gone from the free app. Telegram is the only contact until the new address is ready.",
-   "label": "Waiting for the new email",
-   "status": "open"
+   "why": "Done. The website, the privacy page, the terms and the app now show the business email.",
+   "status": "done"
   },
   {
    "id": "fix-reset",
@@ -229,13 +228,18 @@
    "id": "site-safe",
    "who": "rex",
    "kind": "fix",
-   "title": "Add business email, phone and address to the website",
-   "why": "Needed before the paid packs open. Set aside for now, as Joy asked.",
+   "title": "Add the business phone and address to the website",
+   "why": "The business email is there now. Phone and address are set aside for now, as Joy asked.",
    "label": "Before selling",
    "status": "open"
   }
  ],
  "log": [
+  {
+   "at": "2026-12-27T21:26:04Z",
+   "who": "finn",
+   "text": "The business email is now on the website and in the app. Personal emails were taken out of the public files and their history."
+  },
   {
    "at": "2026-12-27T20:23:38Z",
    "who": "finn",
@@ -380,11 +384,6 @@
    "at": "2026-12-26T16:01:00Z",
    "who": "finn",
    "text": "Built the trading floor with the huge TV and the time machine."
-  },
-  {
-   "at": "2026-12-26T15:36:00Z",
-   "who": "ace",
-   "text": "Joined the team and checked how many losses in a row are normal."
   }
  ]
 }

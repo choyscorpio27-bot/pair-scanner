@@ -1,6 +1,7 @@
 # FX Pair Scanner: rules for Claude
 
-This repository is public. Never put in it: passwords, keys, unlock codes, emails, buyer names, or how the free limit works.
+This repository is public. Never put in it: passwords, keys, unlock codes, personal emails, buyer names, or how the free limit works.
+The only email allowed is the business one, fxpairscanner.help@gmail.com (Joy, December 28, 2026). Never write her own email in a file, a commit message or a commit author. `tools/check-site.mjs` stops any other address.
 
 ## What is here
 - `index.html`: Joy's own app. Change it only when she asks for that.
