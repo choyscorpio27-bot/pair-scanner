@@ -9,6 +9,7 @@ const b64 = t => Uint8Array.from(atob(t.replace(/-/g, '+').replace(/_/g, '/')), 
 export default {
   async fetch(q, env) {
     const u = new URL(q.url);
+    if (u.pathname === '/api/health') return say(await env.BOOK.getByName('all').health()); // is the storage working?
     if (u.pathname !== '/api/count') return u.pathname.startsWith('/api/') ? say({ no: 'Not here.' }, 404) : env.ASSETS.fetch(q);
     if (q.method !== 'POST') return say({ no: 'POST only.' }, 405);
     const o = q.headers.get('origin'); if (o && new URL(o).host !== u.host) return say({ no: 'Not from this site.' }, 403);
@@ -26,6 +27,11 @@ export class Book extends DurableObject {
 CREATE TABLE IF NOT EXISTS link(k TEXT PRIMARY KEY,id TEXT NOT NULL);
 CREATE TABLE IF NOT EXISTS opened(id TEXT NOT NULL,sig TEXT NOT NULL,at INTEGER NOT NULL,PRIMARY KEY(id,sig));
 CREATE TABLE IF NOT EXISTS code(c TEXT PRIMARY KEY,id TEXT NOT NULL)`);
+  }
+  health() { // writes one line at most every 10 seconds and reads it back
+    const now = Date.now(); this.sql.exec('CREATE TABLE IF NOT EXISTS ping(id INTEGER PRIMARY KEY,first INTEGER,last INTEGER,n INTEGER)');
+    this.sql.exec('INSERT INTO ping VALUES(1,?,?,1) ON CONFLICT(id) DO UPDATE SET last=excluded.last,n=n+1 WHERE excluded.last-last>10000', now, now);
+    const p = this.one('SELECT * FROM ping'); return { ok: 1, first: new Date(p.first).toISOString(), checks: p.n };
   }
   one(s, ...p) { return this.sql.exec(s, ...p).toArray()[0]; }
   rec(id) { return this.one('SELECT * FROM rec WHERE id=?', id); }

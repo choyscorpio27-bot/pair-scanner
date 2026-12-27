@@ -8,7 +8,6 @@ for(const f of['index.html','free/index.html','free/app/index.html']){const h=rd
 for(const f of['manifest.webmanifest','free/manifest.webmanifest','news.json','team.json'])try{JSON.parse(rd(f))}catch{bad.push(f+': cannot be read')}
 for(const f of['ace.js','team-room.js','contacts.js','ace-past.bin'])has(existsSync(f),'missing file '+f);has(readFileSync('ace-past.bin').length%18===0,'ace-past.bin is damaged');
 const A=rd('free/app/index.html');has(!/20-candle|broke out|breakout|Only you see this|client view|team\.json|ace\.js|contacts\.js|Ace says/i.test(A),'free app: shows owner-only text');has(/FX Scanner/.test(A)&&/10 free/.test(A),'free app: the 10 free signals text is missing');
-try{(await import('./host-text.mjs')).hostText(0)}catch(e){bad.push('words for Cloudflare: '+e.message)}
 const N=JSON.parse(rd('news.json')),age=(Date.now()-Date.parse(N.updated))/36e5,wd=new Date().getUTCDay();if(age>(wd===0||wd===1||wd===6?84:36))note.push(`news is ${Math.round(age)} hours old`);
 const next=(N.events||[]).filter(e=>Date.parse(e.t)>Date.now()).length;if(next<8)note.push(`only ${next} coming news events`);
 console.log(bad.length?'PROBLEMS:\n- '+bad.join('\n- '):'OK: both apps and the website look healthy');if(note.length)console.log('NOTES:\n- '+note.join('\n- '));process.exit(bad.length?1:0);

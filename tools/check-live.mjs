@@ -14,7 +14,7 @@ add(4,'Cookie banner',!(track||cook)||/id="cookie|cookie-banner/i.test(all),'coo
 add(5,'Refund policy',P.some(p=>!/\/app\//.test(p.f)&&/refund/i.test(text(p.h))),'the website itself does not show the refund rule');
 const forms=(all.match(/<form\b/g)||[]).length;add(6,'Consent box on every form',!forms||(all.match(/type="checkbox"/g)||[]).length>=forms,'a form has no tick box');
 add(8,'Tracking scripts',!track,'tracking found');
-const NAME={'t.me':'telegram','github.io':'github','pages.dev':'cloudflare'},linkOnly=h=>!new RegExp('(src=|fetch\\(|url\\(|<link[^>]*href=)["\'`(]?https?://'+h.replace(/\./g,'\\.')).test(all)&&!/t\.me|github\.io/.test(h);
+const NAME={'t.me':'telegram','github.io':'github','pages.dev':'cloudflare','workers.dev':'cloudflare'},linkOnly=h=>!new RegExp('(src=|fetch\\(|url\\(|<link[^>]*href=)["\'`(]?https?://'+h.replace(/\./g,'\\.')).test(all)&&!/t\.me|github\.io/.test(h);
 const pv=P.filter(p=>/privacy/i.test(p.f)).map(p=>text(p.h)).join(' ').toLowerCase().replace(/\s/g,''),miss=hosts.filter(h=>!linkOnly(h)&&!pv.includes(NAME[h]||NAME[h.split('.').slice(-2).join('.')]||h.split('.').slice(-2,-1)[0]));
 add(9,'Things from other companies',!miss.length,'not named in the privacy page: '+miss.join(', '));
 add(11,'Text for pictures',!/<img(?![^>]*\balt=)/i.test(all),'a picture has no description');

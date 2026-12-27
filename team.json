@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-27T14:14:09Z",
+ "updated": "2026-12-27T14:31:31Z",
  "run": {
   "start": "2026-12-26T23:41:00Z",
   "end": "2026-12-26T23:41:00Z"
@@ -76,7 +76,7 @@
     "They paste it in the app and check that the signals were added."
    ],
    "due": "2026-12-28",
-   "url": "https://choyscorpio27-bot.github.io/pair-scanner/free/app/",
+   "url": "https://fxpairscanner.fxpairscanner-help.workers.dev/app/",
    "link": "Open the free app",
    "status": "open"
   },
@@ -94,7 +94,7 @@
    "due": "2027-01-03",
    "url": "https://dash.cloudflare.com/sign-up",
    "link": "Open Cloudflare",
-   "status": "open"
+   "status": "done"
   },
   {
    "id": "buyer-contact",
@@ -186,7 +186,7 @@
    "title": "Move the public app to its new home",
    "why": "The new signal counter needs it. The website, the app and the counter are ready and tested for Cloudflare, which is free.",
    "label": "Waiting for the new account",
-   "status": "open"
+   "status": "done"
   },
   {
    "id": "videos",
@@ -236,6 +236,11 @@
   }
  ],
  "log": [
+  {
+   "who": "finn",
+   "at": "2026-12-27T14:31:31Z",
+   "text": "Moved the public website and free app to Cloudflare. The signal counter is on, and the old address opens the new one."
+  },
   {
    "who": "finn",
    "at": "2026-12-27T14:14:09Z",
@@ -380,11 +385,6 @@
    "at": "2026-12-26T13:22:00Z",
    "who": "finn",
    "text": "Added the list of pairs with a strong signal at the top of the free app."
-  },
-  {
-   "at": "2026-12-26T13:22:00Z",
-   "who": "cora",
-   "text": "Made the private page for unlock codes."
   }
  ]
 }

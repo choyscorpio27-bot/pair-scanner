@@ -6,11 +6,15 @@ This repository is public. Never put in it: passwords, keys, unlock codes, email
 - `index.html`: Joy's own app. Change it only when she asks for that.
 - `free/`: the public website. `free/app/index.html` is built from `index.html` with `tools/build-free.py`, so never edit it by hand.
 - `ace.js`: what Ace knows. `contacts.js`: buyer replies. `team.json`: the Team tab. `news.json`: the news, updated by a scheduled task every weekday.
-- `server/worker.js` and `wrangler.jsonc`: the small server that keeps the signal count, for Cloudflare (one project named `fxpairscanner`, build command `sh tools/host.sh`, deploy command `npx wrangler deploy`). GitHub Pages has no server, so the count stays in the browser there. After the move, send the old address to the new one, and set the date in the privacy page.
-- `tools/host-text.mjs`: the privacy words that are true only where the server runs.
+- `server/worker.js` and `wrangler.jsonc`: the small server that keeps the signal count. `/api/health` shows if its storage works.
+
+## Where it runs
+- Joy's own app: GitHub Pages, https://choyscorpio27-bot.github.io/pair-scanner/
+- The public website and free app: Cloudflare, https://fxpairscanner.fxpairscanner-help.workers.dev/ (project `fxpairscanner`, build command `sh tools/host.sh`, deploy command `npx wrangler deploy`). It updates by itself after each push to `main`.
+- The old public address on GitHub (`/free/`) only sends people to the new one. If the address changes, change it in `free/*.html`, `NEW` in `tools/build-free.py`, `team.json` and here.
 
 ## Always
-- Pushing to `main` puts it live. Test on phone size first.
+- Pushing to `main` puts both places live. Test on phone size first.
 - Run `node tools/check-site.mjs`, and `node tools/check-team.mjs` when team.json changed.
 - Keep the buy and sell rules as they are, unless Joy says yes to a change.
 - Never show clients how the signals are made.

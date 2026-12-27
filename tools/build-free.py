@@ -8,7 +8,9 @@ def rep(a,b,n=1):
 def cut(a,b,put=''):
     global s
     assert s.count(a)==1,(s.count(a),a[:90]);i=s.index(a);j=s.index(b,i+len(a));s=s[:i]+put+s[j:]
+NEW='https://fxpairscanner.fxpairscanner-help.workers.dev/'
 # ---- page
+rep('<meta charset="utf-8">','<meta charset="utf-8"><script>if(/github\\.io$/.test(location.hostname))location.replace("%sapp/"+location.search+location.hash)</script>'%NEW) # the old address opens the new one
 rep('<title>FX Pair Scanner</title>','<title>FX Scanner</title>')
 s,k=re.subn(r'<meta name="description" content="[^"]*">','<meta name="description" content="Forex practice app for demo accounts, with 10 free strong signals: BUY, SELL or WAIT, steps to copy into MT5, and an honest score.">',s);assert k==1
 rep('href="manifest.webmanifest"','href="../manifest.webmanifest"');rep('href="icons/icon-192.png?v=2"','href="../icons/icon-192.png"');rep('href="icons/apple-180.png?v=2"','href="../icons/apple-180.png"')
