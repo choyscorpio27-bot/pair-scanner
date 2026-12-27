@@ -14,6 +14,7 @@ This repository is public. Never put in it: passwords, keys, unlock codes, email
 - The public website and free app: Cloudflare, https://fxpairscanner.fxpairscanner-help.workers.dev/ (project `fxpairscanner`, build command `sh tools/host.sh`, deploy command `npx wrangler deploy`). It updates by itself after each push to `main`.
 - `free/how-it-works.mp4` is the website video. `server/worker.js` sends it in parts so iPhones can play it, and `free/sw.js` must skip it.
 - The logo at the top of the website and both apps opens smoothly (`logo.js`). Joy wants it only in the logo: no big scene, no 3D, no pulling. `tools/build-free.py` copies it to the clients' app and to `free/logo.js`.
+- Cloudflare sends `terms.html` to `/terms`. `free/sw.js` must rebuild such answers, or the page fails on a second visit. Test live pages twice.
 - The old public address on GitHub (`/free/`) only sends people to the new one. If the address changes, change it in `index.html`, `free/*.html`, `NEW` in `tools/build-free.py`, `team.json` and here.
 
 ## Always
