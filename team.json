@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-27T13:16:00Z",
+ "updated": "2026-12-27T13:26:00Z",
  "run": {
   "start": "2026-12-26T23:41:00Z",
   "end": "2026-12-26T23:41:00Z"
@@ -27,7 +27,7 @@
    "role": "App and website",
    "job": "Builds, tests and fixes the apps, the website and the codes page. He asks you before he changes anything.",
    "status": "done",
-   "doing": "The public app is ready to move. Next is the new Cloudflare account."
+   "doing": "Checked every page, link and button of the public website. Next is the new Cloudflare account."
   },
   {
    "id": "luna",
@@ -51,7 +51,7 @@
    "role": "Rules and money",
    "job": "Follows the rules, the Wise account and what everything costs. He tells you when something changes.",
    "status": "off",
-   "doing": "The privacy, terms and refund pages are written. They wait for your yes before they go live."
+   "doing": "The privacy, terms and refund pages are live. Payment questions are set aside, as Joy asked."
   },
   {
    "id": "ace",
@@ -157,7 +157,7 @@
    "who": "finn",
    "kind": "fix",
    "title": "Replace the test email",
-   "why": "Telegram is the main contact now. The email under it is still the test one.",
+   "why": "The test email is gone from the free app. Telegram is the only contact until the new address is ready.",
    "label": "Waiting for the new email",
    "status": "open"
   },
@@ -229,13 +229,18 @@
    "id": "site-safe",
    "who": "rex",
    "kind": "fix",
-   "title": "Finish the last safety checks for the website",
-   "why": "The pages are written. Still open: business address, phone and email, and a price source we may sell with.",
-   "label": "Waiting for your yes",
+   "title": "Add business email, phone and address to the website",
+   "why": "Needed before the paid packs open. Set aside for now, as Joy asked.",
+   "label": "Before selling",
    "status": "open"
   }
  ],
  "log": [
+  {
+   "at": "2026-12-27T13:26:00Z",
+   "who": "finn",
+   "text": "The public website has its privacy, terms and refund pages now. Every link, page and button was tested."
+  },
   {
    "at": "2026-12-27T13:16:00Z",
    "who": "rex",
@@ -380,11 +385,6 @@
    "at": "2026-12-26T08:57:00Z",
    "who": "finn",
    "text": "Put the free app and its website live."
-  },
-  {
-   "at": "2026-12-26T08:49:00Z",
-   "who": "luna",
-   "text": "Finished the free launch kit."
   }
  ]
 }
