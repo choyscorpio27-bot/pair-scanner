@@ -7,6 +7,7 @@ This repository is public. Never put in it: passwords, keys, unlock codes, email
 - `free/`: the public website. `free/app/index.html` is built from `index.html` with `tools/build-free.py`, so never edit it by hand.
 - `ace.js`: what Ace knows. `contacts.js`: buyer replies. `team.json`: the Team tab. `news.json`: the news, updated by a scheduled task every weekday.
 - `server/worker.js` and `wrangler.jsonc`: the small server that keeps the signal count. `/api/health` shows if its storage works.
+- Official logo (Joy chose it on December 28, 2026): `free/icons/logo.svg`, half green bull and half red bear on black. Use it wherever the brand shows. Do not redraw or recolor it.
 
 ## Where it runs
 - Joy's own app: GitHub Pages, https://choyscorpio27-bot.github.io/pair-scanner/ (a phone that is not hers goes to the public app)
