@@ -1,6 +1,6 @@
 {
   "id": "./app/",
-  "name": "FX Scanner",
+  "name": "FX Pair Scanner",
   "short_name": "FX Scanner",
   "description": "The forex practice app with one clear answer: BUY, SELL or WAIT.",
   "start_url": "./app/",
