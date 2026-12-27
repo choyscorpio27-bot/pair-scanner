@@ -28,7 +28,10 @@ cut('<div id="cvbar" hidden>','<dialog id="pay"')
 rep('Forex and crypto trades are saved only in this browser.','Your trades are saved only in this browser.')
 rep('<section id="p-style"><div class="in" style="padding-top:8px;padding-bottom:12px">','<section id="p-style"><div class="in" style="padding-top:10px;padding-bottom:12px"><div id="now" class="tr" role="status" style="margin-bottom:12px"></div>')
 rep('It is free.</p>','Your first 10 strong signals are free.</p>',2)
-rep('Sofia+Sans+Condensed:wght@600;800&','Sofia+Sans+Condensed:wght@800&')
+# fonts come from our own files, so Google sees nothing
+s,k=re.subn(r'<link rel="stylesheet" href="https://fonts.googleapis.com[^>]*>','<style>'+''.join('@font-face{font-family:"%s";font-weight:%d;font-display:swap;src:url(../fonts/%s.woff2)}'%f for f in(("Instrument Sans",400,"instrument-sans-latin-400-normal"),("Instrument Sans",600,"instrument-sans-latin-600-normal"),("Sofia Sans Condensed",800,"sofia-sans-condensed-latin-800-normal")))+'</style>',s);assert k==1
+s=re.sub(r'<link rel="preconnect"[^>]*fonts[^>]*>','',s)
+rep('<p class="soft" id="ver">','<p class="soft">Data provided by <a href="https://twelvedata.com" style="color:inherit">Twelve Data</a>. FX Scanner is run by Jave Virtual Assistance Services.</p><p style="display:flex;flex-wrap:wrap;gap:0 20px"><a href="../privacy.html" style="color:inherit;min-height:44px;display:inline-flex;align-items:center">Privacy</a><a href="../terms.html" style="color:inherit;min-height:44px;display:inline-flex;align-items:center">Terms</a><a href="../terms.html#refunds" style="color:inherit;min-height:44px;display:inline-flex;align-items:center">Refunds</a></p><p class="soft" id="ver">')
 # ---- script
 rep("'pls-'+k","'fxf-'+k",2);rep("'pls-up'","'fxf-up'",2)
 cut('// ---------- Client view: chosen tabs',"const PAIRS=","""const CTAB=p=>['trade','score','guide'].includes(p),FREE=10,SHOP={open:false,packs:[{n:10,p:5,w:''},{n:30,p:12,w:''},{n:100,p:29,w:''}]};

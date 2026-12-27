@@ -16,7 +16,7 @@ async function redeem(t){const m=/FX-(\d{1,4})-(\d{8})-([A-Z0-9]{6})-([\w-]{86})
  if(!ok)return{no:`This code is not for this app. Your App ID here is ${AID}.`};
  const e=new Date(+x.slice(0,4),+x.slice(4,6)-1,+x.slice(6),23,59,59).getTime();if(!(e>Date.now()))return{no:'This code has expired.'};
  if(CR.exp&&Date.now()>CR.exp)CR.paid=paidUsed();CR.paid+=+n;CR.exp=Math.max(e,CR.exp&&Date.now()<=CR.exp?CR.exp:0);CR.codes=[...(CR.codes||[]),k];CR.pop=[];crSave();return{ok:+n}}
-const payTerms='For demo practice. No profit is promised. The 10 and 30 packs last 12 months, and the 100 pack lasts 24. Full refund within 7 days if you have not opened a paid signal.';
+const payTerms='For demo practice. No profit is promised. The 10 and 30 packs last 12 months, and the 100 pack lasts 24. Full refund within 7 days if you have not opened a paid signal. <a href="../terms.html" style="color:inherit">Terms and refunds</a>';
 function payPop(){const P=$('pay');P.innerHTML=`<h2 id="payh" style="margin-bottom:8px">${CR.paid?'You used all your signals':'Your 10 free signals are used'}</h2><p>Choose a pack to open more. One payment, no monthly bill. Scalper and Day stay free.</p>${payBody(1)}<div class="row" style="margin-top:8px"><button id="paynot">Not now</button></div><p class="soft" style="margin:12px 0 0">${payTerms}</p>`;
  payWire(P,payPop);$('paynot').onclick=()=>P.close();if(!P.open)P.showModal()}
 function payGuide(){const B=$('paybox');B.innerHTML=`<p><b>${leftTxt()}.</b>${CR.paid?` Paid signals opened: ${paidUsed()}. Use the rest before ${new Date(CR.exp).toLocaleDateString([],{day:'numeric',month:'long',year:'numeric'})}.`:''}</p>${payBody()}<p class="soft" style="margin-top:10px">${payTerms}</p>`;payWire(B,payGuide)}
