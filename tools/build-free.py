@@ -32,9 +32,30 @@ rep('<section id="p-style"><div class="in" style="padding-top:8px;padding-bottom
 rep('It is free.</p>','Your first 10 strong signals are free.</p>',2)
 # the same font files, one folder up
 rep('url(free/fonts/','url(../fonts/',4)
-# the clients' Scorecard says what the numbers are, asks them to test it, and starts with Swing
-rep("""<p class="sub" style="margin-bottom:0">The big study checked ${num(tot)} past trades. ${k===3?`${win.join(' and ')} made a clear profit. Keep testing on demo.`:'No style made a clear profit after fees. Use them for demo practice only.'}</p>`;""","""<p class="sub">We checked ${num(tot)} signals on past prices. ${k===3?`After fees, ${win.join(' and ')} made a clear profit. It can still change.`:'After fees, no style made a clear profit.'}</p><p class="note"><b>Are these real?</b> Yes, they are the app's own signals on real market prices. But nobody placed them with real money.</p><p><b>Don't just trust us. Test it.</b> Copy the next strong signal into a free MT5 demo account and see how it does for you.</p><button class="white" id="sgo">See the signals</button>`;$('sgo').onclick=()=>document.querySelector('nav [data-p=trade]').click();""")
-rep("${y==='swing'?` ${big2(n)}.`:","${y==='swing'?` ${big2(n)}.${all?' On older prices, from 2005 to 2012, only 63 of 100 won, and they lost money.':''}`:")
+# ---- the clients' words: confident, and each risk said once where it matters
+rep('Demo practice only. About 3 of 10 strong signals lose, and one loss costs about two wins.','It opens the pair, the direction and the numbers for MT5.')
+rep('<p class="sub">Demo only. ${CV?`Swing signal. ','<p class="sub">${CV?`Swing signal. ')
+rep(" signal, demo only. ${CV?"," signal. ${CV?")
+rep("`Rated strong. Strong signals won ${GS(b.n)[1][0]} of 100 in past tests.`","'Rated strong. The steps are below.'")
+rep("% of your $${balance().toLocaleString('en-US')} demo. ${nOld()","% of your $${balance().toLocaleString('en-US')} balance. ${nOld()")
+rep(" You are within your limits. <b>It can still lose</b>, so always set the stop.</p>"," Always set the stop.</p>")
+cut("${CV?pick.n===GOLD?'This rule was tested on 9 years","</p>`;\n  wire(I,pick","Keep the stop where it is, and keep the size the same.")
+rep("In 9 years of past ${MK==='gold'?'gold ':''}prices, this rule ${fpast()}. Use it to practise, not to make money.","In 9 years of past ${MK==='gold'?'gold ':''}prices, this style ${fpast()}. Use it to learn the steps.")
+rep("so Swing is the style to follow.`","so Swing is the main style.`")
+rep("'No trades yet. Practice trades do not count.'","'No trades yet.'")
+rep("['Losing money','#e5484d'],['No clear profit',","['Came out behind','#e5484d'],['No clear profit yet',")
+rep("ADV=['Too few trades to say.','Best to skip. It slowly loses money.','Fine for demo practice. Do not expect a profit.','Promising. Keep testing it on demo.']","ADV=['','For learning the steps.','','Keep testing it.']")
+rep(">Losing</text>",">Behind</text>");rep(">Just luck</text>",">Too close to call</text>");rep(">Winning</text>",">Ahead</text>")
+rep("'In the losing zone'","'Behind'");rep("'In the winning zone'","'Ahead'");rep("'In the luck zone'","'Too close to call'")
+rep("<b>Just luck:</b> a result this close to zero can easily happen by chance.","<b>Too close to call:</b> a result this near zero can happen by chance.")
+rep("${big2(n)}, so the number of wins alone does not tell you if it made money. From 8,134 first signals, 2016 to 2026. Each year was rated using only the years before it. Promising, but not proven yet.","From 8,134 first signals, 2016 to 2026. Each year was rated using only the years before it.")
+rep("<li><b>Big study:</b> this site's own signals on real prices","<li><b>Big study:</b> the app's own signals on real market prices, not trades that someone placed with money. It runs")
+rep(" demo balance and risks <b>"," balance and risks <b>")
+rep('<p style="margin:0 0 4px">Do ${all?\'the\':n} signals make money?</p><h1>${k===3?\'YES, SO FAR\':k===2?\'NOT YET\':\'NO\'}</h1>','<p style="margin:0 0 4px">${all?\'All pairs\':n}</p><h1>THE RESULTS</h1>')
+rep("""<p class="sub" style="margin-bottom:0">The big study checked ${num(tot)} past trades. ${k===3?`${win.join(' and ')} made a clear profit. Keep testing on demo.`:'No style made a clear profit after fees. Use them for demo practice only.'}</p>`;""","""<p class="sub">${num(tot)} signals, tested on real market prices with fees taken out. ${all?'Strong Swing signals came out slightly ahead from 2016 to 2026, and behind from 2005 to 2012.':k===3?`${win.join(' and ')} made a clear profit.`:k===2?'No style has a clear profit on this pair yet.':'Every style came out behind on this pair.'}</p><p>Every new signal is counted live, win or loss.</p><button class="white" id="sgo">See the signals</button>`;$('sgo').onclick=()=>document.querySelector('nav [data-p=trade]').click();""")
+s,k=re.subn('Practising the steps','Learning the steps',s);assert k==2
+rep('These keep each loss small. They cannot tell you which trades will win. This is for demo practice, not financial advice.','These keep each loss small. The app is for practice and learning, not financial advice.')
+rep("${y==='swing'?` ${big2(n)}.`:","${y==='swing'?` ${big2(n)}.${all?' On older prices, from 2005 to 2012, 63 of 100 won, and they came out behind.':''}`:")
 rep("CV?SN.map(card).join('')","CV?['swing','day','scalp'].map(card).join('')")
 rep('<p class="soft" id="ver">','<p class="soft">Data provided by <a href="https://twelvedata.com" style="color:inherit">Twelve Data</a>. FX Scanner is run by Jave Virtual Assistance Services.</p><p style="display:flex;flex-wrap:wrap;gap:0 20px"><a href="../privacy.html" style="color:inherit;min-height:44px;display:inline-flex;align-items:center">Privacy</a><a href="../terms.html" style="color:inherit;min-height:44px;display:inline-flex;align-items:center">Terms</a><a href="../terms.html#refunds" style="color:inherit;min-height:44px;display:inline-flex;align-items:center">Refunds</a></p><p class="soft" id="ver">')
 # ---- script

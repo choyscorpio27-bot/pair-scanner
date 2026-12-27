@@ -19,6 +19,7 @@ This repository is public. Never put in it: passwords, keys, unlock codes, email
 - Keep the buy and sell rules as they are, unless Joy says yes to a change.
 - Never show clients how the signals are made.
 - Never show the 71 of 100 alone. Add that one loss costs about two wins, and the 63 of 100 on older prices.
+- Public words sound confident. Say each risk once, clearly, where it matters: the results, "Will I make money?", the signal's loss amount, the footer and the terms. Do not repeat demo, practice or warnings everywhere, and never hide the weaker results.
 - Write to Joy in short, very simple English.
 
 - When Joy opens the paid packs, set `open:true` in `SHOP` in `tools/build-free.py`, build again, and change the "not open yet" lines on the website.
