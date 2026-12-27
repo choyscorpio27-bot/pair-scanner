@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-27T14:31:31Z",
+ "updated": "2026-12-27T17:10:38Z",
  "run": {
   "start": "2026-12-26T23:41:00Z",
   "end": "2026-12-26T23:41:00Z"
@@ -237,6 +237,11 @@
  ],
  "log": [
   {
+   "at": "2026-12-27T17:10:38Z",
+   "who": "luna",
+   "text": "Made the first video, 37 seconds: how to use the app. It is on the website, and it fits TikTok and Shorts."
+  },
+  {
    "who": "finn",
    "at": "2026-12-27T14:31:31Z",
    "text": "Moved the public website and free app to Cloudflare. The signal counter is on, and the old address opens the new one."
@@ -380,11 +385,6 @@
    "at": "2026-12-26T14:15:00Z",
    "who": "finn",
    "text": "Added why and how to get the API key, and the message button."
-  },
-  {
-   "at": "2026-12-26T13:22:00Z",
-   "who": "finn",
-   "text": "Added the list of pairs with a strong signal at the top of the free app."
   }
  ]
 }

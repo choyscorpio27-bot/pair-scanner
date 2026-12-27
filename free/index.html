@@ -52,6 +52,14 @@ button:disabled,.btn[aria-disabled=true]{cursor:not-allowed}
 .how{display:grid;margin:26px 0 0;padding:0;list-style:none;border-bottom:1px solid var(--line)}.how li{border-top:1px solid var(--line);padding:16px 0;display:grid;grid-template-columns:64px minmax(0,1fr);gap:16px;align-items:center}.how svg{width:64px;height:64px;display:block}.how p{margin:0}
 @media(min-width:860px){.how{grid-template-columns:repeat(5,minmax(0,1fr));gap:24px;border:0}.how li{display:block;border-top:4px solid var(--ink);padding:18px 0 0}.how svg{margin-bottom:12px}}
 </style>
+<style>
+.film{display:grid;gap:24px clamp(28px,5vw,64px);justify-items:center}.film>div{justify-self:start}.film video{width:min(100%,340px);height:auto;aspect-ratio:9/16;border-radius:14px;background:var(--black);display:block}.film summary{font-weight:600;cursor:pointer;min-height:48px;display:list-item;padding:11px 0}.film ol{margin:0;padding-left:22px}
+@media(min-width:760px){.film{grid-template-columns:minmax(0,1fr) 340px;align-items:center}}
+</style>
+<section id="video"><div class="in film"><div><h2>See it in 37 seconds</h2><p>A real signal from September 7, 2026, from the first tap to the final score. There is no sound.</p><p class="soft">This one hit its target. About 3 in 10 strong signals do not.</p>
+<details><summary>Read it instead</summary><ol><li>Open the app and read the big word. WAIT means do nothing.</li><li>When a strong signal is ready, tap Show this signal.</li><li>Copy the stop and the target into MT5, then place the trade.</li><li>Leave it alone until it closes.</li><li>Tap how it ended. The app keeps your score.</li></ol></details></div>
+<video controls playsinline preload="none" poster="how-it-works.jpg" width="720" height="1280" src="how-it-works.mp4" aria-label="How to use FX Pair Scanner, 37 seconds, no sound. The same steps are in Read it instead."></video></div></section>
+
 <section id="how"><div class="in"><h2>How it works</h2><p>No chart reading needed. Open the app, read one word and follow the steps.</p>
 <ol class="how">
 <li><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="8" fill="var(--tile)"/><g fill="#1fa67a"><path d="M15 10h2v44h-2zM39 8h2v36h-2z"/><rect x="11" y="24" width="10" height="22" rx="1"/><rect x="35" y="14" width="10" height="22" rx="1"/></g><g fill="#e5484d"><path d="M27 16h2v34h-2zM51 14h2v32h-2z"/><rect x="23" y="22" width="10" height="18" rx="1"/><rect x="47" y="20" width="10" height="16" rx="1"/></g></svg><div><h3>It watches the market</h3><p>Live prices for 8 currency pairs and gold, checked by the app.</p></div></li>

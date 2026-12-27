@@ -4,7 +4,7 @@
   "name": "fxpairscanner",
   "main": "server/worker.js",
   "compatibility_date": "2026-11-01",
-  "assets": { "directory": "free", "binding": "ASSETS", "run_worker_first": ["/api/*"] },
+  "assets": { "directory": "free", "binding": "ASSETS", "run_worker_first": ["/api/*", "/how-it-works.mp4"] },
   "durable_objects": { "bindings": [{ "name": "BOOK", "class_name": "Book" }] },
   "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Book"] }],
   "observability": { "enabled": false }

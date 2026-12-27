@@ -11,6 +11,7 @@ This repository is public. Never put in it: passwords, keys, unlock codes, email
 ## Where it runs
 - Joy's own app: GitHub Pages, https://choyscorpio27-bot.github.io/pair-scanner/ (a phone that is not hers goes to the public app)
 - The public website and free app: Cloudflare, https://fxpairscanner.fxpairscanner-help.workers.dev/ (project `fxpairscanner`, build command `sh tools/host.sh`, deploy command `npx wrangler deploy`). It updates by itself after each push to `main`.
+- `free/how-it-works.mp4` is the website video. `server/worker.js` sends it in parts so iPhones can play it, and `free/sw.js` must skip it.
 - The old public address on GitHub (`/free/`) only sends people to the new one. If the address changes, change it in `index.html`, `free/*.html`, `NEW` in `tools/build-free.py`, `team.json` and here.
 
 ## Always

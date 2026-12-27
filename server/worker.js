@@ -6,10 +6,21 @@ const PUBK = 'BDFDAm-ZVxPug_gjNDF_HdW01u0sl5yTpz5gsl65Hb2GObFAVrNQvMJkNG6QhO2QIP
 const say = (o, status = 200) => new Response(JSON.stringify(o), { status, headers: { 'content-type': 'application/json', 'cache-control': 'no-store' } });
 const b64 = t => Uint8Array.from(atob(t.replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0));
 
+// iPhones play a video only when the server can send it in parts
+export async function part(q, env) {
+  const r = await env.ASSETS.fetch(new Request(q.url)), m = /^bytes=(\d*)-(\d*)$/.exec(q.headers.get('range') || ''), h = new Headers(r.headers); h.set('accept-ranges', 'bytes');
+  if (!r.ok) return r; if (!m || (!m[1] && !m[2])) return new Response(q.method === 'HEAD' ? null : r.body, { status: 200, headers: h });
+  const all = await r.arrayBuffer(), n = all.byteLength, a = m[1] ? +m[1] : Math.max(0, n - +m[2]), b = m[1] && m[2] ? Math.min(+m[2], n - 1) : n - 1;
+  if (a > b) return new Response(null, { status: 416, headers: { 'content-range': `bytes */${n}` } });
+  h.set('content-range', `bytes ${a}-${b}/${n}`); h.set('content-length', b - a + 1); h.delete('etag');
+  return new Response(q.method === 'HEAD' ? null : all.slice(a, b + 1), { status: 206, headers: h });
+}
+
 export default {
   async fetch(q, env) {
     const u = new URL(q.url);
     if (u.pathname === '/api/health') return say(await env.BOOK.getByName('all').health()); // is the storage working?
+    if (u.pathname === '/how-it-works.mp4') return part(q, env);
     if (u.pathname !== '/api/count') return u.pathname.startsWith('/api/') ? say({ no: 'Not here.' }, 404) : env.ASSETS.fetch(q);
     if (q.method !== 'POST') return say({ no: 'POST only.' }, 405);
     const o = q.headers.get('origin'); if (o && new URL(o).host !== u.host) return say({ no: 'Not from this site.' }, 403);
