@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-26T23:51:00Z",
+ "updated": "2026-12-27T00:07:00Z",
  "run": {
   "start": "2026-12-26T23:41:00Z",
   "end": "2026-12-26T23:41:00Z"
@@ -27,7 +27,7 @@
    "role": "App and website",
    "job": "Builds, tests and fixes the apps, the website and the codes page. He asks you before he changes anything.",
    "status": "done",
-   "doing": "Waiting for your new email address, to replace the test one."
+   "doing": "The public app is ready to move. Next is the new Cloudflare account."
   },
   {
    "id": "luna",
@@ -51,7 +51,7 @@
    "role": "Rules and money",
    "job": "Follows the rules, the Wise account and what everything costs. He tells you when something changes.",
    "status": "off",
-   "doing": "Next, he checks what the new hosting would cost."
+   "doing": "Target: open the paid packs on Monday, January 11. New hosting costs $0."
   },
   {
    "id": "ace",
@@ -78,6 +78,22 @@
    "due": "2026-12-28",
    "url": "https://choyscorpio27-bot.github.io/pair-scanner/free/app/",
    "link": "Open the free app",
+   "status": "open"
+  },
+  {
+   "id": "new-host",
+   "who": "finn",
+   "kind": "joy",
+   "title": "Open a free Cloudflare account",
+   "why": "This is the new home of the public app, so you can sell from it.",
+   "steps": [
+    "Go to dash.cloudflare.com and sign up. The free plan is enough.",
+    "Tell Claude when it is done. Claude gives you the next taps.",
+    "Never send your password in the chat."
+   ],
+   "due": "2027-01-05",
+   "url": "https://dash.cloudflare.com/sign-up",
+   "link": "Open Cloudflare",
    "status": "open"
   },
   {
@@ -128,12 +144,12 @@
    "who": "rex",
    "kind": "joy",
    "title": "Check if Wise approved the business account",
-   "why": "A personal Wise account cannot be used for sales.",
+   "why": "You need it to make the QR code that buyers scan.",
    "steps": [
     "Open Wise and look at the business account status.",
     "Tell the team: approved, waiting or refused."
    ],
-   "due": "2027-01-08",
+   "due": "2027-01-05",
    "status": "open"
   },
   {
@@ -151,7 +167,7 @@
    "kind": "fix",
    "title": "Make the free limit stronger",
    "why": "It works for normal use. Real client logins would make it solid.",
-   "label": "Fix before selling",
+   "label": "After the first sales",
    "status": "open"
   },
   {
@@ -160,16 +176,16 @@
    "kind": "fix",
    "title": "Protect the signals better",
    "why": "A private server would keep the work behind the signals safe.",
-   "label": "Fix before selling",
+   "label": "After the first sales",
    "status": "open"
   },
   {
    "id": "fix-host",
    "who": "finn",
    "kind": "fix",
-   "title": "The app must move to new hosting",
-   "why": "GitHub does not allow selling from its free hosting.",
-   "label": "Fix before selling",
+   "title": "Move the public app to its new home",
+   "why": "GitHub does not allow selling from its free hosting. The files are ready and tested for Cloudflare, which is free.",
+   "label": "Waiting for the new account",
    "status": "open"
   },
   {
@@ -211,6 +227,16 @@
   }
  ],
  "log": [
+  {
+   "at": "2026-12-27T00:07:00Z",
+   "who": "max",
+   "text": "Joy wants to sell in January. Target day for the paid packs: Monday, January 11."
+  },
+  {
+   "at": "2026-12-27T00:07:00Z",
+   "who": "finn",
+   "text": "Prepared the public app for its new free hosting and tested it."
+  },
   {
    "at": "2026-12-26T23:51:00Z",
    "who": "max",
