@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-27T13:05:00Z",
+ "updated": "2026-12-27T13:16:00Z",
  "run": {
   "start": "2026-12-26T23:41:00Z",
   "end": "2026-12-26T23:41:00Z"
@@ -51,7 +51,7 @@
    "role": "Rules and money",
    "job": "Follows the rules, the Wise account and what everything costs. He tells you when something changes.",
    "status": "off",
-   "doing": "Did the 20 safety checks on the public website. Some pages are missing before we can sell."
+   "doing": "The privacy, terms and refund pages are written. They wait for your yes before they go live."
   },
   {
    "id": "ace",
@@ -229,13 +229,18 @@
    "id": "site-safe",
    "who": "rex",
    "kind": "fix",
-   "title": "Add the missing safety pages to the website",
-   "why": "The 20 checks found no privacy page, terms, refund rule or contact details on the public website.",
-   "label": "Fix before selling",
+   "title": "Finish the last safety checks for the website",
+   "why": "The pages are written. Still open: business address, phone and email, and a price source we may sell with.",
+   "label": "Waiting for your yes",
    "status": "open"
   }
  ],
  "log": [
+  {
+   "at": "2026-12-27T13:16:00Z",
+   "who": "rex",
+   "text": "Did all 20 checks again on the new pages. 2 are still open, and both need you before we sell."
+  },
   {
    "at": "2026-12-27T13:05:00Z",
    "who": "rex",
@@ -380,11 +385,6 @@
    "at": "2026-12-26T08:49:00Z",
    "who": "luna",
    "text": "Finished the free launch kit."
-  },
-  {
-   "at": "2026-12-25T06:06:00Z",
-   "who": "sage",
-   "text": "Updated the news and the big-news calendar."
   }
  ]
 }
