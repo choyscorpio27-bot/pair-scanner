@@ -13,8 +13,7 @@ This repository is public. Never put in it: passwords, keys, unlock codes, email
 - Joy's own app: GitHub Pages, https://choyscorpio27-bot.github.io/pair-scanner/ (a phone that is not hers goes to the public app)
 - The public website and free app: Cloudflare, https://fxpairscanner.fxpairscanner-help.workers.dev/ (project `fxpairscanner`, build command `sh tools/host.sh`, deploy command `npx wrangler deploy`). It updates by itself after each push to `main`.
 - `free/how-it-works.mp4` is the website video. `server/worker.js` sends it in parts so iPhones can play it, and `free/sw.js` must skip it.
-- The moving bull and bear at the top of the website: the drawing (the official logo) is in `free/index.html`, `free/hero.js` moves it. Flat 2D: Joy tried 3D and did not like it.
-- The moving logo at the top of the clients' app is `tools/free-top.js`. `tools/build-free.py` puts it in.
+- The logo at the top of the website and both apps opens smoothly (`logo.js`). Joy wants it only in the logo: no big scene, no 3D, no pulling. `tools/build-free.py` copies it to the clients' app and to `free/logo.js`.
 - The old public address on GitHub (`/free/`) only sends people to the new one. If the address changes, change it in `index.html`, `free/*.html`, `NEW` in `tools/build-free.py`, `team.json` and here.
 
 ## Always
