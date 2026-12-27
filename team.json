@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-27T21:26:04Z",
+ "updated": "2026-12-27T23:18:13Z",
  "run": {
   "start": "2026-12-26T23:41:00Z",
   "end": "2026-12-26T23:41:00Z"
@@ -236,6 +236,11 @@
  ],
  "log": [
   {
+   "at": "2026-12-27T23:18:13Z",
+   "who": "rex",
+   "text": "PayPal is ready for the 3 packs. The Privacy page names it, and buyers get a Thank you page. The packs are still closed."
+  },
+  {
    "at": "2026-12-27T21:26:04Z",
    "who": "finn",
    "text": "The business email is now on the website and in the app. Personal emails were taken out of the public files and their history."
@@ -379,11 +384,6 @@
    "at": "2026-12-26T16:01:00Z",
    "who": "ace",
    "text": "Took over the Scorecard tally and started studying each signal."
-  },
-  {
-   "at": "2026-12-26T16:01:00Z",
-   "who": "finn",
-   "text": "Built the trading floor with the huge TV and the time machine."
   }
  ]
 }

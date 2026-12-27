@@ -27,6 +27,7 @@ The only email allowed is the business one, fxpairscanner.help@gmail.com (Joy, D
 - Public words sound confident. Say each risk once, clearly, where it matters: the results, "Will I make money?", the signal's loss amount, the footer and the terms. Do not repeat demo, practice or warnings everywhere, and never hide the weaker results.
 - Write to Joy in short, very simple English.
 
+- Payment (December 28, 2026): PayPal is the main way, Wise only if a buyer asks. Joy emails the link and QR code herself. The payment links stay out of this repository until she opens the packs. `free/thanks.html` is where PayPal sends a buyer after paying.
 - When Joy opens the paid packs, set `open:true` in `SHOP` in `tools/build-free.py`, build again, and change the "not open yet" lines on the website.
 - `tools/build-free.py` cuts parts out of `index.html`. After a change there, open the free app and try the buttons too.
 
