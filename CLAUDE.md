@@ -6,6 +6,8 @@ This repository is public. Never put in it: passwords, keys, unlock codes, email
 - `index.html`: Joy's own app. Change it only when she asks for that.
 - `free/`: the public website. `free/app/index.html` is built from `index.html` with `tools/build-free.py`, so never edit it by hand.
 - `ace.js`: what Ace knows. `contacts.js`: buyer replies. `team.json`: the Team tab. `news.json`: the news, updated by a scheduled task every weekday.
+- `server/worker.js` and `wrangler.jsonc`: the small server that keeps the signal count, for Cloudflare (one project named `fxpairscanner`, build command `sh tools/host.sh`, deploy command `npx wrangler deploy`). GitHub Pages has no server, so the count stays in the browser there. After the move, send the old address to the new one, and set the date in the privacy page.
+- `tools/host-text.mjs`: the privacy words that are true only where the server runs.
 
 ## Always
 - Pushing to `main` puts it live. Test on phone size first.

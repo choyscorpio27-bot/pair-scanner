@@ -40,7 +40,7 @@ const leftTxt=()=>{const l=crLeft();return!l?CR.paid?'No signals left':'No free 
 """)
 rep("const OPENT=typeof CVT!=='undefined'&&CVT?null:(()=>","const OPENT=(()=>")
 cut("const payBtns=()=>","function card(){",open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'free-pay.js')).read())
-rep("crSave();draw();cvDraw()}","crSave();draw()}")
+rep("$('unl').onclick=()=>{if(crLeft()<1)return payPop();if(!CR.used.includes(k))CR.used.push(k);crSave();draw();cvDraw()};","$('unl').onclick=async()=>{if(await openSig(k,$('unl')))draw()};")
 rep("pick=!bl&&!stale&&ok[0]||null;","pick=!bl&&!stale&&(ok.find(x=>x.n===nwant)||ok[0])||null;")
 rep("const fpick=()=>fstale()||fblock()?null:","const fpick=()=>fgood().find(x=>x.n===fwant)||fgood()[0]||null,fgood=()=>fstale()||fblock()?[]:")
 rep("(a,b)=>b.s.risk/pip(b.n)-a.s.risk/pip(a.n))[0]||null;","(a,b)=>b.s.risk/pip(b.n)-a.s.risk/pip(a.n));")

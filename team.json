@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-27T13:59:15Z",
+ "updated": "2026-12-27T14:14:09Z",
  "run": {
   "start": "2026-12-26T23:41:00Z",
   "end": "2026-12-26T23:41:00Z"
@@ -85,7 +85,7 @@
    "who": "finn",
    "kind": "joy",
    "title": "Open a free Cloudflare account",
-   "why": "This is the new home of the public app, so you can sell from it.",
+   "why": "This is the new home of the public app. Clearing the browser will no longer give 10 new free signals there, and you can sell from it.",
    "steps": [
     "Go to dash.cloudflare.com and sign up. The free plan is enough.",
     "Tell Claude when it is done. Claude gives you the next taps.",
@@ -184,7 +184,7 @@
    "who": "finn",
    "kind": "fix",
    "title": "Move the public app to its new home",
-   "why": "GitHub does not allow selling from its free hosting. The files are ready and tested for Cloudflare, which is free.",
+   "why": "The new signal counter needs it. The website, the app and the counter are ready and tested for Cloudflare, which is free.",
    "label": "Waiting for the new account",
    "status": "open"
   },
@@ -236,6 +236,11 @@
   }
  ],
  "log": [
+  {
+   "who": "finn",
+   "at": "2026-12-27T14:14:09Z",
+   "text": "Built and tested the signal counter: a cleared browser keeps its count, and paid signals come back. It starts with the Cloudflare move."
+  },
   {
    "who": "rex",
    "at": "2026-12-27T13:59:15Z",
@@ -380,11 +385,6 @@
    "at": "2026-12-26T13:22:00Z",
    "who": "cora",
    "text": "Made the private page for unlock codes."
-  },
-  {
-   "at": "2026-12-26T12:42:00Z",
-   "who": "finn",
-   "text": "Set the free app to 10 free signals."
   }
  ]
 }

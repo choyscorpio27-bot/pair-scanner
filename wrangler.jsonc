@@ -1,0 +1,11 @@
+{
+  // The public website, the free app and its small server, for Cloudflare. Joy's own app is not in it.
+  // Cloudflare settings: build command "sh tools/host.sh", deploy command "npx wrangler deploy"
+  "name": "fxpairscanner",
+  "main": "server/worker.js",
+  "compatibility_date": "2026-11-01",
+  "assets": { "directory": "free", "binding": "ASSETS", "run_worker_first": ["/api/*"] },
+  "durable_objects": { "bindings": [{ "name": "BOOK", "class_name": "Book" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Book"] }],
+  "observability": { "enabled": false }
+}
