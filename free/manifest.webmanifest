@@ -2,7 +2,7 @@
   "id": "./app/",
   "name": "FX Scanner",
   "short_name": "FX Scanner",
-  "description": "Forex practice for demo accounts: clear BUY, SELL or WAIT.",
+  "description": "The forex practice app with one clear answer: BUY, SELL or WAIT.",
   "start_url": "./app/",
   "scope": "./",
   "display": "standalone",
