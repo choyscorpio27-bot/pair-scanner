@@ -10,8 +10,8 @@ function cntSync(){const k=LS.get('key1')||'';if(!CSV||!k||k===cntKey||noKey())r
 async function openSig(k,b){if(CR.used.includes(k))return true;if(crLeft()<1){payPop();return false}
  if(CSV&&crypto.subtle){const t=b.textContent;b.disabled=true;b.textContent='Opening';try{const j=await cnt('open',{sig:k});if(j){if(j.ok)return true;draw();payPop();return false}}catch{toast('It could not open. Check your internet, then try again.');return false}finally{b.disabled=false;b.textContent=t}}
  CR.used.push(k);crSave();return true}
-const paidUsed=()=>Math.max(0,CR.used.length-FREE),payMsg=()=>`Hello, I use the FX Scanner app. Please send me the details for the ${SHOP.packs[psel].n} pack. My App ID is ${AID}. Thank you.`;
-const payHref=()=>`https://t.me/${CONTACT.tg}?text=${encodeURIComponent(payMsg())}`,payMail=()=>`mailto:${CONTACT.m}?subject=${encodeURIComponent('FX Scanner request')}&body=${encodeURIComponent(payMsg())}`;
+const paidUsed=()=>Math.max(0,CR.used.length-FREE),payMsg=()=>`Hello, I use the FX Pair Scanner app. Please send me the details for the ${SHOP.packs[psel].n} pack. My App ID is ${AID}. Thank you.`;
+const payHref=()=>`https://t.me/${CONTACT.tg}?text=${encodeURIComponent(payMsg())}`,payMail=()=>`mailto:${CONTACT.m}?subject=${encodeURIComponent('FX Pair Scanner request')}&body=${encodeURIComponent(payMsg())}`;
 const payBody=pop=>`${packBtns(pop)}${CONTACT.tg?`<a class="solid" data-ct="1" style="display:block;text-align:center;text-decoration:none;font-weight:600;border-radius:6px;padding:12px" href="${esc(payHref())}" target="_blank" rel="noopener">Message us on Telegram</a><p class="soft" style="margin:8px 0 0">${SHOP.open?'We reply in the same chat with how to pay, then send a code.':'<b>Paid packs are not open yet.</b> Message us and we will tell you when they are.'} Your App ID is <b>${AID}</b>. <span data-cs="1">Include it in your message.</span></p><p class="soft" style="margin:8px 0 0"><b>Stay safe:</b> we never message you first. Our only Telegram is <b>@${CONTACT.tg}</b>.</p>${CONTACT.m?`<p class="soft" style="margin:8px 0 0">No Telegram? <a data-em="1" href="${esc(payMail())}">Email us</a> at ${esc(CONTACT.m)}. No reply within a day? Check your spam folder.</p>`:''}`:`<button class="solid" style="width:100%" disabled>Payment opens soon</button><p class="soft" style="margin:8px 0 0">Your App ID is <b>${AID}</b>.</p>`}
 <details style="margin-top:8px"><summary style="min-height:44px;padding-top:9px"><b>I have a code</b></summary><textarea data-cd="1" rows="3" aria-label="Your code" placeholder="Paste the whole code here" style="margin-bottom:8px"></textarea><div class="row"><button data-cu="1">Use this code</button><span data-cm="1" role="status"></span></div></details>`;
 function payWire(B,re){B.querySelectorAll('[data-pk]').forEach(b=>b.onclick=()=>{psel=+b.dataset.pk;re()});
@@ -34,7 +34,7 @@ function payGuide(){const B=$('paybox');B.innerHTML=`<p><b>${leftTxt()}.</b>${CR
 let nwant=null,fwant=null;
 function nowBox(){cntSync();const o=$('now'),row=(n,t,b,k)=>`<div style="display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;border-top:1px solid var(--line);padding:8px 0"><span><b style="font-size:19px">${esc(n)}</b><br><span class="soft">${t}</span></span><button data-now="${esc(n)}" class="${k?'solid':''}" style="min-width:104px">${b}</button></div>`;
  let h='',L=[];const gold=MK==='gold',f=t=>`<p style="margin:4px 0 0">${t}</p>`;
- if(noKey())h=f('Add your price key below. Then the pairs you can use show here.');
+ if(noKey())h=f('Add your price key below. The pairs you can use will show here.');
  else if(sty==='swing'){const st=Date.now()>nextCheckRaw(),b=blocks();
   if(!D.length)h=f(busy?'Checking the pairs.':'Tap Check now below to see them.');
   else if(b)h=f(`None right now. ${esc(b)}${quiet(Date.now())?` Next chance: <b>${day(swNext())}</b>.`:''}`);

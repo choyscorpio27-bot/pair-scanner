@@ -53,7 +53,7 @@ rep("<b>Just luck:</b> a result this close to zero can easily happen by chance."
 rep("${big2(n)}, so the number of wins alone does not tell you if it made money. From 8,134 first signals, 2016 to 2026. Each year was rated using only the years before it. Promising, but not proven yet.","From 8,134 first signals, 2016 to 2026. Each year was rated using only the years before it.")
 rep("<li><b>Big study:</b> this site's own signals on real prices","<li><b>Big study:</b> the app's own signals on real market prices, not trades that someone placed with money. It runs")
 rep(" demo balance and risks <b>"," balance and risks <b>")
-cut('V.innerHTML=`<p style="margin:0 0 4px">Do ${all?',"\n const fold=","""V.innerHTML=`<h1>WE KEEP SCORE</h1><p class="sub" style="margin-bottom:4px">${num(tot)} ${all?'':n+' '}signals, tested on real market prices from 2012 to 2026.</p><p style="margin:0">Wins and losses, both counted.</p>`;""")
+cut('V.innerHTML=`<p style="margin:0 0 4px">Do ${all?',"\n const fold=","""V.innerHTML=`<h1>COUNTED, NOT GUESSED</h1><p class="sub" style="margin-bottom:0">${num(tot)} ${all?'':n+' '}signals, tested on real market prices.</p>`;""")
 s,k=re.subn('Practising the steps','Learning the steps',s);assert k==2
 rep('These keep each loss small. They cannot tell you which trades will win. This is for demo practice, not financial advice.','These keep each loss small. The app is for practice and learning, not financial advice.')
 rep("${y==='swing'?` ${big2(n)}.`:","${y==='swing'?` ${big2(n)}.${all?' From 2005 to 2012, 63 of 100 won.':''}`:")
@@ -91,6 +91,43 @@ for q in('k0','fk0'):rep('<p class="sub">Paste your free Twelve Data key to get 
 rep('<p style="margin-top:12px">No key yet? Get one at <a href="https://twelvedata.com/register" style="color:#fff">twelvedata.com/register</a>.</p>',WHY,2)
 for x,y in(('Twelve Data key','Twelve Data API key'),('That key was not accepted','That API key was not accepted'),('paste your key again','paste your API key again'),('Add your price key below','Add your Twelve Data API key below')):
     assert x in s,x;s=s.replace(x,y)
+# ---- Cora's proofreading of the clients' words, December 28, 2026
+for a,b in(
+("name:'Day trader'","name:'Day'"),("day:'Day trader'","day:'Day'"),("swing:'Swing trader'","swing:'Swing'"),("Choose Swing trader above","Choose Swing above"),
+("Practise a trade","Practice a trade"),
+("about ${Math.round(10*q[1]/q[0])} of every 10 won.","${Math.round(100*q[1]/q[0])} of 100 won."),
+("so Swing is the main style.",""),
+("in past tests, `:","in past tests.`:"),
+("it is moving too little to cover the cost","it is moving too little to cover the cost"),
+("In past prices, this rule '+fpast()","On past prices, it '+fpast()"),
+("In 9 years of past ","Over 9 years of past "),
+("you need to win about 70% to cover costs.","you need to win about 70% to break even."),
+("It is one of the 4 pairs we use, and the nearest to a signal.","It is the closest to a signal."),
+("No trade right now. No pair has a good signal that also passed the past test.","No trade right now. No pair has a good signal."),
+("Proper trades start again after January 2.","Signals start again after January 2."),
+("a result this near zero can happen by chance.","a result this close to zero can happen by chance."),
+("From 8,134 first signals, 2016 to 2026. Each year was rated using only the years before it.","Based on 8,134 Swing signals, 2016 to 2026. Each year was rated using only the years before it."),
+("Recent, your money over time","Recent results over time"),
+("when the site holds them back","when the app holds them back"),
+("moves about <b>2 times more</b> than on a normal day. A stop can be skipped, so do not open a trade just before big news.","moves about <b>twice as much</b> as on a normal day. The price can jump past a stop, so do not open a trade just before big news."),
+("They usually move in opposite ways.","They usually move in opposite directions."),
+("against 1.3% in 2012 to 2022","compared with 1.3% in 2012 to 2022"),
+("The dollar here is rebuilt from its 5 main currencies.","The dollar is measured here against its 5 main currencies."),
+("The Copy buttons save you from typing mistakes.","The Copy buttons help you avoid typing mistakes."),
+("Put this site on your phone with its own icon and full screen.","Put the app on your phone, with its own icon and a full screen."),
+("copy the steps straight away.","copy the steps right away."),
+("so there we win more often instead.","so those trades win more often instead."),
+("<th>On this site</th>","<th>In this app</th>"),
+("These traders have nothing to do with this site.","These traders have nothing to do with this app."),
+("Winning more when right than they lose when wrong","Winning more when right than losing when wrong"),
+("In past tests, signals like this lost money. Skip them.","In past tests, signals like this came out behind or about even. Skip them."),
+("What happened on old prices. It does not promise the future.","What happened on old prices. It is not a promise about the future."),
+("FX Scanner is run by Jave","FX Pair Scanner is run by Jave"),
+("The key is saved only in this browser. Do not send it to anyone, not even us.","The key itself stays in this browser. Do not send it to anyone, not even us."),
+("It opens the pair, the direction and the numbers for MT5.","You will see the pair, the direction and the numbers for MT5."),
+):
+    if a not in s:print('NOT FOUND:',a);continue
+    s=s.replace(a,b)
 s=re.sub(r"\bCVT\b","false",s);s=re.sub(r"(?<![\w'])CV(?![\w'])","true",s)
 i=s.index('<script>{')+8;j=s.index('</script></body>');js=s[i:j]
 m=subprocess.run([os.environ.get('ESBUILD','esbuild'),'--minify','--target=es2020','--charset=utf8'],input=js,capture_output=True,text=True);assert m.returncode==0,m.stderr[:900]
