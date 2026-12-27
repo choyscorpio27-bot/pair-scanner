@@ -131,5 +131,8 @@ s=re.sub(r"\bCVT\b","false",s);s=re.sub(r"(?<![\w'])CV(?![\w'])","true",s)
 i=s.index('<script>{')+8;j=s.index('</script></body>');js=s[i:j]
 m=subprocess.run([os.environ.get('ESBUILD','esbuild'),'--minify','--target=es2020','--charset=utf8'],input=js,capture_output=True,text=True);assert m.returncode==0,m.stderr[:900]
 s=s[:i]+m.stdout.strip().replace('</script','<\\/script')+s[j:]
+# the moving logo at the top of the clients' app
+m=subprocess.run([os.environ.get('ESBUILD','esbuild'),'--minify','--target=es2020','--charset=utf8'],input=open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'free-top.js')).read(),capture_output=True,text=True);assert m.returncode==0,m.stderr[:900]
+assert s.count('</header>')==1;s=s.replace('</header>','</header><script>'+m.stdout.strip()+'</script>')
 s=re.sub(r'<!--.*?-->','',s,flags=re.S)
 os.makedirs(R+'/free/app',exist_ok=True);open(R+'/free/app/index.html','w').write(s);print(len(s))
