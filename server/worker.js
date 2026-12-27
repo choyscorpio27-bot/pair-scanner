@@ -5,7 +5,7 @@ import { PACKS, idIn, think, readyMail, needId } from './cora.js';
 const FREE = 10, YEARS2 = 730 * 864e5, DAY = 864e5;
 const PUBK = 'BDFDAm-ZVxPug_gjNDF_HdW01u0sl5yTpz5gsl65Hb2GObFAVrNQvMJkNG6QhO2QIPzRvRrWkEBzD1CwL0qvtkk'; // checks a code. It cannot make one
 // Joy's desk: only her app and her own Gmail script know the key. This is a one-way fingerprint of it, so it can be public. Empty: the desk is closed.
-const OWNER = '';
+const OWNER = '5004e06cf8868c9111e73a4d37a23bb98c99499ce259550f24d5694d1b1d217a';
 const ME = 'fxpairscanner.help@gmail.com', HOME = 'https://choyscorpio27-bot.github.io', sha = async t => hex(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(t)));
 const say = (o, status = 200) => new Response(JSON.stringify(o), { status, headers: { 'content-type': 'application/json', 'cache-control': 'no-store', 'x-content-type-options': 'nosniff', 'content-security-policy': "default-src 'none'", 'strict-transport-security': 'max-age=31536000' } });
 const hex = b => [...new Uint8Array(b)].map(v => v.toString(16).padStart(2, '0')).join(''), ABC = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
