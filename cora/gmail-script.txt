@@ -1,0 +1,45 @@
+// Cora, for the business Gmail only. She looks for new emails every 5 minutes, answers the simple ones, and asks Joy about the rest in the app.
+// Never show this script to anyone: the key below opens Joy's desk.
+const KEY = 'PASTE_KEY', DESK = 'https://fxpairscanner.fxpairscanner-help.workers.dev/api/desk', SITE = 'https://fxpairscanner.fxpairscanner-help.workers.dev', MAIL = 'fxpairscanner.help@gmail.com', NAME = 'FX Pair Scanner';
+
+function start() { // choose "start" at the top and tap Run, only once
+  check_(); ask_({ act: 'out' });
+  ScriptApp.getProjectTriggers().forEach(t => ScriptApp.deleteTrigger(t));
+  PropertiesService.getScriptProperties().setProperty('from', String(Date.now())); // older emails are left alone
+  ScriptApp.newTrigger('cora').timeBased().everyMinutes(5).create();
+  console.log('Cora is connected. She looks for new emails every 5 minutes.');
+}
+function stop() { // choose "stop" and tap Run to turn Cora off
+  ScriptApp.getProjectTriggers().forEach(t => ScriptApp.deleteTrigger(t)); console.log('Cora is off.');
+}
+function check_() { const me = Session.getEffectiveUser().getEmail().toLowerCase(); if (me !== MAIL) throw new Error('This is the wrong Gmail (' + me + '). Open script.google.com with ' + MAIL + '.'); }
+function ask_(o) {
+  const r = UrlFetchApp.fetch(DESK, { method: 'post', contentType: 'application/json', payload: JSON.stringify(Object.assign({ key: KEY }, o)), muteHttpExceptions: true });
+  if (r.getResponseCode() !== 200) throw new Error('The desk said: ' + r.getContentText().slice(0, 200)); return JSON.parse(r.getContentText());
+}
+function clean_(t) { // only the new words, not the old emails below them
+  const L = String(t || '').split(/\r?\n/); let i = 0;
+  for (; i < L.length; i++) if (/^\s*>|^-{2,} ?Original|^_{8,}/.test(L[i]) || (/^On /.test(L[i]) && /(wrote|sumulat).*:\s*$/.test(L[i] + ' ' + (L[i + 1] || '')))) break;
+  return L.slice(0, i).join('\n').trim();
+}
+function cora() {
+  const lock = LockService.getScriptLock(); if (!lock.tryLock(2000)) return;
+  try {
+    check_(); const P = PropertiesService.getScriptProperties(), from = +P.getProperty('from') || Date.now(), done = JSON.parse(P.getProperty('done') || '[]'), sent = JSON.parse(P.getProperty('sent') || '[]'), label = GmailApp.getUserLabelByName('Cora') || GmailApp.createLabel('Cora');
+    const keep = (k, a, x) => { a.push(x); P.setProperty(k, JSON.stringify(a.slice(-300))); };
+    for (const th of GmailApp.search('in:inbox is:unread newer_than:3d', 0, 20)) for (const m of th.getMessages()) {
+      const mid = m.getId(); if (!m.isUnread() || m.getDate().getTime() < from || done.indexOf(mid) >= 0 || m.getFrom().toLowerCase().indexOf(MAIL) >= 0) continue;
+      const auto = (m.getHeader('Auto-Submitted') || 'no').toLowerCase(), bulk = auto !== 'no' || !!m.getHeader('List-Unsubscribe') || /bulk|list|junk/i.test(m.getHeader('Precedence') || '');
+      const r = ask_({ act: 'mail', mid: mid, from: m.getFrom(), sub: m.getSubject().slice(0, 200), text: clean_(m.getPlainBody()).slice(0, 3000), bulk: bulk, att: m.getAttachments().length > 0 });
+      keep('done', done, mid); if (r.did !== 'skip') th.addLabel(label); if (r.did === 'auto') m.markRead(); // the ones that wait for Joy stay unread
+    }
+    for (const x of ask_({ act: 'out' }).items) {
+      if (sent.indexOf(x.id) < 0) {
+        const o = { name: NAME }; if (x.n) try { const q = UrlFetchApp.fetch(SITE + '/qr-' + x.n + '.png', { muteHttpExceptions: true }); if (q.getResponseCode() === 200 && /png/.test(q.getHeaders()['Content-Type'] || '')) o.attachments = [q.getBlob().setName(x.n + ' signals.png')]; } catch (e) {}
+        keep('sent', sent, x.id); // written down first, so nobody can get the same email twice
+        if (x.mid) GmailApp.getMessageById(x.mid).reply(x.msg, o); else GmailApp.sendEmail(x.who, x.sub, x.msg, o);
+      }
+      ask_({ act: 'sent', id: x.id });
+    }
+  } finally { lock.releaseLock(); }
+}

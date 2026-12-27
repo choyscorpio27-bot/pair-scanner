@@ -6,7 +6,7 @@ for(const f of['index.html','free/index.html','free/app/index.html']){const h=rd
  has(n>0,f+': no script found');has(/<\/html>\s*$/.test(h),f+': the page is cut off');has(!/>[^<]*\b(undefined|NaN)\b[^<]*</.test(h.replace(/<script[\s\S]*?<\/script>/g,'')),f+': shows undefined or NaN')
  for(const m of h.matchAll(/(?:href|src)="(?!https?:|#|mailto:|data:|\$)([^"?#$]+)/g)){const d=f.split('/').slice(0,-1).join('/'),q=(d?d+'/':'')+m[1];has(existsSync(q.replace(/\/$/,'/index.html')),`${f}: missing file ${m[1]}`)}}
 for(const f of['manifest.webmanifest','free/manifest.webmanifest','news.json','team.json'])try{JSON.parse(rd(f))}catch{bad.push(f+': cannot be read')}
-for(const f of['ace.js','team-room.js','contacts.js','ace-past.bin'])has(existsSync(f),'missing file '+f);has(readFileSync('ace-past.bin').length%18===0,'ace-past.bin is damaged');
+for(const f of['ace.js','team-room.js','contacts.js','desk.js','cora/gmail-script.txt','ace-past.bin'])has(existsSync(f),'missing file '+f);has(readFileSync('ace-past.bin').length%18===0,'ace-past.bin is damaged');
 const A=rd('free/app/index.html');has(!/20-candle|broke out|breakout|Only you see this|client view|team\.json|ace\.js|contacts\.js|Ace says/i.test(A),'free app: shows owner-only text');has(/FX Scanner/.test(A)&&/10 free/.test(A),'free app: the 10 free signals text is missing');
 {const q=spawnSync(process.execPath,['alerts/check.mjs','--rules'],{encoding:'utf8'});has(q.status===0,'the trade alerts cannot read the rules: '+((q.stderr||'').match(/\w*Error: .*/)||['unknown'])[0])}
 {const g=spawnSync('git',['ls-files'],{encoding:'utf8'}),ok=/^(fxpairscanner\.help@gmail\.com|noreply@.*|.*@users\.noreply\.github\.com|.*@example\.\w+)$/i;

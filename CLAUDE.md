@@ -31,6 +31,13 @@ The only email allowed is the business one, fxpairscanner.help@gmail.com (Joy, D
 - When Joy opens the paid packs, set `open:true` in `SHOP` in `tools/build-free.py`, build again, and change the "not open yet" lines on the website.
 - `tools/build-free.py` cuts parts out of `index.html`. After a change there, open the free app and try the buttons too.
 
+## Cora's desk (Joy asked for it on December 28, 2026)
+- `server/worker.js`: PayPal tells `/api/paypal` about a payment (IPN). It counts only after PayPal answers VERIFIED, and only for the business account. A $5, $12 or $29 payment with a known App ID unlocks the signals by itself.
+- `/api/desk` is only for Joy's app (`desk.js`, Contacts tab) and her Gmail script (`cora/gmail-script.txt`, runs in the business Gmail). `OWNER` is the public fingerprint of her key ("connection number"). Never ask her for the key or for the script with the key.
+- `server/cora.js`: fixed rules and fixed words. Cora answers only simple questions alone and says it is automatic. Refunds, disputes, complaints, money questions and anything unclear wait for Joy's yes.
+- When Joy opens the packs: `OPEN = true` and the 3 links in `server/cora.js`, and QR pictures `free/qr-10.png`, `qr-30.png`, `qr-100.png`.
+- Run `node tools/check-cora.mjs` after a change. Telegram stays manual, because it is her own account.
+
 ## Safety (December 28, 2026)
 - `tools/headers.mjs` writes `free/_headers`: only our own scripts may run. Run it after every change in `free/`. No `onclick="..."` inside tags, and no scripts from other websites.
 - `tools/host.sh` runs the checks on Cloudflare first. If one fails, the old website stays online.
