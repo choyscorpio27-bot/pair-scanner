@@ -32,6 +32,10 @@ rep('<section id="p-style"><div class="in" style="padding-top:8px;padding-bottom
 rep('It is free.</p>','Your first 10 strong signals are free.</p>',2)
 # the same font files, one folder up
 rep('url(free/fonts/','url(../fonts/',4)
+# the clients' Scorecard says what the numbers are, asks them to test it, and starts with Swing
+rep("""<p class="sub" style="margin-bottom:0">The big study checked ${num(tot)} past trades. ${k===3?`${win.join(' and ')} made a clear profit. Keep testing on demo.`:'No style made a clear profit after fees. Use them for demo practice only.'}</p>`;""","""<p class="sub">We checked ${num(tot)} signals on past prices. ${k===3?`After fees, ${win.join(' and ')} made a clear profit. It can still change.`:'After fees, no style made a clear profit.'}</p><p class="note"><b>Are these real?</b> Yes, they are the app's own signals on real market prices. But nobody placed them with real money.</p><p><b>Don't just trust us. Test it.</b> Copy the next strong signal into a free MT5 demo account and see how it does for you.</p><button class="white" id="sgo">See the signals</button>`;$('sgo').onclick=()=>document.querySelector('nav [data-p=trade]').click();""")
+rep("${y==='swing'?` ${big2(n)}.`:","${y==='swing'?` ${big2(n)}.${all?' On older prices, from 2005 to 2012, only 63 of 100 won, and they lost money.':''}`:")
+rep("CV?SN.map(card).join('')","CV?['swing','day','scalp'].map(card).join('')")
 rep('<p class="soft" id="ver">','<p class="soft">Data provided by <a href="https://twelvedata.com" style="color:inherit">Twelve Data</a>. FX Scanner is run by Jave Virtual Assistance Services.</p><p style="display:flex;flex-wrap:wrap;gap:0 20px"><a href="../privacy.html" style="color:inherit;min-height:44px;display:inline-flex;align-items:center">Privacy</a><a href="../terms.html" style="color:inherit;min-height:44px;display:inline-flex;align-items:center">Terms</a><a href="../terms.html#refunds" style="color:inherit;min-height:44px;display:inline-flex;align-items:center">Refunds</a></p><p class="soft" id="ver">')
 # ---- script
 rep("'pls-'+k","'fxf-'+k",2);rep("'pls-up'","'fxf-up'",2)
