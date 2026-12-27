@@ -3,9 +3,10 @@ const PUBK='BDFDAm-ZVxPug_gjNDF_HdW01u0sl5yTpz5gsl65Hb2GObFAVrNQvMJkNG6QhO2QIPzR
 let AID=LS.get('id')||'';if(!/^[A-Z0-9]{8}$/.test(AID)){const A='ABCDEFGHJKMNPQRSTUVWXYZ23456789';AID=[...crypto.getRandomValues(new Uint8Array(8))].map(v=>A[v%A.length]).join('');LS.set('id',AID)}
 // ---------- The signal count, kept on our small server where there is one. It gets a one-way fingerprint of the price key, never the key itself ----------
 let CSV=!/(^|\.)github\.io$/.test(location.hostname),cntKey='';
+let TOK=LS.get('tok')||'';if(!/^[0-9a-f]{32}$/.test(TOK)){TOK=[...crypto.getRandomValues(new Uint8Array(16))].map(v=>v.toString(16).padStart(2,'0')).join('');LS.set('tok',TOK)} // a secret number of this app. It proves that the App ID is ours
 async function cnt(act,x){const H=new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode('fx-count-1:'+LS.get('key1')))),k=[...H].map(v=>v.toString(16).padStart(2,'0')).join('');
- const r=await fetch('../api/count',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({k,a:AID,act,...x}),signal:AbortSignal.timeout(9e3)});if([404,405,501].includes(r.status)){CSV=false;return null}if(!r.ok)throw Error();
- const j=await r.json();if(j.a){if(j.a!==AID){AID=j.a;LS.set('id',AID)}CR={...CR,used:j.used,paid:j.paid,exp:j.exp||undefined,codes:j.codes};crSave()}return j}
+ const LIM=new AbortController,lt=setTimeout(()=>LIM.abort(),9e3),r=await fetch('../api/count',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({k,a:AID,t:TOK,act,...x}),signal:LIM.signal}).finally(()=>clearTimeout(lt));if([404,405,501].includes(r.status)){CSV=false;return null}if(!r.ok)throw Error();
+ const j=await r.json();if(!j||typeof j!=='object'||!j.no&&!(/^[A-Z0-9]{8}$/.test(j.a)&&Array.isArray(j.used)&&Number.isFinite(j.paid)&&Array.isArray(j.codes)))throw Error();if(j.a){if(j.a!==AID){AID=j.a;LS.set('id',AID)}CR={...CR,used:j.used,paid:j.paid,exp:j.exp||undefined,codes:j.codes};crSave()}return j}
 function cntSync(){const k=LS.get('key1')||'';if(!CSV||!k||k===cntKey||noKey())return;cntKey=k;const was=JSON.stringify(CR.used)+CR.paid;cnt('get').then(()=>{if(was!==JSON.stringify(CR.used)+CR.paid&&!mode){draw();if(!$('p-guide').hidden)payGuide()}}).catch(()=>{cntKey=''})}
 async function openSig(k,b){if(CR.used.includes(k))return true;if(crLeft()<1){payPop();return false}
  if(CSV&&crypto.subtle){const t=b.textContent;b.disabled=true;b.textContent='Opening';try{const j=await cnt('open',{sig:k});if(j){if(j.ok)return true;draw();payPop();return false}}catch{toast('It could not open. Check your internet, then try again.');return false}finally{b.disabled=false;b.textContent=t}}
@@ -32,7 +33,8 @@ function payPop(){const P=$('pay');P.innerHTML=`<h2 id="payh" style="margin-bott
 function payGuide(){const B=$('paybox');B.innerHTML=`<p><b>${leftTxt()}.</b>${CR.paid?` Paid signals opened: ${paidUsed()}. Use the rest before ${new Date(CR.exp).toLocaleDateString([],{day:'numeric',month:'long',year:'numeric'})}.`:''}</p>${payBody()}<p class="soft" style="margin-top:10px">${payTerms}</p>`;payWire(B,payGuide)}
 // ---------- Signals ready now, at the top of the Forex page ----------
 let nwant=null,fwant=null;
-function nowBox(){cntSync();const o=$('now'),row=(n,t,b,k)=>`<div style="display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;border-top:1px solid var(--line);padding:8px 0"><span><b style="font-size:19px">${esc(n)}</b><br><span class="soft">${t}</span></span><button data-now="${esc(n)}" class="${k?'solid':''}" style="min-width:104px">${b}</button></div>`;
+function nowBox(){cntSync();document.body.classList.toggle('fresh',!LS.get('key1')&&!LOG.length&&!FL.length); // a new person sees only the setup
+const o=$('now'),row=(n,t,b,k)=>`<div style="display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;border-top:1px solid var(--line);padding:8px 0"><span><b style="font-size:19px">${esc(n)}</b><br><span class="soft">${t}</span></span><button data-now="${esc(n)}" class="${k?'solid':''}" style="min-width:104px">${b}</button></div>`;
  let h='',L=[];const gold=MK==='gold',f=t=>`<p style="margin:4px 0 0">${t}</p>`;
  if(noKey())h=f('Add your price key below. The pairs you can use will show here.');
  else if(sty==='swing'){const st=Date.now()>nextCheckRaw(),b=blocks();

@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-27T17:10:38Z",
+ "updated": "2026-12-27T20:23:38Z",
  "run": {
   "start": "2026-12-26T23:41:00Z",
   "end": "2026-12-26T23:41:00Z"
@@ -237,6 +237,11 @@
  ],
  "log": [
   {
+   "at": "2026-12-27T20:23:38Z",
+   "who": "finn",
+   "text": "Security and glitch check done: attacks stopped on the server, app survives bad internet, and the website is checked every day."
+  },
+  {
    "at": "2026-12-27T17:10:38Z",
    "who": "luna",
    "text": "Made the first video, 37 seconds: how to use the app. It is on the website, and it fits TikTok and Shorts."
@@ -380,11 +385,6 @@
    "at": "2026-12-26T15:36:00Z",
    "who": "ace",
    "text": "Joined the team and checked how many losses in a row are normal."
-  },
-  {
-   "at": "2026-12-26T14:15:00Z",
-   "who": "finn",
-   "text": "Added why and how to get the API key, and the message button."
   }
  ]
 }

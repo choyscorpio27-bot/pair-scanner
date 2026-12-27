@@ -10,6 +10,7 @@ def cut(a,b,put=''):
     assert s.count(a)==1,(s.count(a),a[:90]);i=s.index(a);j=s.index(b,i+len(a));s=s[:i]+put+s[j:]
 NEW='https://fxpairscanner.fxpairscanner-help.workers.dev/'
 # ---- page
+cut('<meta http-equiv="Content-Security-Policy"','<') # the public website sends stronger rules with each page: tools/headers.mjs
 rep('<meta charset="utf-8">','<meta charset="utf-8"><script>if(/github\\.io$/.test(location.hostname))location.replace("%sapp/"+location.search+location.hash)</script>'%NEW) # the old address opens the new one
 s,k=re.subn(r'<meta name="description" content="[^"]*">','<meta name="description" content="Forex practice app for demo accounts, with 10 free strong signals: BUY, SELL or WAIT, steps to copy into MT5, and an honest score.">',s);assert k==1
 rep('href="manifest.webmanifest"','href="../manifest.webmanifest"');rep('href="icons/icon-192.png?v=2"','href="../icons/icon-192.png"');rep('href="icons/apple-180.png?v=2"','href="../icons/apple-180.png"')
@@ -59,15 +60,15 @@ rep("${y==='swing'?` ${big2(n)}.`:","${y==='swing'?` ${big2(n)}.${all?' From 200
 rep("CV?SN.map(card).join('')","CV?['swing','day','scalp'].map(card).join('')")
 rep('<p class="soft" id="ver">','<p class="soft">Data provided by <a href="https://twelvedata.com" style="color:inherit">Twelve Data</a>. FX Scanner is run by Jave Virtual Assistance Services.</p><p style="display:flex;flex-wrap:wrap;gap:0 20px"><a href="../privacy.html" style="color:inherit;min-height:44px;display:inline-flex;align-items:center">Privacy</a><a href="../terms.html" style="color:inherit;min-height:44px;display:inline-flex;align-items:center">Terms</a><a href="../terms.html#refunds" style="color:inherit;min-height:44px;display:inline-flex;align-items:center">Refunds</a></p><p class="soft" id="ver">')
 # ---- script
-rep("'pls-'+k","'fxf-'+k",2);rep("'pls-up'","'fxf-up'",2)
+rep("'pls-'+k","'fxf-'+k",3);rep("'pls-'+q","'fxf-'+q",1);rep("'pls-up'","'fxf-up'",2)
 cut('// ---------- Client view: chosen tabs',"const PAIRS=","""const CTAB=p=>['trade','score','guide'].includes(p),FREE=10,SHOP={open:false,packs:[{n:10,p:5,w:''},{n:30,p:12,w:''},{n:100,p:29,w:''}]};
 let CR={paid:0,used:[],pop:[]};try{const c=JSON.parse(LS.get('cr')||'null');if(c&&Array.isArray(c.used)&&Array.isArray(c.pop)&&c.paid>=0)CR=c}catch{}
 let psel=1;const crLeft=()=>Math.max(0,FREE+(CR.exp&&Date.now()>CR.exp?0:CR.paid)-CR.used.length),sigKey=x=>x.n+x.next+x.s.dir;
 const leftTxt=()=>{const l=crLeft();return!l?CR.paid?'No signals left':'No free signals left':`${l} ${CR.paid?'':'free '}signal${l>1?'s':''} left`},crSave=()=>{LS.set('cr',JSON.stringify(CR));nowBox()};
 """)
-rep("const OPENT=typeof CVT!=='undefined'&&CVT?null:(()=>","const OPENT=(()=>")
+rep("const OPENT=typeof CVT!=='undefined'&&CVT?null:saved(","const OPENT=saved(")
 cut("const payBtns=()=>","function card(){",open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'free-pay.js')).read())
-rep("$('unl').onclick=()=>{if(crLeft()<1)return payPop();if(!CR.used.includes(k))CR.used.push(k);crSave();draw();cvDraw()};","$('unl').onclick=async()=>{if(await openSig(k,$('unl')))draw()};")
+rep("$('unl').onclick=()=>{if(crLeft()<1)return payPop();if(!CR.used.includes(k))CR.used.push(k);crSave();draw();cvDraw()};","$('unl').onclick=async()=>{if(await openSig(k,$('unl'))){man=0;draw();autoPick(true);$('card').scrollIntoView()}};")
 rep("pick=!bl&&!stale&&ok[0]||null;","pick=!bl&&!stale&&(ok.find(x=>x.n===nwant)||ok[0])||null;")
 rep("const fpick=()=>fstale()||fblock()?null:","const fpick=()=>fgood().find(x=>x.n===fwant)||fgood()[0]||null,fgood=()=>fstale()||fblock()?[]:")
 rep("(a,b)=>b.s.risk/pip(b.n)-a.s.risk/pip(a.n))[0]||null;","(a,b)=>b.s.risk/pip(b.n)-a.s.risk/pip(a.n));")

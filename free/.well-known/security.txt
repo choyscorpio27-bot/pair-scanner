@@ -1,0 +1,4 @@
+Contact: https://t.me/FXPairScanner
+Expires: 2027-12-01T00:00:00.000Z
+Preferred-Languages: en, tl
+Canonical: https://fxpairscanner.fxpairscanner-help.workers.dev/.well-known/security.txt

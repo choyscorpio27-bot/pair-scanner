@@ -29,5 +29,13 @@ This repository is public. Never put in it: passwords, keys, unlock codes, email
 - When Joy opens the paid packs, set `open:true` in `SHOP` in `tools/build-free.py`, build again, and change the "not open yet" lines on the website.
 - `tools/build-free.py` cuts parts out of `index.html`. After a change there, open the free app and try the buttons too.
 
+## Safety (December 28, 2026)
+- `tools/headers.mjs` writes `free/_headers`: only our own scripts may run. Run it after every change in `free/`. No `onclick="..."` inside tags, and no scripts from other websites.
+- `tools/host.sh` runs the checks on Cloudflare first. If one fails, the old website stays online.
+- `tools/watch.mjs` looks at the live website every day (`.github/workflows/watch.yml`). A problem opens an issue named "The website needs a fix", and GitHub emails Joy.
+- `server/worker.js`: an App ID is not a secret. A record opens only with the same price key, or with the secret number of that app. Each place gets at most 60 tries a minute.
+- In `index.html`: ask for prices with `prices()` (it has a time limit), read saved trades with `saved()` (it keeps damaged data aside), show errors with `plain()`, and save with `LS.set` (it says false when it could not save).
+- Never delete saved trades of a user in an update.
+
 ## Before a website goes live, or gets a new page, form, price or tracking
 Do the 20 checks. Run `node tools/check-live.mjs`, then look at the ones that a computer cannot judge. Say plainly what passed, what was fixed and what needs Joy. Never call it ready while a check is open.

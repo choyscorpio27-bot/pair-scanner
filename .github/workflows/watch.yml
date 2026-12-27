@@ -1,0 +1,22 @@
+name: Daily website check
+# Opens the live website and app like a visitor. If something is broken, it opens an issue, so the owner gets an email.
+on:
+  schedule:
+    - cron: '23 23 * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+  issues: write
+concurrency:
+  group: website-check
+jobs:
+  look:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5, fixed on purpose
+        with:
+          persist-credentials: false
+      - run: node tools/watch.mjs
+        env:
+          GITHUB_TOKEN: ${{ github.token }}

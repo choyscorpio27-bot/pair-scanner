@@ -3,7 +3,8 @@
 import { DurableObject } from 'cloudflare:workers';
 const FREE = 10, YEARS2 = 730 * 864e5, DAY = 864e5;
 const PUBK = 'BDFDAm-ZVxPug_gjNDF_HdW01u0sl5yTpz5gsl65Hb2GObFAVrNQvMJkNG6QhO2QIPzRvRrWkEBzD1CwL0qvtkk'; // checks a code. It cannot make one
-const say = (o, status = 200) => new Response(JSON.stringify(o), { status, headers: { 'content-type': 'application/json', 'cache-control': 'no-store' } });
+const say = (o, status = 200) => new Response(JSON.stringify(o), { status, headers: { 'content-type': 'application/json', 'cache-control': 'no-store', 'x-content-type-options': 'nosniff', 'content-security-policy': "default-src 'none'", 'strict-transport-security': 'max-age=31536000' } });
+const hex = b => [...new Uint8Array(b)].map(v => v.toString(16).padStart(2, '0')).join(''), ABC = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
 const b64 = t => Uint8Array.from(atob(t.replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0));
 
 // iPhones play a video only when the server can send it in parts
@@ -24,10 +25,15 @@ export default {
     if (u.pathname !== '/api/count') return u.pathname.startsWith('/api/') ? say({ no: 'Not here.' }, 404) : env.ASSETS.fetch(q);
     if (q.method !== 'POST') return say({ no: 'POST only.' }, 405);
     const o = q.headers.get('origin'); if (o && new URL(o).host !== u.host) return say({ no: 'Not from this site.' }, 403);
+    // too many tries from one place: slow down. The address is used for this only and is never saved
+    if (env.LIMIT && !(await env.LIMIT.limit({ key: q.headers.get('cf-connecting-ip') || 'none' })).success) return say({ no: 'Too many tries. Wait a minute.' }, 429);
+    if (+q.headers.get('content-length') > 2000) return say({ no: 'Bad request.' }, 413);
     let b; try { const t = await q.text(); if (t.length > 2000) throw 0; b = JSON.parse(t); } catch { return say({ no: 'Bad request.' }, 400); }
     if (!b || !/^[0-9a-f]{64}$/.test(b.k) || !/^[A-HJ-NP-Z2-9]{8}$/.test(b.a) || !['get', 'open', 'code'].includes(b.act)) return say({ no: 'Bad request.' }, 400);
     if (b.act === 'open' && !/^[A-Z]{3}\/[A-Z]{3}\d{13}-?1$/.test(b.sig)) return say({ no: 'Bad request.' }, 400);
-    return say(await env.BOOK.getByName('all').run(b));
+    if (b.t !== undefined && !/^[0-9a-f]{32}$/.test(b.t)) return say({ no: 'Bad request.' }, 400);
+    const ask = { k: b.k, a: b.a, act: b.act, sig: b.sig, code: b.code, h: b.t ? hex(await crypto.subtle.digest('SHA-256', new TextEncoder().encode('fx-app-1:' + b.t))) : '' };
+    try { return say(await env.BOOK.getByName('all').run(ask)); } catch { return say({ no: 'Try again in a minute.' }, 503); }
   }
 };
 
@@ -37,7 +43,8 @@ export class Book extends DurableObject {
     this.sql.exec(`CREATE TABLE IF NOT EXISTS rec(id TEXT PRIMARY KEY,paid INTEGER NOT NULL DEFAULT 0,exp INTEGER NOT NULL DEFAULT 0,seen INTEGER NOT NULL);
 CREATE TABLE IF NOT EXISTS link(k TEXT PRIMARY KEY,id TEXT NOT NULL);
 CREATE TABLE IF NOT EXISTS opened(id TEXT NOT NULL,sig TEXT NOT NULL,at INTEGER NOT NULL,PRIMARY KEY(id,sig));
-CREATE TABLE IF NOT EXISTS code(c TEXT PRIMARY KEY,id TEXT NOT NULL)`);
+CREATE TABLE IF NOT EXISTS code(c TEXT PRIMARY KEY,id TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS app(h TEXT NOT NULL,id TEXT NOT NULL,PRIMARY KEY(id,h))`);
   }
   health() { // writes one line at most every 10 seconds and reads it back
     const now = Date.now(); this.sql.exec('CREATE TABLE IF NOT EXISTS ping(id INTEGER PRIMARY KEY,first INTEGER,last INTEGER,n INTEGER)');
@@ -46,8 +53,12 @@ CREATE TABLE IF NOT EXISTS code(c TEXT PRIMARY KEY,id TEXT NOT NULL)`);
   }
   one(s, ...p) { return this.sql.exec(s, ...p).toArray()[0]; }
   rec(id) { return this.one('SELECT * FROM rec WHERE id=?', id); }
+  mine(b) { // an App ID is not a secret, so it opens a record only together with the secret number of that app
+    return !!this.one('SELECT 1 FROM app WHERE id=? AND h=?', b.a, b.h) || !this.one('SELECT 1 FROM app WHERE id=?', b.a);
+  }
   find(b) { // the same key always gives the same record. A changed key in the same app keeps its record too
-    const l = this.one('SELECT id FROM link WHERE k=?', b.k), A = l && this.rec(l.id), B = this.rec(b.a);
+    let l = this.one('SELECT id FROM link WHERE k=?', b.k), A = l && this.rec(l.id), B = this.rec(b.a);
+    if (B && !(A && A.id === B.id) && !this.mine(b)) { B = null; do b.a = [...crypto.getRandomValues(new Uint8Array(8))].map(v => ABC[v % ABC.length]).join(''); while (this.rec(b.a)); } // someone else's App ID: this app gets a new one
     return A && B && B.paid > A.paid ? B : A || B;
   }
   state(id, now) {
@@ -56,11 +67,12 @@ CREATE TABLE IF NOT EXISTS code(c TEXT PRIMARY KEY,id TEXT NOT NULL)`);
   }
   touch(b, r, now) { // makes the record on first use, and ties this key to it
     const id = r ? r.id : b.a; this.sql.exec('INSERT INTO rec(id,seen) VALUES(?,?) ON CONFLICT(id) DO UPDATE SET seen=excluded.seen', id, now);
-    this.sql.exec('INSERT INTO link(k,id) VALUES(?,?) ON CONFLICT(k) DO UPDATE SET id=excluded.id', b.k, id); return id;
+    this.sql.exec('INSERT INTO link(k,id) VALUES(?,?) ON CONFLICT(k) DO UPDATE SET id=excluded.id', b.k, id);
+    if (b.h) this.sql.exec('INSERT OR IGNORE INTO app(h,id) VALUES(?,?)', b.h, id); return id;
   }
   clean(now) { // two years without use: gone
     const old = this.sql.exec('SELECT id FROM rec WHERE seen<? AND exp<? LIMIT 50', now - YEARS2, now).toArray();
-    for (const { id } of old) for (const t of ['rec', 'link', 'opened', 'code']) this.sql.exec(`DELETE FROM ${t} WHERE id=?`, id);
+    for (const { id } of old) for (const t of ['rec', 'link', 'opened', 'code', 'app']) this.sql.exec(`DELETE FROM ${t} WHERE id=?`, id);
   }
   async run(b) {
     const now = Date.now(); let code = null;
@@ -71,8 +83,8 @@ CREATE TABLE IF NOT EXISTS code(c TEXT PRIMARY KEY,id TEXT NOT NULL)`);
       const x = m[2], exp = Date.UTC(+x.slice(0, 4), +x.slice(4, 6) - 1, +x.slice(6) + 1); if (exp < now) return { no: 'This code has expired.' }; code = { n: +m[1], c: m[3], exp };
     }
     // no waiting below this line, so two taps at once cannot both count
-    const r = this.find(b);
-    if (b.act === 'get') { if (r && (now - r.seen > DAY || !this.one('SELECT 1 FROM link WHERE k=? AND id=?', b.k, r.id))) this.touch(b, r, now); return this.state(r ? r.id : b.a, now); }
+    const r = this.find(b); if (!r && b.act !== 'get' && this.sql.databaseSize > 4e8) return { no: 'Try again later.' };
+    if (b.act === 'get') { if (r && (now - r.seen > DAY || !this.one('SELECT 1 FROM link WHERE k=? AND id=?', b.k, r.id) || b.h && !this.one('SELECT 1 FROM app WHERE h=? AND id=?', b.h, r.id))) this.touch(b, r, now); return this.state(r ? r.id : b.a, now); }
     if (b.act === 'open') {
       const s = this.state(r ? r.id : b.a, now); if (s.used.includes(b.sig)) return { ...s, ok: 1 }; if (s.left < 1) return { ...s, full: 1 };
       const id = this.touch(b, r, now); this.sql.exec('INSERT INTO opened(id,sig,at) VALUES(?,?,?)', id, b.sig, now); if (Math.random() < .02) this.clean(now); return { ...this.state(id, now), ok: 1 };

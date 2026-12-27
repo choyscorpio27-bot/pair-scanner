@@ -18,7 +18,9 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 8
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5, fixed on purpose
+        with:
+          persist-credentials: false
       - run: node alerts/check.mjs
         env:
           TZ: Asia/Manila
