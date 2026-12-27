@@ -239,7 +239,7 @@
   {
    "who": "rex",
    "at": "2026-12-27T13:59:15Z",
-   "text": "Made the app and website easier to use: the answer is at the top, wrong taps can be undone, and the logos are no longer cut off. The trading rules did not change."
+   "text": "App and website are easier to use: answer at the top, Undo for wrong taps, full logos. The trading rules did not change."
   },
   {
    "at": "2026-12-27T13:26:00Z",
@@ -385,11 +385,6 @@
    "at": "2026-12-26T12:42:00Z",
    "who": "finn",
    "text": "Set the free app to 10 free signals."
-  },
-  {
-   "at": "2026-12-26T08:57:00Z",
-   "who": "finn",
-   "text": "Put the free app and its website live."
   }
  ]
 }
