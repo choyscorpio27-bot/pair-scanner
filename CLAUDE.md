@@ -9,9 +9,9 @@ This repository is public. Never put in it: passwords, keys, unlock codes, email
 - `server/worker.js` and `wrangler.jsonc`: the small server that keeps the signal count. `/api/health` shows if its storage works.
 
 ## Where it runs
-- Joy's own app: GitHub Pages, https://choyscorpio27-bot.github.io/pair-scanner/
+- Joy's own app: GitHub Pages, https://choyscorpio27-bot.github.io/pair-scanner/ (a phone that is not hers goes to the public app)
 - The public website and free app: Cloudflare, https://fxpairscanner.fxpairscanner-help.workers.dev/ (project `fxpairscanner`, build command `sh tools/host.sh`, deploy command `npx wrangler deploy`). It updates by itself after each push to `main`.
-- The old public address on GitHub (`/free/`) only sends people to the new one. If the address changes, change it in `free/*.html`, `NEW` in `tools/build-free.py`, `team.json` and here.
+- The old public address on GitHub (`/free/`) only sends people to the new one. If the address changes, change it in `index.html`, `free/*.html`, `NEW` in `tools/build-free.py`, `team.json` and here.
 
 ## Always
 - Pushing to `main` puts both places live. Test on phone size first.

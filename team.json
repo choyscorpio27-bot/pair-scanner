@@ -27,7 +27,7 @@
    "role": "App and website",
    "job": "Builds, tests and fixes the apps, the website and the codes page. He asks you before he changes anything.",
    "status": "done",
-   "doing": "Checked every page, link and button of the public website. Next is the new Cloudflare account."
+   "doing": "Moved the public website to Cloudflare, tested it, and turned on the signal counter."
   },
   {
    "id": "luna",
