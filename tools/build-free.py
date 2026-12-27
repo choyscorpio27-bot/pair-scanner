@@ -32,6 +32,8 @@ rep('<section id="p-style"><div class="in" style="padding-top:8px;padding-bottom
 rep('It is free.</p>','Your first 10 strong signals are free.</p>',2)
 # the same font files, one folder up
 rep('url(free/fonts/','url(../fonts/',4)
+rep("The spread and an estimated fee for each night are already taken out.","Broker costs, such as the spread and an estimated charge for each night, are already subtracted from these results.")
+s,k=re.subn('after costs','after broker costs',s);assert k>=3,k
 # ---- the clients' words: confident, and each risk said once where it matters
 rep('Demo practice only. About 3 of 10 strong signals lose, and one loss costs about two wins.','It opens the pair, the direction and the numbers for MT5.')
 rep('<p class="sub">Demo only. ${CV?`Swing signal. ','<p class="sub">${CV?`Swing signal. ')
@@ -51,7 +53,7 @@ rep("<b>Just luck:</b> a result this close to zero can easily happen by chance."
 rep("${big2(n)}, so the number of wins alone does not tell you if it made money. From 8,134 first signals, 2016 to 2026. Each year was rated using only the years before it. Promising, but not proven yet.","From 8,134 first signals, 2016 to 2026. Each year was rated using only the years before it.")
 rep("<li><b>Big study:</b> this site's own signals on real prices","<li><b>Big study:</b> the app's own signals on real market prices, not trades that someone placed with money. It runs")
 rep(" demo balance and risks <b>"," balance and risks <b>")
-cut('V.innerHTML=`<p style="margin:0 0 4px">Do ${all?',"\n const fold=","""V.innerHTML=`<h1>WE KEEP SCORE</h1><p class="sub" style="margin-bottom:4px">${num(tot)} ${all?'':n+' '}signals, tested on real market prices from 2012 to 2026.</p><p style="margin:0">Wins and losses, with fees included.</p>`;""")
+cut('V.innerHTML=`<p style="margin:0 0 4px">Do ${all?',"\n const fold=","""V.innerHTML=`<h1>WE KEEP SCORE</h1><p class="sub" style="margin-bottom:4px">${num(tot)} ${all?'':n+' '}signals, tested on real market prices from 2012 to 2026.</p><p style="margin:0">Wins and losses, both counted.</p>`;""")
 s,k=re.subn('Practising the steps','Learning the steps',s);assert k==2
 rep('These keep each loss small. They cannot tell you which trades will win. This is for demo practice, not financial advice.','These keep each loss small. The app is for practice and learning, not financial advice.')
 rep("${y==='swing'?` ${big2(n)}.`:","${y==='swing'?` ${big2(n)}.${all?' From 2005 to 2012, 63 of 100 won.':''}`:")
