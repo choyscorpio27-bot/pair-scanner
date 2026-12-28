@@ -3,7 +3,7 @@
 import { createHash } from 'node:crypto';
 const S = (process.env.SITE || 'https://fxpairscanner.fxpairscanner-help.workers.dev').replace(/\/$/, ''), OWN = process.env.OWN || 'https://choyscorpio27-bot.github.io/pair-scanner/', bad = [], has = (c, m) => { if (!c) bad.push(m); };
 const get = async (u, o = {}) => { for (let i = 0; ; i++) try { return await fetch(u, { ...o, signal: AbortSignal.timeout(2e4) }); } catch (e) { if (i > 1) { bad.push(`${u} does not answer`); return null; } await new Promise(r => setTimeout(r, 5e3)); } };
-const pages = { '/': /Stop guessing\. Start scanning\./, '/app/': /id="top"/, '/privacy.html': /Privacy policy/, '/terms.html': /Terms and refunds/, '/thanks.html': /Thank you!/ };
+const pages = { '/': /Stop guessing\. Start scanning\./, '/app/': /id="top"/, '/privacy.html': /Privacy policy/, '/terms.html': /Terms and refunds/, '/thanks.html': /Thank you!/, '/test.html': /Help us test the app/ };
 for (const [p, words] of Object.entries(pages)) {
   const r = await get(S + p); if (!r) continue; const t = await r.text(), csp = r.headers.get('content-security-policy') || '';
   has(r.status === 200 && words.test(t) && /<\/html>\s*$/.test(t), `${p} is broken (${r.status})`); has(/script-src 'self' 'sha256-/.test(csp) && r.headers.get('x-frame-options') === 'DENY' && r.headers.get('strict-transport-security'), `${p} has lost its security rules`);

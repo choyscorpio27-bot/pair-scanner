@@ -44,6 +44,9 @@ The only email allowed is the business one, fxpairscanner.help@gmail.com (Joy, D
 - Kai posts through Buffer (free plan, 3 pages, 10 waiting posts each), with the Buffer connector in Claude. The files for it are in `free/post/`. YouTube through Buffer takes only upright videos up to 3 minutes.
 - One main app video, then about 2 test videos a week. Not every day.
 - Facebook Page and YouTube: the app may be shown. YouTube keeps the link in the channel profile. No paid ads or boosts, no Filipino trading groups, no result posts without the weaker numbers.
+- No web link in a post: `workers.dev` addresses are also used by scammers, and a new Page with links looks like spam. The link is on the Page and on the channel. Do not write "free signals" in public posts. Say "free to start, testers welcome".
+- Videos for YouTube and Facebook: draw them with `?safe=1`, so no word sits under the buttons (bottom 400 and right 160 of 1080x1920).
+- `free/test.html` is the page for testers. Their mail starts with "Tester answers", and Cora leaves it for Joy.
 - TikTok: test results only and no app link, because its rules since September 2026 are strict about risky money products.
 - Never post before Joy can see the words, unless she said yes to exactly those posts.
 

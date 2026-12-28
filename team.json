@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-28T18:49:58Z",
+ "updated": "2026-12-28T20:06:22Z",
  "run": {
   "start": "2026-12-26T23:41:00Z",
   "end": "2026-12-26T23:41:00Z"
@@ -35,7 +35,7 @@
    "role": "Words and videos",
    "job": "Writes the words and the scripts: launch kit, posts and videos. Kai posts them. Rex checks the claims first.",
    "status": "done",
-   "doing": "Made one longer app video with a voice, almost 2 minutes. The 3 test videos are slower now too."
+   "doing": "Polished the 4 videos and the words. No word sits under the buttons of Facebook or YouTube now."
   },
   {
    "id": "kai",
@@ -43,7 +43,7 @@
    "role": "Social media manager",
    "job": "Posts the videos on Facebook and YouTube and shows what works. He writes replies to comments when you paste them here.",
    "status": "done",
-   "doing": "The posts are ready. He can post by himself after Joy connects Buffer, a free posting app."
+   "doing": "Facebook and YouTube are connected. 4 videos are planned: January 4, 7, 11 and 14, at 8:30 PM."
   },
   {
    "id": "cora",
@@ -51,7 +51,7 @@
    "role": "Buyers and testers",
    "job": "Talks to one person at a time: buyer replies, codes, refunds and testers. You press send. Bugs go to Finn.",
    "status": "done",
-   "doing": "Watches the business email and the PayPal payments. She asks you in the app when she needs a yes."
+   "doing": "Watches the business email, the PayPal payments and the test answers. She asks you when she needs a yes."
   },
   {
    "id": "rex",
@@ -131,6 +131,21 @@
    "due": "2027-01-02",
    "url": "https://claude.ai/artifact/LkQf7bdFKBG4PDGaDcUeHP",
    "link": "Open the steps",
+   "status": "done"
+  },
+  {
+   "id": "lock",
+   "who": "finn",
+   "kind": "joy",
+   "title": "Lock your accounts with 2-step verification",
+   "why": "The best protection against hackers. Do it before the first post.",
+   "steps": [
+    "Turn it on for the business Gmail, your Facebook, Buffer and PayPal.",
+    "Never tap a link that says your page will be disabled. Look inside Facebook only."
+   ],
+   "due": "2027-01-03",
+   "url": "https://claude.ai/artifact/LkQf7bdFKBG4PDGaDcUeHP",
+   "link": "Open the steps",
    "status": "open"
   },
   {
@@ -138,14 +153,15 @@
    "who": "cora",
    "kind": "joy",
    "title": "Message 5 people to test the app",
-   "why": "Their questions show us what is confusing.",
+   "why": "Goal for January: 5 people who test it for 7 days. People you know are the fastest start.",
    "steps": [
-    "Copy the tester message from the launch kit.",
-    "Send it to 5 people you know, one by one."
+    "Pick 5 people you know who trade or want to learn. Not in Filipino trading groups.",
+    "Send the tester message from the launch kit, one by one.",
+    "They open the Help us test page and send their answers."
    ],
-   "due": "2027-01-03",
-   "url": "https://claude.ai/artifact/FwBg9cLobAfjYP5fVgkAnu",
-   "link": "Open the launch kit",
+   "due": "2027-01-06",
+   "url": "https://fxpairscanner.fxpairscanner-help.workers.dev/test",
+   "link": "Open the test page",
    "status": "open"
   },
   {
@@ -253,6 +269,16 @@
   }
  ],
  "log": [
+  {
+   "at": "2026-12-28T20:06:22Z",
+   "who": "kai",
+   "text": "Facebook and YouTube are connected to Buffer. The 4 videos passed the quality check."
+  },
+  {
+   "at": "2026-12-28T20:06:22Z",
+   "who": "finn",
+   "text": "Built the Help us test page: 7 days on demo and 6 questions. It passed the checks on phone and computer."
+  },
   {
    "at": "2026-12-28T18:49:58Z",
    "who": "luna",
@@ -392,16 +418,6 @@
    "at": "2026-12-26T21:12:00Z",
    "who": "cora",
    "text": "Started writing replies to buyers, and made the ready replies sound more natural."
-  },
-  {
-   "at": "2026-12-26T21:12:00Z",
-   "who": "finn",
-   "text": "Connected the message button in the free app to Telegram."
-  },
-  {
-   "at": "2026-12-26T16:57:00Z",
-   "who": "finn",
-   "text": "Put the new signal plan in the free app and updated its website."
   }
  ]
 }

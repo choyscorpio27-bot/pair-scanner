@@ -34,6 +34,12 @@ function s11(t){const sw=at(3,2)-.1,k=q(t,sw,sw+.3);op('n0',1-k);op('n1',k);op('
 const F=[s1,s2,s3,s11,s4,s5,s6,s7,s8,s9,s10],ID=[1,2,3,11,4,5,6,7,8,9,10];
 function render(T){let key='';F.forEach((f,i)=>{const e=$('s'+ID[i]),a=S[i],b=S[i+1]||END+9,on=T>=a-.001&&T<b+.4;e.style.display=on?'':'none';if(on){U=T-a;const v=warp(i,U);f(v);const k=i?E(q(T,a,a+.4)):1;e.style.opacity=k;e.style.zIndex=i;e.style.background=i?'linear-gradient(#0f7552,#0a5a3f)':'';key+=i+':'+v.toFixed(4)+','+k.toFixed(3)+(i===2?U:'')+(i===0?U:'')+';'}});return key}
 '''+s[b:]
+r('Your first 10 strong signals are free','Free to start. Testers welcome.')
+r('(1-a)*560','(1-a)*760')
+r('if(x<-40||x>580)continue','if(x<-90||x>700)continue')
+# ?safe=1 keeps every word away from the buttons and titles that YouTube and Facebook draw over a video
+SAFE='''<script>if(/safe=1/.test(location.search)){document.head.insertAdjacentHTML('beforeend','<style>.fitz{position:absolute;left:0;top:0;width:540px;height:960px;transform-origin:0 0;transform:translate(22px,42px) scale(.8)}.fitz svg{overflow:visible}.pan{border-radius:18px}#to{bottom:130px!important}#bd{height:159px!important}</style>');document.querySelectorAll('.s').forEach(e=>{const w=document.createElement('div');w.className='fitz';[...e.children].forEach(c=>{if(c.id==='bd'||c.id==='top'||/inset:\\s?0/.test(c.getAttribute('style')||''))return;w.append(c)});e.append(w)})}</script>'''
+s=s.replace('<script>\nconst $=',SAFE+'<script>\nconst $=',1);assert 'safe=1' in s
 open('film3.html','w').write(s)
 # short videos
 s=open('short.html').read()
@@ -41,4 +47,8 @@ r('src="data.js"></script>','src="data.js"></script><script>document.write(\'<sc
 r("const V={","const VS=V_.scenes,at=(i,j)=>VS[i].s[j][0];\nconst PLS={1:()=>[[0,0,3.3,.9],[VS[1].a,3.4,4,1],[at(1,1)-.3,4,6.55,.95],[at(1,1)+1.6,6.6,6.65,1],[at(1,2)-.1,7.6,8,1],[VS[2].a,11,12.6,.38],[at(2,1),12.8,13.2,1],[VS[3].a,14.6,16,1]],2:()=>[[0,0,2.55,.5],[VS[1].a,2.6,4.3,.75],[at(1,2),4.35,8.4,1.5],[at(1,3),8.4,11.1,1.6],[at(1,4)+.9,11.1,12.4,.8],[VS[2].a,16,17.4,1]],3:()=>[[0,0,3.15,.85],[VS[1].a,3.2,3.5,1],[at(1,0)+.5,3.6,6.15,.95],[at(1,1)-.1,6.2,6.4,1],[at(1,1)+2.3,7,7.4,1],[VS[2].a,9.6,11,.42],[at(2,2),11.8,12.2,1],[VS[3].a,14.8,16.2,1]]};\nconst V={")
 r('function render(t){','const PL_=PLS[W]();function render(T){let t=0;for(const[w,f,z,p]of PL_)if(T>=w)t=Math.min(z,f+(T-w)*p);')
 r("if(window.LT)LT.__at(t+.6)}","if(window.LT)LT.__at(T+.6);return T<4?'x'+T:'k'+t.toFixed(4)}")
+r('The hammer and its twin, the shooting star. 9 markets, 2012 to 2026.','Hammer and shooting star, on 9 markets, from 2012 to 2026.')
+r('<div class="a" style="left:0;right:0;top:0;height:146px;background:#141211"></div>','<div class="a" id="bd" style="left:0;right:0;top:0;height:146px;background:#141211"></div>')
+SH='''<script>if(/safe=1/.test(location.search)){document.head.insertAdjacentHTML('beforeend','<style>.fitz{position:absolute;left:0;top:0;width:540px;height:960px;transform-origin:0 0;transform:translate(22px,32px) scale(.79)}#bd{height:159px!important}</style>');const W=(p,c)=>{const w=document.createElement('div');w.className='fitz';p.append(w);w.append(...c)};const g=i=>document.getElementById(i);W(g('e'),[...g('e').children]);W(document.body,[g('st')]);document.body.append(g('e'))}</script>'''
+s=s.replace('<script>\nconst $=',SH+'<script>\nconst $=',1);assert 'safe=1' in s
 open('short3.html','w').write(s)
