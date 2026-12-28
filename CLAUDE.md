@@ -36,7 +36,7 @@ The only email allowed is the business one, fxpairscanner.help@gmail.com (Joy, D
 - `/api/desk` is only for Joy's app (`desk.js`, Contacts tab) and her Gmail script (`cora/gmail-script.txt`, runs in the business Gmail). `OWNER` is the public fingerprint of her key ("connection number"). Never ask her for the key or for the script with the key.
 - `server/cora.js`: fixed rules and fixed words. Cora answers only simple questions alone. She signs as "Cora, Digital Assistant". Never let her claim or hint that she is a person. Refunds, disputes, complaints, money questions and anything unclear wait for Joy's yes.
 - When Joy opens the packs: `OPEN = true` and the 3 links in `server/cora.js`, and QR pictures `free/qr-10.png`, `qr-30.png`, `qr-100.png`.
-- Run `node tools/check-cora.mjs` after a change. Telegram stays manual, because it is her own account.
+- Run `node tools/check-cora.mjs` after a change. The Gmail script has a version (`v: 2`); when it changes, raise it here, in the script and in `desk.js`, and Joy must paste it again. Telegram stays manual, because it is her own account.
 
 ## Safety (December 28, 2026)
 - `tools/headers.mjs` writes `free/_headers`: only our own scripts may run. Run it after every change in `free/`. No `onclick="..."` inside tags, and no scripts from other websites.

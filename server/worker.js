@@ -50,9 +50,9 @@ async function desk(q, env) {
     if (b.act === 'list') return out(await B.list());
     if (b.act === 'set') return out(await B.auto(b.auto ? 1 : 0));
     if (b.act === 'answer') return out(await B.answer({ id: +b.id, yes: !!b.yes, msg: S(b.msg, 4000).trim(), app: S(b.app, 12).trim().toUpperCase() }));
-    if (b.act === 'out') return out(await B.out());
+    if (b.act === 'out') return out(await B.out(Math.min(99, +b.v || 1)));
     if (b.act === 'sent') return out(await B.sent(+b.id));
-    if (b.act === 'mail') { const from = S(b.from, 300), at = (/<([^<>\s]+@[^<>\s]+)>/.exec(from) || /([^<>\s"]+@[^<>\s"]+)/.exec(from) || [])[1]; if (!at || !/^[\w-]{6,40}$/.test(b.mid)) return out({ no: 'Bad request.' }, 400); const mail = at.toLowerCase(); return out(await B.mail({ mid: b.mid, from: mail, name: /</.test(from) ? from.split('<')[0] : '', h: await sha('fx-mail-1:' + mail), sub: S(b.sub, 200), text: S(b.text, 3000), bulk: !!b.bulk, att: !!b.att })); }
+    if (b.act === 'mail') { const from = S(b.from, 300), at = (/<([^<>\s]+@[^<>\s]+)>/.exec(from) || /([^<>\s"]+@[^<>\s"]+)/.exec(from) || [])[1]; if (!at || !/^[\w-]{6,40}$/.test(b.mid)) return out({ no: 'Bad request.' }, 400); const mail = at.toLowerCase(); return out(await B.mail({ mid: b.mid, from: mail, name: /</.test(from) ? from.split('<')[0] : '', h: await sha('fx-mail-1:' + mail), sub: S(b.sub, 200), text: S(b.text, 3000), bulk: !!b.bulk, spam: !!b.spam, att: !!b.att })); }
   } catch { return out({ no: 'Try again in a minute.' }, 503); }
   return out({ no: 'Bad request.' }, 400);
 }
@@ -166,16 +166,16 @@ CREATE TABLE IF NOT EXISTS meta(k TEXT PRIMARY KEY,v INTEGER NOT NULL)`);
     const mark = did => { this.sql.exec('INSERT INTO mail VALUES(?,?,?,?)', m.mid, now, m.h, did); return { did }; }, base = { who: m.from, sub: /^re:/i.test(m.sub) ? m.sub : 'Re: ' + (m.sub || 'FX Pair Scanner'), mid: m.mid };
     const w = this.one('SELECT p.txn,p.n,p.item FROM pay p JOIN desk d ON d.id=p.item WHERE p.h=? AND p.id IS NULL AND d.state=?', m.h, 'wait'), id = w && idIn(m.text).find(x => this.rec(x));
     if (w && id) { this.unlock(w, id); this.put({ ...base, kind: 'mail', state: 'send', auto: 1, t: `Got the App ID. ${w.n} signals unlocked`, msg: readyMail(w.n) }); return mark('auto'); }
-    const got = !!this.one('SELECT 1 FROM pay WHERE h=? AND id IS NOT NULL AND at>?', m.h, now - 30 * DAY), r = think({ ...m, paid: got }, this.meta('auto') !== 0);
+    const got = !!this.one('SELECT 1 FROM pay WHERE h=? AND id IS NOT NULL AND at>?', m.h, now - 30 * DAY), r = think({ ...m, paid: got }, this.meta('auto') !== 0 && !m.spam);
     if (r.did === 'skip') return mark('skip');
     // never a long talk between two robots, and never too many mails in a day
     const mine = this.one("SELECT COUNT(*) c FROM mail WHERE h=? AND did='auto' AND at>?", m.h, now - DAY).c, all = this.one("SELECT COUNT(*) c FROM mail WHERE did='auto' AND at>?", now - DAY).c;
     if (r.did === 'auto' && mine < 4 && all < 50 && !w) { this.put({ ...base, kind: 'mail', state: 'send', auto: 1, t: r.t, msg: r.msg, n: r.qr || null }); return mark('auto'); }
-    this.put({ ...base, kind: 'mail', state: 'ask', t: r.t, txt: m.text.slice(0, 1500) + (m.att ? '\n(There is a file. Open Gmail to see it.)' : ''), msg: (r.msg || '').replace(/\n\nIf you would rather talk to a person.*$/s, '\n\nWarm regards,\nFX Pair Scanner') }); return mark('ask');
+    this.put({ ...base, kind: 'mail', state: 'ask', t: m.spam ? r.t + ' (it was in spam)' : r.t, txt: m.text.slice(0, 1500) + (m.att ? '\n(There is a file. Open Gmail to see it.)' : ''), msg: (r.msg || '').replace(/\n\nIf you would rather talk to a person.*$/s, '\n\nWarm regards,\nFX Pair Scanner') }); return mark('ask');
   }
   unlock(w, id) { this.grant(id, w.n); this.sql.exec('UPDATE pay SET id=? WHERE txn=?', id, w.txn); this.sql.exec("UPDATE desk SET state='done',app=?,txt=NULL WHERE id=?", id, w.item); }
   list() {
-    this.tidy(Date.now()); return { ok: 1, auto: this.meta('auto') !== 0, seen: this.meta('seen'), pp: this.meta('pp'), ask: this.sql.exec("SELECT id,at,kind,state,t,who,sub,txt,msg,n FROM desk WHERE state IN('ask','wait') ORDER BY state,at LIMIT 40").toArray(), done: this.sql.exec("SELECT id,at,kind,state,auto,t FROM desk WHERE state IN('done','send','no') ORDER BY id DESC LIMIT 12").toArray() };
+    this.tidy(Date.now()); return { ok: 1, auto: this.meta('auto') !== 0, seen: this.meta('seen'), ver: this.meta('ver'), pp: this.meta('pp'), ask: this.sql.exec("SELECT id,at,kind,state,t,who,sub,txt,msg,n FROM desk WHERE state IN('ask','wait') ORDER BY state,at LIMIT 40").toArray(), done: this.sql.exec("SELECT id,at,kind,state,auto,t FROM desk WHERE state IN('done','send','no') ORDER BY id DESC LIMIT 12").toArray() };
   }
   auto(v) { this.meta('auto', v); return { ok: 1, auto: !!v }; }
   answer(a) {
@@ -188,7 +188,7 @@ CREATE TABLE IF NOT EXISTS meta(k TEXT PRIMARY KEY,v INTEGER NOT NULL)`);
     }
     if (a.msg.length < 2) return { no: 'Write the answer first.' }; this.sql.exec("UPDATE desk SET state='send',msg=?,txt=NULL WHERE id=?", a.msg, d.id); return { ok: 1 };
   }
-  out() { this.tidy(Date.now()); this.meta('seen', Date.now()); return { ok: 1, items: this.sql.exec("SELECT id,who,sub,msg,mid,n FROM desk WHERE state='send' AND who!='' ORDER BY id LIMIT 10").toArray() }; }
+  out(v) { this.meta('ver', v); this.tidy(Date.now()); this.meta('seen', Date.now()); return { ok: 1, items: this.sql.exec("SELECT id,who,sub,msg,mid,n FROM desk WHERE state='send' AND who!='' ORDER BY id LIMIT 10").toArray() }; }
   sent(id) { this.sql.exec("UPDATE desk SET state='done',msg=NULL,txt=NULL WHERE id=? AND state='send'", id); return { ok: 1 }; }
   tidy(now) { this.sql.exec("UPDATE desk SET who=NULL,sub=NULL,txt=NULL,msg=NULL WHERE at<? AND state IN('done','no') AND who IS NOT NULL", now - 30 * DAY); this.sql.exec('DELETE FROM desk WHERE at<?', now - 180 * DAY); this.sql.exec('DELETE FROM mail WHERE at<?', now - 90 * DAY); }
 }
