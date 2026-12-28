@@ -14,7 +14,7 @@ The only email allowed is the business one, fxpairscanner.help@gmail.com (Joy, D
 - Joy's own app: GitHub Pages, https://choyscorpio27-bot.github.io/pair-scanner/ (a phone that is not hers goes to the public app)
 - The public website and free app: Cloudflare, https://fxpairscanner.fxpairscanner-help.workers.dev/ (project `fxpairscanner`, build command `sh tools/host.sh`, deploy command `npx wrangler deploy`). It updates by itself after each push to `main`.
 - `free/how-it-works.mp4` is the website video. `server/worker.js` sends it in parts so iPhones can play it, and `free/sw.js` must skip it.
-- Its sources are in `tools/video/`: `film2.html` is the app video, `short.html?v=1|2|3` are the 3 test videos, `film2.py` draws them and `snd2.py` makes our own music. They also need `logo.js` and `free/fonts` (as `f`) beside them. When the app changes, take new pictures with `cap.py`.
+- Its sources are in `tools/video/`. `voice.py` makes the voice (Kokoro, a free computer voice, Apache 2.0) and the times. `mk3.py` makes `film3.html` (the app video) and `short3.html?v=1|2|3` (test videos) from `film2.html` and `short.html`. `film3.py` draws them and `snd3.py` adds our own music. They also need `logo.js` and `free/fonts` (as `f`) beside them. When the app changes, take new pictures with `cap.py`.
 - The logo at the top of the website and both apps opens smoothly (`logo.js`). Joy wants it only in the logo: no big scene, no 3D, no pulling. `tools/build-free.py` copies it to the clients' app and to `free/logo.js`.
 - Cloudflare sends `terms.html` to `/terms`. `free/sw.js` must rebuild such answers, or the page fails on a second visit. Test live pages twice.
 - The old public address on GitHub (`/free/`) only sends people to the new one. If the address changes, change it in `index.html`, `free/*.html`, `NEW` in `tools/build-free.py`, `team.json` and here.
@@ -39,8 +39,10 @@ The only email allowed is the business one, fxpairscanner.help@gmail.com (Joy, D
 - When Joy opens the packs: `OPEN = true` and the 3 links in `server/cora.js`, and QR pictures `free/qr-10.png`, `qr-30.png`, `qr-100.png`.
 - Run `node tools/check-cora.mjs` after a change. The Gmail script has a version (`v: 2`); when it changes, raise it here, in the script and in `desk.js`, and Joy must paste it again. Telegram stays manual, because it is her own account.
 
-## Leo, the social media manager (Joy asked for him on December 29, 2026)
-- Luna writes, Leo posts and answers comments, Rex checks the claims. Joy opens the accounts and types every password herself.
+## Kai, the social media manager (Joy asked for him on December 29, 2026)
+- Luna writes, Kai posts, Rex checks the claims. The Buffer connector cannot read comments, so Joy pastes a comment and Kai writes the reply. Joy does not want to post herself. She opens the accounts and types every password.
+- Kai posts through Buffer (free plan, 3 pages, 10 waiting posts each), with the Buffer connector in Claude. The files for it are in `free/post/`. YouTube through Buffer takes only upright videos up to 3 minutes.
+- One main app video, then about 2 test videos a week. Not every day.
 - Facebook Page and YouTube: the app may be shown. YouTube keeps the link in the channel profile. No paid ads or boosts, no Filipino trading groups, no result posts without the weaker numbers.
 - TikTok: test results only and no app link, because its rules since September 2026 are strict about risky money products.
 - Never post before Joy can see the words, unless she said yes to exactly those posts.

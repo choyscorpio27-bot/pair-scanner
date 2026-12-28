@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-28T17:46:59Z",
+ "updated": "2026-12-28T18:49:58Z",
  "run": {
   "start": "2026-12-26T23:41:00Z",
   "end": "2026-12-26T23:41:00Z"
@@ -33,17 +33,17 @@
    "id": "luna",
    "name": "Luna",
    "role": "Words and videos",
-   "job": "Writes the words and the scripts: launch kit, posts and videos. Leo posts them. Rex checks the claims first.",
+   "job": "Writes the words and the scripts: launch kit, posts and videos. Kai posts them. Rex checks the claims first.",
    "status": "done",
-   "doing": "Finished the new 49-second app video and the first 3 test videos, all with music."
+   "doing": "Made one longer app video with a voice, almost 2 minutes. The 3 test videos are slower now too."
   },
   {
-   "id": "leo",
-   "name": "Leo",
+   "id": "kai",
+   "name": "Kai",
    "role": "Social media manager",
-   "job": "Looks after Facebook, YouTube and TikTok: pages, posting days, comments and what works. Luna writes the words.",
+   "job": "Posts the videos on Facebook and YouTube and shows what works. He writes replies to comments when you paste them here.",
    "status": "done",
-   "doing": "Prepared the posts and the calendar. He waits for the Facebook and YouTube pages, which only Joy can open."
+   "doing": "The posts are ready. He can post by himself after Joy connects Buffer, a free posting app."
   },
   {
    "id": "cora",
@@ -119,18 +119,18 @@
   },
   {
    "id": "accounts",
-   "who": "leo",
+   "who": "kai",
    "kind": "joy",
-   "title": "Open the Facebook Page and the YouTube channel",
-   "why": "Leo has the videos and posts ready. They need a place to go before January 4.",
+   "title": "Connect Facebook and YouTube to Buffer",
+   "why": "Buffer is free. After this, Kai posts by himself and you never upload a video.",
    "steps": [
-    "Use the name FX Pair Scanner and the business email.",
-    "Copy the profile words and pictures from the ready-to-post page.",
-    "Tell Claude when both are open."
+    "Open the Facebook Page and the YouTube channel, both named FX Pair Scanner.",
+    "Open a free Buffer account with the business email, and connect both pages there.",
+    "In Claude, add the Buffer connector, then tell Claude: Buffer is connected."
    ],
    "due": "2027-01-02",
-   "url": "https://claude.ai/artifact/FwBg9cLobAfjYP5fVgkAnu",
-   "link": "Open the launch kit",
+   "url": "https://claude.ai/artifact/LkQf7bdFKBG4PDGaDcUeHP",
+   "link": "Open the steps",
    "status": "open"
   },
   {
@@ -207,11 +207,11 @@
   },
   {
    "id": "posts",
-   "who": "leo",
+   "who": "kai",
    "kind": "team",
-   "title": "Post the first 4 videos",
-   "why": "The app video on January 4, then one test video every few days. It starts when the pages are open.",
-   "due": "2027-01-11",
+   "title": "Post the app video, then 2 videos a week",
+   "why": "The app video goes first on January 4 and stays on top of both pages. It starts when Buffer is connected.",
+   "due": "2027-01-14",
    "status": "open"
   },
   {
@@ -254,9 +254,19 @@
  ],
  "log": [
   {
+   "at": "2026-12-28T18:49:58Z",
+   "who": "luna",
+   "text": "One app video now: 1 minute 54, slower, with a voice. It explains the signals, the app, the results and how to be careful."
+  },
+  {
+   "at": "2026-12-28T18:49:58Z",
+   "who": "kai",
+   "text": "Found a free way to post without Joy: Buffer. It can upload our videos to Facebook and YouTube on a set day."
+  },
+  {
    "at": "2026-12-28T17:46:59Z",
    "who": "max",
-   "text": "Leo joined as social media manager. Luna writes, Leo posts and answers comments, Rex checks the claims."
+   "text": "Kai joined as social media manager. Luna writes, Kai posts, Rex checks the claims."
   },
   {
    "at": "2026-12-28T17:46:59Z",
@@ -392,16 +402,6 @@
    "at": "2026-12-26T16:57:00Z",
    "who": "finn",
    "text": "Put the new signal plan in the free app and updated its website."
-  },
-  {
-   "at": "2026-12-26T16:57:00Z",
-   "who": "luna",
-   "text": "Updated the numbers in the launch kit and the sales page."
-  },
-  {
-   "at": "2026-12-26T16:35:00Z",
-   "who": "ace",
-   "text": "Tested 90 plans and 9 new ratings. Kept one change: only first signals, with a closer target."
   }
  ]
 }
