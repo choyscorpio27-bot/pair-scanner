@@ -1,7 +1,7 @@
 // The small server behind the free app. It remembers opened signals and used codes, so clearing a browser changes nothing.
 // It gets a one-way fingerprint of the user's price key, never the key. It keeps no names, no IP addresses and no trades.
 import { DurableObject } from 'cloudflare:workers';
-import { PACKS, idIn, think, readyMail, needId } from './cora.js';
+import { PACKS, idIn, think, ack, readyMail, needId } from './cora.js';
 const FREE = 10, YEARS2 = 730 * 864e5, DAY = 864e5;
 const PUBK = 'BDFDAm-ZVxPug_gjNDF_HdW01u0sl5yTpz5gsl65Hb2GObFAVrNQvMJkNG6QhO2QIPzRvRrWkEBzD1CwL0qvtkk'; // checks a code. It cannot make one
 // Joy's desk: only her app and her own Gmail script know the key. This is a one-way fingerprint of it, so it can be public. Empty: the desk is closed.
@@ -169,9 +169,12 @@ CREATE TABLE IF NOT EXISTS meta(k TEXT PRIMARY KEY,v INTEGER NOT NULL)`);
     const got = !!this.one('SELECT 1 FROM pay WHERE h=? AND id IS NOT NULL AND at>?', m.h, now - 30 * DAY), r = think({ ...m, paid: got }, this.meta('auto') !== 0 && !m.spam);
     if (r.did === 'skip') return mark('skip');
     // never a long talk between two robots, and never too many mails in a day
-    const mine = this.one("SELECT COUNT(*) c FROM mail WHERE h=? AND did='auto' AND at>?", m.h, now - DAY).c, all = this.one("SELECT COUNT(*) c FROM mail WHERE did='auto' AND at>?", now - DAY).c;
+    const mine = this.one("SELECT COUNT(*) c FROM mail WHERE h=? AND did='auto' AND at>?", m.h, now - DAY).c, all = this.one("SELECT COUNT(*) c FROM mail WHERE did!='skip' AND did!='ask' AND at>?", now - DAY).c;
     if (r.did === 'auto' && mine < 4 && all < 50 && !w) { this.put({ ...base, kind: 'mail', state: 'send', auto: 1, t: r.t, msg: r.msg, n: r.qr || null }); return mark('auto'); }
-    this.put({ ...base, kind: 'mail', state: 'ask', t: m.spam ? r.t + ' (it was in spam)' : r.t, txt: m.text.slice(0, 1500) + (m.att ? '\n(There is a file. Open Gmail to see it.)' : ''), msg: (r.msg || '').replace(/\n\nWarm regards,\nCora\n.*$/s, '\n\nWarm regards,\nFX Pair Scanner') }); return mark('ask');
+    this.put({ ...base, kind: 'mail', state: 'ask', t: m.spam ? r.t + ' (it was in spam)' : r.t, txt: m.text.slice(0, 1500) + (m.att ? '\n(There is a file. Open Gmail to see it.)' : ''), msg: (r.msg || '').replace(/\n\nWarm regards,\nCora\n.*$/s, '\n\nWarm regards,\nFX Pair Scanner') }); 
+    // a quick note, so the buyer is not left waiting: once a day for each person, never to spam, and not when Joy turned Cora off
+    const note = !m.spam && this.meta('auto') !== 0 && all < 50 && !this.one("SELECT 1 FROM mail WHERE h=? AND did='ack' AND at>?", m.h, now - DAY) ? ack(r.k, m.name) : '';
+    if (!note) return mark('ask'); this.put({ ...base, kind: 'mail', state: 'send', auto: 1, t: 'Told the buyer that we will write back within a day', msg: note }); mark('ack'); return { did: 'ask' };
   }
   unlock(w, id) { this.grant(id, w.n); this.sql.exec('UPDATE pay SET id=? WHERE txn=?', id, w.txn); this.sql.exec("UPDATE desk SET state='done',app=?,txt=NULL WHERE id=?", id, w.item); }
   list() {

@@ -34,6 +34,8 @@ const T = [
 ];
 // a first name only when it looks like one. It is used in the greeting and not saved apart
 export const hi = n => { const f = String(n || '').replace(/["']/g, '').trim().split(/\s+/)[0]; return /^\p{Lu}\p{Ll}{1,14}$/u.test(f) ? `Hi ${f},` : 'Hi,'; };
+// the quick note while an email waits for Joy: it only says that the message arrived. It promises no refund and nothing else. '' means no note
+export const ack = (k, name) => k === 'risky' ? '' : `${hi(name)}\n\n${{ refund: 'Thank you for telling us.', paid: 'Thank you for telling us.', missed: "I'm sorry to hear that.", problem: "I'm sorry about the trouble." }[k] || 'Thank you for your message.'} I've passed it to our team, and we will write back within a day.${SIGN}`;
 // m: {from, name, sub, text, bulk, att, paid: the money from this address has arrived, waits: a payment of this address waits for an App ID}
 export function think(m, auto = true) {
   const text = String(m.text || '').trim(), all = `${m.sub || ''}\n${text}`, hits = T.filter(x => x.r.test(x.k === 'person' ? text : all)), ask = hits.find(x => !x.a), top = ask || hits[0];
