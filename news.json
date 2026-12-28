@@ -1,13 +1,6 @@
 {
-  "updated": "2026-12-25T06:06:06Z",
+  "updated": "2026-12-28T17:28:34Z",
   "events": [
-    {
-      "t": "2026-12-23T13:30:00Z",
-      "c": [
-        "USD"
-      ],
-      "n": "US inflation (PCE), GDP and durable goods"
-    },
     {
       "t": "2027-01-05T15:00:00Z",
       "c": [
@@ -122,7 +115,7 @@
       "c": [
         "USD"
       ],
-      "n": "US inflation (PCE)"
+      "n": "US inflation (PCE) and GDP"
     },
     {
       "t": "2027-02-01T15:00:00Z",
@@ -137,6 +130,13 @@
         "EUR"
       ],
       "n": "Euro area inflation, first estimate"
+    },
+    {
+      "t": "2027-02-03T15:00:00Z",
+      "c": [
+        "USD"
+      ],
+      "n": "US services survey (ISM)"
     },
     {
       "t": "2027-02-04T12:00:00Z",
@@ -163,11 +163,26 @@
       "n": "US jobs report and Canada jobs report"
     },
     {
+      "t": "2027-02-09T03:30:00Z",
+      "m": 60,
+      "c": [
+        "AUD"
+      ],
+      "n": "Reserve Bank of Australia rate decision"
+    },
+    {
       "t": "2027-02-11T13:30:00Z",
       "c": [
         "USD"
       ],
       "n": "US inflation (CPI)"
+    },
+    {
+      "t": "2027-02-12T13:30:00Z",
+      "c": [
+        "USD"
+      ],
+      "n": "US producer prices (PPI)"
     },
     {
       "t": "2027-02-16T13:30:00Z",
@@ -208,63 +223,67 @@
   "tone": {
     "USD": {
       "v": "strong",
-      "why": "It slipped a little on December 24, but it is still close to its highest level in 21 months. Traders see about an 85% chance of another US rate rise in January."
+      "why": "It rose about 0.2% on December 28 after a US military strike on Cuba. Traders also see about an 85% chance of another US rate rise in January."
     },
     "EUR": {
       "v": "weak",
-      "why": "Near its lowest level of the year against the dollar. It was little changed in quiet trade on December 24."
+      "why": "It slipped again on December 28. It is down about 9% against the dollar this year, on course for its worst year since 2015."
     },
     "GBP": {
-      "v": "mixed",
-      "why": "It fell a little on December 23 and won back a little on December 24. There is no clear direction in quiet holiday trade."
+      "v": "weak",
+      "why": "It fell on December 28 to about $1.277 in thin holiday trade. Recent numbers also showed the UK economy slowing down."
     },
     "JPY": {
       "v": "weak",
-      "why": "One dollar costs close to 162 yen, near the most this week. Tokyo prices rose 3.1% in the year to December, but this gave the yen little help."
+      "why": "One dollar costs about 162 yen. Traders are watching for Japan to step in to support the yen, so it can move fast."
+    },
+    "AUD": {
+      "v": "weak",
+      "why": "It fell on December 28 to near $0.65. Traders are worried about new US limits on selling AI chips to China."
     }
   },
   "caution": [],
-  "brief": "It is Christmas Day, so the US and UK markets are closed and there is very little trading. On December 24 the dollar slipped a little, and gold and Bitcoin rose. In Japan, Tokyo prices rose 3.1% in the year to December, up from 2.8% the month before. The next big news on the list is the US factory survey and job openings on January 5.",
+  "brief": "The US military struck a naval site in Havana, Cuba, early on Monday, December 28. The dollar rose a little, while gold and Bitcoin fell. Trading is thin before New Year, so prices can jump more than usual. The US central bank shares the notes from its last meeting on Wednesday, December 30, at 19:00 UTC, and the next big news on the list is the US factory survey and job openings on January 5.",
   "sources": [
     {
-      "n": "1Trader",
-      "u": "https://1trader.com/en/forex-news-2026-12-24/"
+      "n": "FXStreet",
+      "u": "https://www.fxstreet.com/news/british-pound-slides-as-us-strikes-on-cuba-fuel-usd-demand-202612281610"
     },
     {
-      "n": "NDFX Bonus (December 25 update)",
-      "u": "https://www.ndfxbonus.com/tokyo-cpi-japan-jobs-daily-market-update-dec-25-2026/"
+      "n": "EconoTimes",
+      "u": "https://econotimes.com/Europe-Roundup-Euro-dips-against-dollar-European-shares-gain-Oil-prices-stabilise-Dec-28th-2026-1790187"
     },
     {
-      "n": "investingLive",
-      "u": "https://investinglive.com/central-banks/tokyo-core-inflation-tops-3-in-december-but-falls-just-short-of-forecast/"
+      "n": "Reuters, on Devdiscourse",
+      "u": "https://www.devdiscourse.com/article/international/4026012-forex-risk-sensitive-currencies-slide-on-chip-worries-yen-on-intervention-watch"
     },
     {
-      "n": "Admiral Markets",
-      "u": "https://admiralmarkets.com/analytics/traders-blog/gold-price-today-24-december-2026"
+      "n": "TheStreet",
+      "u": "https://www.thestreet.com/crypto/markets/donald-trump-bombed-cuba-bitcoin-and-gold-both-fell"
     },
     {
-      "n": "FinScans",
-      "u": "https://finscans.com/news/2026/12/24/bitcoin-hits-50000-and-gold-rallies-074-on-christmas-eve"
+      "n": "Newsquawk",
+      "u": "https://www.newsquawk.com/headlines/newsquawk-calendar-of-key-events---january-2027"
     },
     {
-      "n": "VuFine",
-      "u": "https://vufine.com/bitcoin-price-today-december-24-2026/"
+      "n": "Institute for Supply Management",
+      "u": "https://www.ismworld.org/supply-management-news-and-reports/reports/rob-report-calendar/"
     },
     {
       "n": "US Bureau of Labor Statistics",
-      "u": "https://www.bls.gov/schedule/2027/01_sched_list.htm"
+      "u": "https://www.bls.gov/schedule/2027/home.htm"
     },
     {
-      "n": "US Census Bureau",
-      "u": "https://census.gov/retail/release_schedule.html"
+      "n": "Reserve Bank of Australia",
+      "u": "https://www.rba.gov.au/schedules-events/board-meeting-schedules.html?rcCode=4597"
     }
   ],
   "crypto": {
-    "v": "mixed",
-    "why": "Bitcoin was near $47,000 early on December 24. A later report said it jumped about 5% that day to nearly $50,000. Prices are moving fast in quiet holiday trade."
+    "v": "weak",
+    "why": "Bitcoin was above $50,000 on December 27. It fell to near $48,000 early on December 28 after the US strike on Cuba, and was still below $49,000 later that day."
   },
   "gold": {
-    "v": "mixed",
-    "why": "It rose about 1% on December 24 to near $3,650 an ounce as the dollar slipped. It had dipped to about $3,574 the day before, and it is still down almost 16% this year."
+    "v": "weak",
+    "why": "It fell about 1% on December 28 to near $3,600 an ounce. It has dropped three weeks in a row, as higher US interest rates and a strong dollar weigh on it."
   }
 }
