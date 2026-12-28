@@ -16,6 +16,7 @@ const LOOK={
  sage:{shirt:'#17855f',pants:'#3a4a45',skin:'#efc09a',hair:'#8d8f95',cut:'bun'},
  finn:{shirt:'#d06a28',pants:'#34507a',skin:'#f2c7a5',hair:'#a4532a',cut:'cap',extra:'beard'},
  luna:{shirt:'#c9457c',pants:'#4a2a4f',skin:'#a86b43',hair:'#1a1414',cut:'long'},
+ leo:{shirt:'#8fbf2f',pants:'#2d3a4a',skin:'#c68a5e',hair:'#2b1a12',cut:'short',extra:'headset'},
  cora:{shirt:'#2f7fd0',pants:'#e4d9c8',skin:'#6f4429',hair:'#2a1812',cut:'curly',extra:'headset'},
  ace:{shirt:'#f7f5ef',pants:'#22304a',skin:'#d9a27c',hair:'#e9e6df',cut:'wild',extra:'glasses'},
  rex:{shirt:'#efeae2',pants:'#4b4642',skin:'#e0a982',hair:'#4a3a30',cut:'side',extra:'tie'}};
@@ -51,7 +52,7 @@ function person(id){const L=LOOK[id]||LOOK.max,R=new Group(),B=new Group(),leg=[
  return{id,R,B,H,leg,arm,mug,fold,can,hit,x:0,z:0,ry:0,ph:rnd(0,9),path:[],goal:null,until:0,seat:0,j:{}}}
 
 // ---------- the trading floor ----------
-const DX=[-4.5,-1.75,1,3.75],DZ=[-3.75,-.55],HOME={max:[1,1],sage:[0,0],finn:[1,0],luna:[2,0],cora:[2,1],rex:[0,1],ace:[3,0]},POD={x:6.05,z:-3.7};
+const DX=[-4.5,-1.75,1,3.75],DZ=[-3.75,-.55],HOME={max:[1,1],sage:[0,0],finn:[1,0],luna:[2,0],cora:[2,1],rex:[0,1],ace:[3,0],leo:[3,1]},POD={x:6.05,z:-3.7};
 const DESK=id=>{const[a,b]=HOME[id]||[0,0];return{k:'desk-'+id,x:DX[a],z:DZ[b]+.8,via:[DX[a],DZ[b]+1.6],ry:PI,pose:'type'}};
 const WAIT=[[3.7,5.7],[3.7,4.5],[3.7,3.3],[2.5,5.1],[2.5,3.9],[1.4,5.6]].map(([x,z],i)=>({k:'w'+i,x,z,ry:PI/2,pose:'wait'}));
 const SOFA=[3.05,4,4.95].map((z,i)=>({k:'s'+i,x:-6.72,z,via:[-5.8,z],ry:PI/2,pose:'sofa'}));
@@ -71,7 +72,7 @@ function office(S){const wall='#20283a',wall2='#1a2131',ink='#0d1119',steel='#59
  // walls with slim wood strips
  g.push(P(box(.3,5.3,15.3,.05),wall,-7.65,2.6,0),P(box(15.6,5.3,.3,.05),wall2,0,2.6,-7.65));for(let i=0;i<9;i++)g.push(P(box(.06,5.1,.16,.01),wood,-7.47,2.6,-7.2+i*.3));
  // trading desks: they all face the huge TV
- const own={max:'#7a68e0',sage:'#23b286',finn:'#f08a3c',luna:'#ea5f98',cora:'#4a9cf0',rex:'#c9c0b6',ace:'#25b9c6'};
+ const own={max:'#7a68e0',sage:'#23b286',finn:'#f08a3c',luna:'#ea5f98',cora:'#4a9cf0',rex:'#c9c0b6',ace:'#25b9c6',leo:'#a4d63f'};
  for(const id in HOME){const x=DX[HOME[id][0]],z=DZ[HOME[id][1]];g.push(P(box(2.1,.08,.95,.03),'#1a1f2b',x,.88,z),P(box(1.9,.6,.05,.02),'#11151f',x,.55,z-.38));for(const a of[-.98,.98])g.push(P(box(.07,.86,.85,.02),steel,x+a,.43,z));glow.push([own[id],new BoxGeometry(2.1,.035,.03),x,.86,z+.485]);
   for(const a of[-.5,.5])g.push(P(box(.94,.58,.05,.02),ink,x+a,1.33,z-.2),P(box(.07,.24,.05,.01),steel,x+a,1.02,z-.24),P(box(.32,.02,.2,.01),steel,x+a,.93,z-.22));
   g.push(P(box(.62,.025,.2,.01),'#cfd5e0',x-.05,.935,z+.2),P(box(.1,.03,.15,.012),'#cfd5e0',x+.4,.935,z+.2),P(cyl(.055,.05,.13),own[id],x+.82,.985,z+.12),
@@ -183,7 +184,7 @@ export function createRoom(el,opt={}){
  let dn=null;cv.addEventListener('pointerdown',a=>{dn=[a.clientX,a.clientY,az,0];try{cv.setPointerCapture(a.pointerId)}catch{}});cv.addEventListener('pointermove',a=>{if(!dn)return;const d=a.clientX-dn[0];if(Math.abs(d)>6)dn[3]=1;if(dn[3]){az=clamp(dn[2]-d*.007,.12,1.45);wake();if(paused)draw(0)}});cv.addEventListener('pointercancel',()=>dn=null);
  const ray=new Raycaster();cv.addEventListener('pointerup',a=>{if(dn&&!dn[3]){const r=cv.getBoundingClientRect();ray.setFromCamera(new Vector2((a.clientX-r.left)/r.width*2-1,1-(a.clientY-r.top)/r.height*2),cam);const h=ray.intersectObjects([...men.values()].map(p=>p.hit))[0];pick(h?h.object.userData.id:null)}dn=null});
  function pick(id,quiet){sel=id&&men.has(id)&&(quiet||sel!==id)?id:null;tags.forEach((t,k)=>t.el.classList.toggle('on',k===sel));if(!quiet&&opt.onPick)opt.onPick(sel);wake()}
- const start=[[-1.6,6.2],[-3,2],[4,1.6],[.6,2],[4.6,2.2],[0,-5.6],[3.75,-2]];
+ const start=[[-1.6,6.2],[-3,2],[4,1.6],[.6,2],[4.6,2.2],[0,-5.6],[3.75,-2],[5.2,3]];
  return{set(M,n){M.forEach((m,i)=>{let p=men.get(m.id),t=tags.get(m.id);if(!p){p=person(m.id);p.ph0=i*1.9;[p.x,p.z]=start[i%7];men.set(m.id,p);S.add(p.R);const b=document.createElement('span');b.innerHTML='<i></i><b></b>';lab.append(b);tags.set(m.id,t={el:b,w:50})}
    t.st=m.st;t.el.dataset.ts=m.st;t.el.lastChild.textContent=m.name;t.w=t.el.offsetWidth||50;if(p.st!==m.st){p.st=m.st;p.turn=0;choose(p)}});off.board(n);fit();wake()},
   pick:id=>pick(id,1),ride,tv:q=>{off.tv(q);wake()},get riding(){return!!rd},pause(x){paused=x;wake()},get paused(){return paused},fit,wake,

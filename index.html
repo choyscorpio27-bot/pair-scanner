@@ -878,7 +878,7 @@ async function alerts(){try{const r=await fetch('https://api.github.com/repos/ch
  $('alst').innerHTML=AL===null?'Status could not be loaded right now.':!AL?'<b>Off.</b> Follow the steps below once.':!AL.ok?'<b>Problem:</b> the last price check failed. Check that the key in step 3 is right.':Date.now()-AL.run>864e5?`<b>Late:</b> the last check was ${day(AL.run)}.`:`<b>On.</b> Last check: ${day(AL.run)}.`;
  if(!mode&&D.length&&!pick)card();if(CD.length)ccard()}
 // ---------- Team: who is working and what needs attention. It reads team.json, which the team's scheduled check updates. Owner only ----------
-let TM=null,tmbad=0,tsay='';const TCOL={max:'#5b4bb7',sage:'#0f7552',finn:'#b5561f',luna:'#a83a68',cora:'#2563a8',rex:'#5a5450',ace:'#1f6f78'};
+let TM=null,tmbad=0,tsay='';const TCOL={max:'#5b4bb7',sage:'#0f7552',finn:'#b5561f',luna:'#a83a68',leo:'#4f6a16',cora:'#2563a8',rex:'#5a5450',ace:'#1f6f78'};
 const tdone=()=>{try{const o=JSON.parse(LS.get('tmd')||'{}');return o&&typeof o==='object'?o:{}}catch{return{}}};
 const tfo=new Set();function team(){const B=$('tbox');loadTeam();if(!CV&&(!acR||Date.now()-acR.at>9e5)&&RM)aceStudy();else if(!$('tace').innerHTML)aceCard();if(!TM){B.innerHTML=`<p>${tmbad?'The team file could not be loaded. Check your internet, then open this tab again.':'Loading.'}</p>`;return}
  const M=TM.members,nm=id=>(M.find(m=>m.id===id)||{name:'Team'}).name,dn=tdone(),op=TM.tasks.filter(t=>t.status!=='done'),you=op.filter(t=>t.kind==='joy'),J=you.filter(t=>!dn[t.id]),X=you.filter(t=>dn[t.id]),F=op.filter(t=>t.kind==='fix'),T=op.filter(t=>t.kind==='team'),today=new Date().toLocaleDateString('en-CA');

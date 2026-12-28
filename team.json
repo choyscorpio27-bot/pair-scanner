@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-27T23:40:36Z",
+ "updated": "2026-12-28T17:46:59Z",
  "run": {
   "start": "2026-12-26T23:41:00Z",
   "end": "2026-12-26T23:41:00Z"
@@ -32,10 +32,18 @@
   {
    "id": "luna",
    "name": "Luna",
-   "role": "Marketing",
-   "job": "Talks to everyone in public: posts, videos and the launch kit. Rex checks her claims before you post.",
+   "role": "Words and videos",
+   "job": "Writes the words and the scripts: launch kit, posts and videos. Leo posts them. Rex checks the claims first.",
    "status": "done",
-   "doing": "Added 2 new video scripts: 100 strategies tested, and trying to break our own app."
+   "doing": "Finished the new 49-second app video and the first 3 test videos, all with music."
+  },
+  {
+   "id": "leo",
+   "name": "Leo",
+   "role": "Social media manager",
+   "job": "Looks after Facebook, YouTube and TikTok: pages, posting days, comments and what works. Luna writes the words.",
+   "status": "done",
+   "doing": "Prepared the posts and the calendar. He waits for the Facebook and YouTube pages, which only Joy can open."
   },
   {
    "id": "cora",
@@ -43,7 +51,7 @@
    "role": "Buyers and testers",
    "job": "Talks to one person at a time: buyer replies, codes, refunds and testers. You press send. Bugs go to Finn.",
    "status": "done",
-   "doing": "Working in the Contacts tab. Paste a buyer message there and she finds the reply."
+   "doing": "Watches the business email and the PayPal payments. She asks you in the app when she needs a yes."
   },
   {
    "id": "rex",
@@ -51,7 +59,7 @@
    "role": "Rules and money",
    "job": "Follows the rules, the Wise account and what everything costs. He tells you when something changes.",
    "status": "off",
-   "doing": "The privacy, terms and refund pages are live. Payment questions are set aside, as Joy asked."
+   "doing": "PayPal links for the 3 packs are ready. They stay closed until you open them."
   },
   {
    "id": "ace",
@@ -111,13 +119,14 @@
   },
   {
    "id": "accounts",
-   "who": "luna",
+   "who": "leo",
    "kind": "joy",
-   "title": "Open the YouTube and TikTok accounts",
-   "why": "The videos need a place to go before January 4.",
+   "title": "Open the Facebook Page and the YouTube channel",
+   "why": "Leo has the videos and posts ready. They need a place to go before January 4.",
    "steps": [
-    "Use the name FX Pair Scanner.",
-    "Add the logo, the profile text and the free website link."
+    "Use the name FX Pair Scanner and the business email.",
+    "Copy the profile words and pictures from the ready-to-post page.",
+    "Tell Claude when both are open."
    ],
    "due": "2027-01-02",
    "url": "https://claude.ai/artifact/FwBg9cLobAfjYP5fVgkAnu",
@@ -194,6 +203,15 @@
    "title": "Prepare videos 1, 2 and 3",
    "why": "The hammer candle, 7 candle patterns, and scalping counted.",
    "due": "2027-01-02",
+   "status": "done"
+  },
+  {
+   "id": "posts",
+   "who": "leo",
+   "kind": "team",
+   "title": "Post the first 4 videos",
+   "why": "The app video on January 4, then one test video every few days. It starts when the pages are open.",
+   "due": "2027-01-11",
    "status": "open"
   },
   {
@@ -235,6 +253,16 @@
   }
  ],
  "log": [
+  {
+   "at": "2026-12-28T17:46:59Z",
+   "who": "max",
+   "text": "Leo joined as social media manager. Luna writes, Leo posts and answers comments, Rex checks the claims."
+  },
+  {
+   "at": "2026-12-28T17:46:59Z",
+   "who": "luna",
+   "text": "Made the new app video, 49 seconds, with how we get the signals and how to be careful. Also 3 short test videos."
+  },
   {
    "at": "2026-12-27T23:40:36Z",
    "who": "cora",
@@ -374,16 +402,6 @@
    "at": "2026-12-26T16:35:00Z",
    "who": "ace",
    "text": "Tested 90 plans and 9 new ratings. Kept one change: only first signals, with a closer target."
-  },
-  {
-   "at": "2026-12-26T16:35:00Z",
-   "who": "sage",
-   "text": "Checked the new counting with a second program. All 2,626 trades matched."
-  },
-  {
-   "at": "2026-12-26T16:01:00Z",
-   "who": "ace",
-   "text": "Tested 14 new ideas on old prices. None was clearly better, so the rules stay the same."
   }
  ]
 }
