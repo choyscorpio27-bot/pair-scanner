@@ -171,7 +171,7 @@ CREATE TABLE IF NOT EXISTS meta(k TEXT PRIMARY KEY,v INTEGER NOT NULL)`);
     // never a long talk between two robots, and never too many mails in a day
     const mine = this.one("SELECT COUNT(*) c FROM mail WHERE h=? AND did='auto' AND at>?", m.h, now - DAY).c, all = this.one("SELECT COUNT(*) c FROM mail WHERE did='auto' AND at>?", now - DAY).c;
     if (r.did === 'auto' && mine < 4 && all < 50 && !w) { this.put({ ...base, kind: 'mail', state: 'send', auto: 1, t: r.t, msg: r.msg, n: r.qr || null }); return mark('auto'); }
-    this.put({ ...base, kind: 'mail', state: 'ask', t: m.spam ? r.t + ' (it was in spam)' : r.t, txt: m.text.slice(0, 1500) + (m.att ? '\n(There is a file. Open Gmail to see it.)' : ''), msg: (r.msg || '').replace(/\n\nIf you would rather talk to a person.*$/s, '\n\nWarm regards,\nFX Pair Scanner') }); return mark('ask');
+    this.put({ ...base, kind: 'mail', state: 'ask', t: m.spam ? r.t + ' (it was in spam)' : r.t, txt: m.text.slice(0, 1500) + (m.att ? '\n(There is a file. Open Gmail to see it.)' : ''), msg: (r.msg || '').replace(/\n\nWarm regards,\nCora\n.*$/s, '\n\nWarm regards,\nFX Pair Scanner') }); return mark('ask');
   }
   unlock(w, id) { this.grant(id, w.n); this.sql.exec('UPDATE pay SET id=? WHERE txn=?', id, w.txn); this.sql.exec("UPDATE desk SET state='done',app=?,txt=NULL WHERE id=?", id, w.item); }
   list() {

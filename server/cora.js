@@ -3,7 +3,7 @@
 export const SITE = 'https://fxpairscanner.fxpairscanner-help.workers.dev';
 export const PACKS = { 10: { p: 5, m: 12, link: '' }, 30: { p: 12, m: 12, link: '' }, 100: { p: 29, m: 24, link: '' } }; // the payment links go in when Joy opens the packs
 export const OPEN = false; // Joy opens the packs, nobody else
-const SIGN = '\n\nIf you would rather talk to a person, just tell me and someone from our team will write back.\n\nWarm regards,\nCora\nDigital Assistant, FX Pair Scanner', END = '\n\nFX Pair Scanner';
+const SIGN = '\n\nWarm regards,\nCora\nDigital Assistant, FX Pair Scanner', END = '\n\nFX Pair Scanner';
 const TL = /\b(po|opo|magkano|pano|paano|pwede|puwede|salamat|kumusta|kamusta|yung|ako|ko|kayo|nyo|niyo|ba|naman|lang|hindi|wala|bakit|saan|bayad|magbayad|libre|totoo|kikita|sana)\b/gi;
 export const idIn = t => [...new Set(String(t).toUpperCase().match(/\b[A-HJKMNP-Z2-9]{8}\b/g) || [])];
 const packIn = t => (/\b(10|30|100)[ -]?(?:strong )?(?:pack|signals?)\b/i.exec(t) || /\$ ?(5|12|29)\b/.exec(t) || [])[1];
