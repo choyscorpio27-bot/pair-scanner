@@ -52,7 +52,7 @@ async function desk(q, env) {
     if (b.act === 'answer') return out(await B.answer({ id: +b.id, yes: !!b.yes, msg: S(b.msg, 4000).trim(), app: S(b.app, 12).trim().toUpperCase() }));
     if (b.act === 'out') return out(await B.out());
     if (b.act === 'sent') return out(await B.sent(+b.id));
-    if (b.act === 'mail') { const from = S(b.from, 300), at = (/<([^<>\s]+@[^<>\s]+)>/.exec(from) || /([^<>\s"]+@[^<>\s"]+)/.exec(from) || [])[1]; if (!at || !/^[\w-]{6,40}$/.test(b.mid)) return out({ no: 'Bad request.' }, 400); const mail = at.toLowerCase(); return out(await B.mail({ mid: b.mid, from: mail, h: await sha('fx-mail-1:' + mail), sub: S(b.sub, 200), text: S(b.text, 3000), bulk: !!b.bulk, att: !!b.att })); }
+    if (b.act === 'mail') { const from = S(b.from, 300), at = (/<([^<>\s]+@[^<>\s]+)>/.exec(from) || /([^<>\s"]+@[^<>\s"]+)/.exec(from) || [])[1]; if (!at || !/^[\w-]{6,40}$/.test(b.mid)) return out({ no: 'Bad request.' }, 400); const mail = at.toLowerCase(); return out(await B.mail({ mid: b.mid, from: mail, name: /</.test(from) ? from.split('<')[0] : '', h: await sha('fx-mail-1:' + mail), sub: S(b.sub, 200), text: S(b.text, 3000), bulk: !!b.bulk, att: !!b.att })); }
   } catch { return out({ no: 'Try again in a minute.' }, 503); }
   return out({ no: 'Bad request.' }, 400);
 }
@@ -171,7 +171,7 @@ CREATE TABLE IF NOT EXISTS meta(k TEXT PRIMARY KEY,v INTEGER NOT NULL)`);
     // never a long talk between two robots, and never too many mails in a day
     const mine = this.one("SELECT COUNT(*) c FROM mail WHERE h=? AND did='auto' AND at>?", m.h, now - DAY).c, all = this.one("SELECT COUNT(*) c FROM mail WHERE did='auto' AND at>?", now - DAY).c;
     if (r.did === 'auto' && mine < 4 && all < 50 && !w) { this.put({ ...base, kind: 'mail', state: 'send', auto: 1, t: r.t, msg: r.msg, n: r.qr || null }); return mark('auto'); }
-    this.put({ ...base, kind: 'mail', state: 'ask', t: r.t, txt: m.text.slice(0, 1500) + (m.att ? '\n(There is a file. Open Gmail to see it.)' : ''), msg: (r.msg || '').replace(/\nThis is an automatic answer\..*$/, '') }); return mark('ask');
+    this.put({ ...base, kind: 'mail', state: 'ask', t: r.t, txt: m.text.slice(0, 1500) + (m.att ? '\n(There is a file. Open Gmail to see it.)' : ''), msg: (r.msg || '').replace(/\n\nThis is an automatic answer.*$/s, '') }); return mark('ask');
   }
   unlock(w, id) { this.grant(id, w.n); this.sql.exec('UPDATE pay SET id=? WHERE txn=?', id, w.txn); this.sql.exec("UPDATE desk SET state='done',app=?,txt=NULL WHERE id=?", id, w.item); }
   list() {

@@ -3,7 +3,7 @@
 export const SITE = 'https://fxpairscanner.fxpairscanner-help.workers.dev';
 export const PACKS = { 10: { p: 5, m: 12, link: '' }, 30: { p: 12, m: 12, link: '' }, 100: { p: 29, m: 24, link: '' } }; // the payment links go in when Joy opens the packs
 export const OPEN = false; // Joy opens the packs, nobody else
-const SIGN = '\n\nFX Pair Scanner\nThis is an automatic answer. Need a person? Reply with the word TEAM.', END = '\n\nFX Pair Scanner';
+const SIGN = '\n\nFX Pair Scanner\n\nThis is an automatic answer to your question. If you would like a person to answer, reply with the word "team".', END = '\n\nFX Pair Scanner';
 const TL = /\b(po|opo|magkano|pano|paano|pwede|puwede|salamat|kumusta|kamusta|yung|ako|ko|kayo|nyo|niyo|ba|naman|lang|hindi|wala|bakit|saan|bayad|magbayad|libre|totoo|kikita|sana)\b/gi;
 export const idIn = t => [...new Set(String(t).toUpperCase().match(/\b[A-HJKMNP-Z2-9]{8}\b/g) || [])];
 const packIn = t => (/\b(10|30|100)[ -]?(?:strong )?(?:pack|signals?)\b/i.exec(t) || /\$ ?(5|12|29)\b/.exec(t) || [])[1];
@@ -30,9 +30,11 @@ const T = [
   { k: 'appid', t: 'Asks about the App ID', a: 1, r: /(what|where|find|which).*app ?id/i, w: 'Your App ID is in the app. Go to Guide, then Buy more signals. It has 8 letters and numbers.' },
   { k: 'key', t: 'Asks about the API key', a: 1, r: /\bapi\b|twelve ?data|\bkey\b/i, w: 'The API key brings live prices to the app. It is free. Make an account at https://twelvedata.com/register, copy your key and paste it in the app. The app shows the steps when you first open it. Please do not send your key to anyone.' },
   { k: 'install', t: 'Asks how to install the app', a: 1, r: /install|download|iphone|android|\bios\b|play ?store|app ?store|home screen/i, w: `The app opens in your browser: ${SITE}/app/\n\nAndroid: open it in Chrome, tap the three dots, then Add to Home screen.\niPhone: open it in Safari, tap Share, then Add to Home Screen.` },
-  { k: 'howuse', t: 'Asks how to use the app', a: 1, r: /how (do|to|can|does) (i |we |you |the app |it )?(use|start|trade|copy|work)|\bmt5\b|metatrader|get started/i, w: `Open the app and read the big word. WAIT means there is nothing to do. When it says BUY or SELL, copy the numbers into MT5 from top to bottom. Stay on Swing if you are new.\n\nThere is a short video on our website: ${SITE}` }
+  { k: 'howuse', t: 'Asks how to use the app', a: 1, r: /how (do|to|can|does) (i |we |you |the app |it )?(use|start|trade|copy|work)|\bmt5\b|metatrader|get started/i, w: `Open the app and read the big word. WAIT means there is nothing to do. When it says BUY or SELL, copy the numbers into MT5 from top to bottom. Stay on Swing if you are new.\n\nThere is also a short video on our website that shows each step.` }
 ];
-// m: {from, sub, text, bulk, att, paid: the money from this address has arrived, waits: a payment of this address waits for an App ID}
+// a first name only when it looks like one. It is used in the greeting and not saved apart
+export const hi = n => { const f = String(n || '').replace(/["']/g, '').trim().split(/\s+/)[0]; return /^\p{Lu}\p{Ll}{1,14}$/u.test(f) ? `Hi ${f},` : 'Hi,'; };
+// m: {from, name, sub, text, bulk, att, paid: the money from this address has arrived, waits: a payment of this address waits for an App ID}
 export function think(m, auto = true) {
   const text = String(m.text || '').trim(), all = `${m.sub || ''}\n${text}`, hits = T.filter(x => x.r.test(x.k === 'person' ? text : all)), ask = hits.find(x => !x.a), top = ask || hits[0];
   if (m.bulk || /no-?reply|do-?not-?reply|mailer-daemon|postmaster|notification|@(.*\.)?(paypal|google|youtube|github|cloudflare|facebookmail|instagram|tiktok|telegram|twelvedata|wise|anthropic)\.\w+/i.test(m.from || '')) return { did: 'skip' };
@@ -41,11 +43,11 @@ export function think(m, auto = true) {
   const n = packIn(all), pk = { 5: 10, 12: 30, 29: 100 }[n] && /\$/.test(all) && !/\b(10|30|100)[ -]?(?:strong )?(?:pack|signals?)\b/i.test(all) ? { 5: 10, 12: 30, 29: 100 }[n] : n;
   let w = top ? top.w : '', qr = 0;
   if (top && top.pay) {
-    if (!OPEN) w = `Thank you for your interest! The paid packs are not open yet. When they open, you can pay by PayPal or card. Payment with Wise opens later. Your first 10 strong signals are free, so you can start now: ${SITE}/app/`;
+    if (!OPEN) w = `Thank you for your interest! The paid packs are not open yet. When they open, you can pay by PayPal or card. Payment with Wise opens later. Your first 10 strong signals are free, so you can start with those now.`;
     else if (pk && PACKS[pk]) { w = 'Thank you for choosing FX Pair Scanner. ' + payMail(pk); qr = +pk; }
     else w = `Thank you for choosing FX Pair Scanner. You can buy ${list}. You pay once.\n\n` + [10, 30, 100].map(k => `${k} signals, $${PACKS[k].p}: ${PACKS[k].link}`).join('\n') + '\n\nYou can pay by card or PayPal. Please enter your App ID on the payment page. To find it, open the app and go to Guide, then Buy more signals.';
   }
-  if (top && top.k === 'paid' && m.paid) return { did: 'auto', k: 'paid', t: 'Says they paid. The money is here', msg: `Hi,\n\nYes, we received your payment. Your signals are ready in the app. If the app was open, close it and open it again. Then go to Guide, then Buy more signals.${SIGN}` };
+  if (top && top.k === 'paid' && m.paid) return { did: 'auto', k: 'paid', t: 'Says they paid. The money is here', msg: `${hi(m.name)}\n\nYes, we received your payment. Your signals are ready in the app. If the app was open, close it and open it again. Then go to Guide, then Buy more signals.${SIGN}` };
   const alone = auto && top && top.a && !ask && !m.att && text.length <= 600 && (text.match(TL) || []).length < 2;
-  return { did: alone ? 'auto' : 'ask', k: top ? top.k : 'other', t: top ? top.t : 'Something new', msg: w ? `Hi,\n\n${w}${alone ? SIGN : END}` : '', qr };
+  return { did: alone ? 'auto' : 'ask', k: top ? top.k : 'other', t: top ? top.t : 'Something new', msg: w ? `${hi(m.name)}\n\n${alone && !(top.pay) ? 'Thank you for writing to us. ' : ''}${w}${alone ? SIGN : END}` : '', qr };
 }
