@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-28T20:06:22Z",
+ "updated": "2026-12-29T04:47:39Z",
  "run": {
   "start": "2026-12-26T23:41:00Z",
   "end": "2026-12-26T23:41:00Z"
@@ -165,6 +165,22 @@
    "status": "open"
   },
   {
+   "id": "groups",
+   "who": "kai",
+   "kind": "joy",
+   "title": "Find 2 Facebook groups for testers",
+   "why": "Forex learners are on Facebook. We join as the Page and ask first, so nobody sees us as spam.",
+   "steps": [
+    "In Facebook, search: app testers. Tap Groups and send Claude a screenshot. Do not join yet.",
+    "January 5: join the 2 groups we pick, as the FX Pair Scanner Page.",
+    "January 5 to 8: only help. Kai writes the answers.",
+    "January 9: ask one admin. After a yes, share one video."
+   ],
+   "due": "2027-01-09",
+   "url": "https://claude.ai/artifact/FwBg9cLobAfjYP5fVgkAnu",
+   "status": "open"
+  },
+  {
    "id": "wise",
    "who": "rex",
    "kind": "joy",
@@ -269,6 +285,11 @@
   }
  ],
  "log": [
+  {
+   "at": "2026-12-29T04:47:39Z",
+   "who": "kai",
+   "text": "Saved the Facebook group plan on the list: join as the Page, help first, ask the admin, then share one video."
+  },
   {
    "at": "2026-12-28T20:06:22Z",
    "who": "kai",
@@ -413,11 +434,6 @@
    "at": "2026-12-26T21:44:00Z",
    "who": "cora",
    "text": "Moved into the new Contacts tab, with replies in English and Taglish and a list of buyers."
-  },
-  {
-   "at": "2026-12-26T21:12:00Z",
-   "who": "cora",
-   "text": "Started writing replies to buyers, and made the ready replies sound more natural."
   }
  ]
 }
