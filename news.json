@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-28T17:28:34Z",
+  "updated": "2026-12-29T06:05:54Z",
   "events": [
     {
       "t": "2027-01-05T15:00:00Z",
@@ -223,67 +223,67 @@
   "tone": {
     "USD": {
       "v": "strong",
-      "why": "It rose about 0.2% on December 28 after a US military strike on Cuba. Traders also see about an 85% chance of another US rate rise in January."
+      "why": "It is close to its highest level in 21 months, after rising about 0.25% on December 28. Traders see about an 83% chance of another US rate rise in January."
     },
     "EUR": {
       "v": "weak",
-      "why": "It slipped again on December 28. It is down about 9% against the dollar this year, on course for its worst year since 2015."
+      "why": "It slipped about 0.3% on December 28 to near $1.067. It was almost flat early on December 29."
     },
     "GBP": {
       "v": "weak",
-      "why": "It fell on December 28 to about $1.277 in thin holiday trade. Recent numbers also showed the UK economy slowing down."
+      "why": "It was near $1.278 early on December 29, almost no change. The US dollar is close to a 21-month high, so the pound is still low against it."
     },
     "JPY": {
       "v": "weak",
-      "why": "One dollar costs about 162 yen. Traders are watching for Japan to step in to support the yen, so it can move fast."
+      "why": "One dollar costs about 162.6 yen. On December 28 the yen was the weakest since July 30. Traders are watching for Japan to step in, so it can move fast."
     },
     "AUD": {
       "v": "weak",
-      "why": "It fell on December 28 to near $0.65. Traders are worried about new US limits on selling AI chips to China."
+      "why": "It was near $0.651 early on December 29, almost no change. New US limits on selling AI chips to China are a worry for trade."
     }
   },
   "caution": [],
-  "brief": "The US military struck a naval site in Havana, Cuba, early on Monday, December 28. The dollar rose a little, while gold and Bitcoin fell. Trading is thin before New Year, so prices can jump more than usual. The US central bank shares the notes from its last meeting on Wednesday, December 30, at 19:00 UTC, and the next big news on the list is the US factory survey and job openings on January 5.",
+  "brief": "Markets were calmer early on Tuesday, December 29, one day after the US struck a military site in Havana, Cuba. The dollar stayed close to its highest level in 21 months, while gold and Bitcoin rose a little. Trading is thin before New Year, so prices can jump more than usual. Next, the US central bank shares the notes from its December meeting on Wednesday, December 30, at 19:00 UTC, and the US factory survey comes on January 5.",
   "sources": [
     {
+      "n": "Reuters, on Business Recorder (currencies)",
+      "u": "https://www.brecorder.com/news/40455780/dollar-stands-strong-as-strikes-on-cuba-lift-safe-haven-demand-yen-lingers"
+    },
+    {
+      "n": "Reuters, on Business Recorder (gold)",
+      "u": "https://www.brecorder.com/news/40455784/gold-ticks-up-as-dollar-rally-pauses"
+    },
+    {
+      "n": "investingLive",
+      "u": "https://investinglive.com/commodities/economic-and-event-calendar-in-asia-tuesday-december-29-2026-all-eyes-on-the-warmonger/"
+    },
+    {
       "n": "FXStreet",
-      "u": "https://www.fxstreet.com/news/british-pound-slides-as-us-strikes-on-cuba-fuel-usd-demand-202612281610"
-    },
-    {
-      "n": "EconoTimes",
-      "u": "https://econotimes.com/Europe-Roundup-Euro-dips-against-dollar-European-shares-gain-Oil-prices-stabilise-Dec-28th-2026-1790187"
-    },
-    {
-      "n": "Reuters, on Devdiscourse",
-      "u": "https://www.devdiscourse.com/article/international/4026012-forex-risk-sensitive-currencies-slide-on-chip-worries-yen-on-intervention-watch"
-    },
-    {
-      "n": "TheStreet",
-      "u": "https://www.thestreet.com/crypto/markets/donald-trump-bombed-cuba-bitcoin-and-gold-both-fell"
-    },
-    {
-      "n": "Newsquawk",
-      "u": "https://www.newsquawk.com/headlines/newsquawk-calendar-of-key-events---january-2027"
+      "u": "https://www.fxstreet.com/cryptocurrencies/news/cryptocurrencies-price-prediction-bitcoin-ethereum-pi-network-asian-wrap-29-december-202612290143"
     },
     {
       "n": "Institute for Supply Management",
       "u": "https://www.ismworld.org/supply-management-news-and-reports/reports/rob-report-calendar/"
     },
     {
-      "n": "US Bureau of Labor Statistics",
-      "u": "https://www.bls.gov/schedule/2027/home.htm"
+      "n": "US Census Bureau, 2027 release dates",
+      "u": "https://www.census.gov/economic-indicators/econcards/assets/pdf/censusreleaseglance_2027.pdf"
     },
     {
-      "n": "Reserve Bank of Australia",
-      "u": "https://www.rba.gov.au/schedules-events/board-meeting-schedules.html?rcCode=4597"
+      "n": "Statistics Canada, 2027 release dates",
+      "u": "https://www150.statcan.gc.ca/n1/release-diffusion/2027-eng.pdf"
+    },
+    {
+      "n": "Bank of England",
+      "u": "https://www.bankofengland.co.uk/monetary-policy/upcoming-mpc-dates"
     }
   ],
   "crypto": {
     "v": "weak",
-    "why": "Bitcoin was above $50,000 on December 27. It fell to near $48,000 early on December 28 after the US strike on Cuba, and was still below $49,000 later that day."
+    "why": "Bitcoin was briefly above $50,000 at the weekend, then fell on December 28 after the US strike on Cuba. Early on December 29 it was up a little, near $49,000."
   },
   "gold": {
     "v": "weak",
-    "why": "It fell about 1% on December 28 to near $3,600 an ounce. It has dropped three weeks in a row, as higher US interest rates and a strong dollar weigh on it."
+    "why": "It rose about 0.3% early on December 29 to near $3,600 an ounce, after falling more than 1% the day before. It is down over 16% this year, its biggest yearly drop since 2013 so far."
   }
 }
