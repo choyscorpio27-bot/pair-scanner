@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29T04:47:39Z",
+ "updated": "2026-12-30T05:54:44Z",
  "run": {
   "start": "2026-12-26T23:41:00Z",
   "end": "2026-12-26T23:41:00Z"
@@ -27,7 +27,7 @@
    "role": "App and website",
    "job": "Builds, tests and fixes the apps, the website and the codes page. He asks you before he changes anything.",
    "status": "done",
-   "doing": "Moved the public website to Cloudflare, tested it, and turned on the signal counter."
+   "doing": "Put the new free plan in the app and on the website, and tested it on phone size."
   },
   {
    "id": "luna",
@@ -153,7 +153,7 @@
    "who": "cora",
    "kind": "joy",
    "title": "Message 5 people to test the app",
-   "why": "Goal for January: 5 people who test it for 7 days. People you know are the fastest start.",
+   "why": "Goal for January: 5 people who test it for 7 days. Each one gets 5 more signals as a thank-you.",
    "steps": [
     "Pick 5 people you know who trade or want to learn. Not in Filipino trading groups.",
     "Send the tester message from the launch kit, one by one.",
@@ -285,6 +285,16 @@
   }
  ],
  "log": [
+  {
+   "at": "2026-12-30T05:54:44Z",
+   "who": "finn",
+   "text": "New plan is live: 5 strong Swing signals free, plus 1 Scalper and 1 Day signal every day. Any pack opens all 3 styles."
+  },
+  {
+   "at": "2026-12-30T05:54:44Z",
+   "who": "cora",
+   "text": "My replies use the new plan. Testers who send answers get 5 more signals after Joy says yes."
+  },
   {
    "at": "2026-12-29T04:47:39Z",
    "who": "kai",
@@ -424,16 +434,6 @@
    "at": "2026-12-26T22:18:00Z",
    "who": "ace",
    "text": "Tested 2 videos about trading hours. Kept one warning, and left out the session trade because it lost money."
-  },
-  {
-   "at": "2026-12-26T22:08:00Z",
-   "who": "finn",
-   "text": "Cut the clutter in Joy's app. About 7 of every 10 words are gone."
-  },
-  {
-   "at": "2026-12-26T21:44:00Z",
-   "who": "cora",
-   "text": "Moved into the new Contacts tab, with replies in English and Taglish and a list of buyers."
   }
  ]
 }

@@ -32,6 +32,13 @@ The only email allowed is the business one, fxpairscanner.help@gmail.com (Joy, D
 - When Joy opens the paid packs, set `open:true` in `SHOP` in `tools/build-free.py`, build again, and change the "not open yet" lines on the website.
 - `tools/build-free.py` cuts parts out of `index.html`. After a change there, open the free app and try the buttons too.
 
+## What is free and what is paid (Joy decided on December 29, 2026)
+- Free: 5 strong Swing signals in total, plus 1 Scalper and 1 Day signal every day. People who came before December 30 keep their 10.
+- Any pack also opens every Scalper and Day signal until the pack ends. Never sell Scalper or Day alone: Scalper lost a little in our tests and Day came out about even. The card shows that result before the tap.
+- First pack of 30 or 100: 5 more ("Buy 30, get 5 more on us."). PayPal buyers get it by themselves. For a code made by hand, use 35 or 105.
+- Testers who send answers get 5 more, one time, when Joy says yes on Cora's desk. A code of 5 works too.
+- Do not say "subscribe". Packs are paid once.
+
 ## Cora's desk (Joy asked for it on December 28, 2026)
 - `server/worker.js`: PayPal tells `/api/paypal` about a payment (IPN). It counts only after PayPal answers VERIFIED, and only for the business account. A $5, $12 or $29 payment with a known App ID unlocks the signals by itself.
 - `/api/desk` is only for Joy's app (`desk.js`, Contacts tab) and her Gmail script (`cora/gmail-script.txt`, runs in the business Gmail). `OWNER` is the public fingerprint of her key ("connection number"). Never ask her for the key or for the script with the key.
