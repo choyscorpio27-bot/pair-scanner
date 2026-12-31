@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-30T06:05:45Z",
+  "updated": "2026-12-31T06:06:09Z",
   "events": [
     {
       "t": "2027-01-05T15:00:00Z",
@@ -223,67 +223,67 @@
   "tone": {
     "USD": {
       "v": "strong",
-      "why": "It is close to its highest level in 22 months and is set to end the year almost 9% higher. Traders see about an 84% chance of another US rate rise in January."
+      "why": "It is near its highest level in 22 months and up almost 9% this year. Notes from the US central bank's December meeting show that almost all officials see more rate rises as likely."
     },
     "EUR": {
       "v": "weak",
-      "why": "It fell to its lowest level of the year on December 29, near $1.062. Early on December 30 it was about $1.063."
+      "why": "It fell to a new low for the year on December 30, just under $1.060. It is set to end the year about 9.6% lower against the US dollar."
     },
     "GBP": {
       "v": "weak",
-      "why": "It fell to its lowest level of the year on December 29, near $1.273, because the US dollar was strong."
+      "why": "It fell again on December 30, to about $1.270, after the US central bank shared its meeting notes."
     },
     "JPY": {
       "v": "weak",
-      "why": "One dollar costs about 162.7 yen, close to the yen's weakest since late July. Traders are watching for Japan to step in, so it can move fast."
+      "why": "It rose a little on December 30, but one dollar still costs about 162.4 yen. The yen is down more than 3.5% this year. Traders are watching for Japan to step in, so it can move fast."
     },
     "AUD": {
       "v": "weak",
-      "why": "It was just under $0.650 early on December 30, a very small fall. It is set to end the year about 2.7% lower against the US dollar."
+      "why": "It fell below $0.650 on December 30, to about $0.647, as the US dollar went up."
     }
   },
   "caution": [],
-  "brief": "The US dollar stayed close to its highest level in 22 months early on Wednesday, December 30. The euro and the pound fell to their lowest levels of the year the day before, and gold and Bitcoin also went down. Today at 19:00 UTC the US central bank shares the notes from its December meeting, when it raised its rate. Trading is thin before New Year, so prices can jump more than usual. The next big reports are the US factory survey on January 5, then Australia and euro area inflation on January 6.",
+  "brief": "The US dollar stayed near its highest level in 22 months on Wednesday, December 30, and the euro fell to a new low for the year. Notes from the US central bank's December meeting showed that almost all officials see more rate rises as likely. Weekly US jobless claims come out today at 13:30 UTC, and trading can be thin around New Year, so prices can jump more than usual. The next big reports are the US factory survey on January 5, Australia and euro area inflation on January 6, and the US jobs report on January 8.",
   "sources": [
     {
       "n": "Reuters, on Business Recorder (currencies)",
-      "u": "https://www.brecorder.com/news/40455981/dollar-perched-near-22-month-high-ahead-of-fed-minutes"
+      "u": "https://www.brecorder.com/news/40456112/dollar-gains-before-fed-meeting-minutes"
     },
     {
-      "n": "Reuters, on Business Recorder (gold)",
-      "u": "https://www.brecorder.com/news/40455983/gold-hovers-near-more-than-one-month-low-ahead-of-fed-minutes"
+      "n": "FXStreet, on TMGM (currencies)",
+      "u": "https://www.tmgm.com/en/analysis/market-news/article/forex-today-king-dollar-reigns-as-fed-signals-more-rate-hikes-202612302149"
     },
     {
-      "n": "FXStreet",
-      "u": "https://www.fxstreet.com/news/forex-today-euro-and-pound-hit-fresh-2026-lows-ahead-of-fed-minutes-202612292040"
+      "n": "TraderFactor (US central bank notes)",
+      "u": "https://traderfactor.com/forex-market-2026-ends-with-hawkish-fomc-minutes/"
     },
     {
-      "n": "APA (Bitcoin)",
-      "u": "https://en.apa.az/cryptocurrency/bitcoin-price-falls-below-48000-545322"
+      "n": "Trading Economics (gold)",
+      "u": "https://tradingeconomics.com/commodity/gold"
+    },
+    {
+      "n": "crypto.news (Bitcoin)",
+      "u": "https://crypto.news/bitcoin-price-rally-quantum-upgrade-short-liquidations/"
     },
     {
       "n": "US Bureau of Labor Statistics, 2027 release dates",
       "u": "https://www.bls.gov/schedule/2027/home.htm"
     },
     {
-      "n": "US Bureau of Economic Analysis, 2027 release dates",
-      "u": "https://www.bea.gov/news/schedule/next-year"
-    },
-    {
-      "n": "Institute for Supply Management",
-      "u": "https://www.ismworld.org/supply-management-news-and-reports/reports/ism-pmi-reports/pmi/november/"
+      "n": "Institute for Supply Management, release dates",
+      "u": "https://www.ismworld.org/supply-management-news-and-reports/reports/rob-report-calendar/"
     },
     {
       "n": "European Central Bank, release dates",
-      "u": "https://www.ecb.europa.eu/press/calendars/statscal/ges/html/sthicp.fr.html"
+      "u": "https://www.ecb.europa.eu/press/calendars/statscal/ges/html/sthicp.en.html"
     }
   ],
   "crypto": {
-    "v": "weak",
-    "why": "Bitcoin was near $47,900 early on December 30, down about 2.5% in one day and about 21% in one month."
+    "v": "mixed",
+    "why": "Bitcoin jumped to about $51,200 early on December 31, from a low near $47,900 within the last day. Many traders who had bet on a fall had to close. The bigger trend has been down since late September."
   },
   "gold": {
     "v": "weak",
-    "why": "It touched its lowest price since November 25 on December 30, then steadied near $3,554 an ounce. It is down more than 17% this year, on track for its biggest yearly drop since 2013."
+    "why": "It fell to about $3,523 an ounce on December 30, then rose to about $3,565 early on December 31. It is still down more than 17% this year, on track for its biggest yearly drop since 2013."
   }
 }
