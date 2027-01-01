@@ -34,6 +34,7 @@ The only email allowed is the business one, fxpairscanner.help@gmail.com (Joy, D
 
 ## What is free and what is paid (Joy decided on December 29, 2026)
 - Free: 5 strong Swing signals in total, plus 1 Scalper and 1 Day signal every day. People who came before December 30 keep their 10.
+- Always say it the same way: "5 strong Swing signals to start, plus 2 more every day (1 Scalper and 1 Day)". The 5 are a total, not a daily number.
 - Any pack also opens every Scalper and Day signal until the pack ends. Never sell Scalper or Day alone: Scalper lost a little in our tests and Day came out about even. The card shows that result before the tap.
 - First pack of 30 or 100: 5 more ("Buy 30, get 5 more on us."). PayPal buyers get it by themselves. For a code made by hand, use 35 or 105.
 - Testers who send answers get 5 more, one time, when Joy says yes on Cora's desk. A code of 5 works too.

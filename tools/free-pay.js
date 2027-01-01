@@ -14,7 +14,7 @@ async function openSig(k,b){if(CR.used.includes(k))return true;if(crLeft()<1){pa
  CR.used.push(k);crSave();return true}
 // Scalper and Day: 1 free signal of each style a day. A pack of 10 or more opens all of them until its time ends
 const dayN=()=>Math.floor(Date.now()/DAY),allF=()=>CR.paid>=10&&!(CR.exp&&Date.now()>CR.exp),fsk=()=>sty==='scalp'?'scalp':'day',fkey=x=>x.n+dayN()*DAY+x.s.dir,FSEEN=new Set;
-const dayUsed=()=>CR.day&&CR.day.d===dayN()&&CR.day[fsk()]||'',flockd=x=>!!x.s.dir&&!allF()&&!FSEEN.has(fsk()+fkey(x))&&dayUsed()!==fkey(x)&&!!fstat(x).ok,nextFree=()=>tm((dayN()+1)*DAY);
+const dayUsed=(y=fsk())=>CR.day&&CR.day.d===dayN()&&CR.day[y]||'',flockd=x=>!!x.s.dir&&!allF()&&!FSEEN.has(fsk()+fkey(x))&&dayUsed()!==fkey(x)&&!!fstat(x).ok,nextFree=()=>tm((dayN()+1)*DAY);
 async function openFast(x,b){const k=fkey(x),y=fsk(),go=()=>{FSEEN.add(y+k);fwant=x.n;fmode=null;$('fsel').value=x.n;fdraw();$('fcard').scrollIntoView();return true};
  if(!flockd(x))return go();if(dayUsed()){dayPop();return false}
  if(CSV&&crypto.subtle){const t=b.textContent;b.disabled=true;b.textContent='Opening';try{const j=await cnt('day',{sig:k,y});if(j){if(j.ok)return go();fdraw();dayPop();return false}}catch{toast('It could not open. Check your internet, then try again.');return false}finally{b.disabled=false;b.textContent=t}}
@@ -55,7 +55,12 @@ const o=$('now'),row=(n,t,b,k)=>`<div style="display:grid;grid-template-columns:
   else{L=D.filter(x=>x.g!==0&&x.g!==null&&status(x).ok);h=L.map(x=>lockd(x)?x.g===undefined?`<p style="margin:0;border-top:1px solid var(--line);padding:10px 0"><b>${esc(x.n)}</b>: checking if it is strong.</p>`:row(x.n,'Has a strong signal',crLeft()?'Open (uses 1)':'Get more',1):row(x.n,`${x.s.dir>0?'BUY':'SELL'}, strong. ${CR.used.includes(sigKey(x))?'Already opened.':'Moves with a pair you opened, so it is included. Take only one.'}`,'Show',0)).join('')||f(`None right now. ${gold?'Gold has':'The pairs have'} no strong signal. Next check: <b>${clock(nextCheck())}</b>.`)}}
  else if(!FD.length)h=f('Checking the pairs.');else if(fblock())h=f('None right now. '+esc(fblock().t));else if(fstale())h=f('These results are old. Tap Check now below.');
  else h=fgood().map(x=>flockd(x)?row(x.n,`Has a ${FS().name} signal`,dayUsed()?'Get more':'Open (free today)',1):row(x.n,`${x.s.dir>0?'BUY':'SELL'}. ${FS().name} signal.`,'Show',0)).join('')||f('None right now. It checks again every 15 minutes.');
- o.innerHTML=`<div style="display:flex;justify-content:space-between;gap:10px;align-items:baseline"><b>${sty==='swing'?'Strong signals':FS().name+' signals'} now</b><span class="soft" id="beta" style="text-align:right">${sty==='swing'?leftTxt():allF()?'All open':dayUsed()?'Free one used today':'1 free today'}</span></div>${h}`;
+ // always on top: what is left of the 5 and of the 2 a day. A tap opens that style
+ const sb=(y,n,a,b)=>`<button data-sty="${y}" aria-pressed="${sty===y}" style="display:block;text-align:center;padding:8px 4px;line-height:1.25;border:${sty===y?'2px solid var(--ink)':'1px solid var(--line)'}"><span style="display:block;font-size:15px;font-weight:400">${n}</span><b style="display:block;font-size:19px">${a}</b><span class="soft" style="display:block;font-size:13px;font-weight:400">${b}</span></button>`,sd=(y,n)=>allF()?sb(y,n,'All open','with your pack'):dayUsed(y)?sb(y,n,'Used',`new at ${nextFree()}`):sb(y,n,'1 free','every day');
+ const foc=o.contains(document.activeElement)&&document.activeElement.dataset.sty;
+ o.innerHTML=`${noKey()?'':`<b>${CR.paid?'Your signals':'Your free signals'}</b><div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:8px 0 14px">${sb('swing','Strong Swing',crLeft()+' left','in total')}${sd('scalp','Scalper')}${sd('day','Day')}</div>`}<b>${sty==='swing'?'Strong signals':FS().name+' signals'} now</b>${h}`;
+ o.querySelectorAll('[data-sty]').forEach(b=>b.onclick=()=>{if(sty===b.dataset.sty)return;$('sty').value=b.dataset.sty;$('sty').dispatchEvent(new Event('change',{bubbles:true}));o.querySelector(`[data-sty="${sty}"]`)?.focus({preventScroll:true})});
+ if(foc)o.querySelector(`[data-sty="${foc}"]`)?.focus({preventScroll:true});
  o.querySelectorAll('[data-now]').forEach(b=>b.onclick=async()=>{const n=b.dataset.now;if(sty!=='swing'){const z=fxd(n);if(z)openFast(z,b);return}
   const x=D.find(q=>q.n===n);if(!x)return;if(lockd(x)&&!await openSig(sigKey(x),b))return;nwant=n;man=1;mode=null;$('csel').value=n;draw();$('card').scrollIntoView()})}
 setInterval(()=>{if(!document.hidden&&!$('p-style').hidden)nowBox()},3e4);
