@@ -42,6 +42,11 @@ The only email allowed is the business one, fxpairscanner.help@gmail.com (Joy, D
 - Testers who send answers get 5 more, one time, when Joy says yes on Cora's desk. A code of 5 works too.
 - Do not say "subscribe". Packs are paid once.
 
+## Extras in the clients' app and on the website (January 1, 2027)
+- `tools/free-more.js` goes into the clients' app only: "See a real signal first" (4 steps with the real GBP/JPY signal of September 7, 2026, no key needed, also at `/app/#try`), "Next big news" (from `news.json`), and "Remind me to check" (Google Calendar or a calendar file, nothing is sent to us).
+- `free/size.html`: the trade size calculator. It counts in dollars, 100,000 units for a lot and 100 ounces for gold, and rounds down. It is useful without the app, so it is good for helping people in groups.
+- `free/screens/`: 3 real app screens for "How it works". Take new ones when the app changes. Use real prices, and keep the Scorecard screen honest.
+
 ## Cora's desk (Joy asked for it on December 28, 2026)
 - `server/worker.js`: PayPal tells `/api/paypal` about a payment (IPN). It counts only after PayPal answers VERIFIED, and only for the business account. A $5, $12 or $29 payment with a known App ID unlocks the signals by itself.
 - `/api/desk` is only for Joy's app (`desk.js`, Contacts tab) and her Gmail script (`cora/gmail-script.txt`, runs in the business Gmail). `OWNER` is the public fingerprint of her key ("connection number"). Never ask her for the key or for the script with the key.
@@ -67,6 +72,8 @@ The only email allowed is the business one, fxpairscanner.help@gmail.com (Joy, D
 - `server/worker.js`: an App ID is not a secret. A record opens only with the same price key, or with the secret number of that app. Each place gets at most 60 tries a minute.
 - In `index.html`: ask for prices with `prices()` (it has a time limit), read saved trades with `saved()` (it keeps damaged data aside), show errors with `plain()`, and save with `LS.set` (it says false when it could not save).
 - Never delete saved trades of a user in an update.
+- Pause switch (January 1, 2027): `free/status.json`. `{"pause":true,"message":""}` stops every new signal in the clients' app and shows a yellow message. Open apps see it within about 5 minutes. Nobody loses a free or paid signal. An empty message uses the standard words. `"pause":false` with a message only shows the message. Use it at once when signals or prices look wrong, tell Joy, and set it back to false only after the fix is tested. It does not touch Joy's own app. The daily check emails Joy while it is on.
+- The full backup plan is Joy's document "FX Pair Scanner: backup plan".
 
 ## Before a website goes live, or gets a new page, form, price or tracking
 Do the 20 checks. Run `node tools/check-live.mjs`, then look at the ones that a computer cannot judge. Say plainly what passed, what was fixed and what needs Joy. Never call it ready while a check is open.

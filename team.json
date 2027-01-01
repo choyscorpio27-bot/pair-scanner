@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-01T00:25:07Z",
+ "updated": "2027-01-01T20:55:30Z",
  "run": {
   "start": "2026-12-26T23:41:00Z",
   "end": "2026-12-26T23:41:00Z"
@@ -27,7 +27,7 @@
    "role": "App and website",
    "job": "Builds, tests and fixes the apps, the website and the codes page. He asks you before he changes anything.",
    "status": "done",
-   "doing": "Put the new free plan in the app and on the website, and tested it on phone size."
+   "doing": "Added a real signal to try first, big news times, a reminder and a trade size calculator."
   },
   {
    "id": "luna",
@@ -286,6 +286,11 @@
  ],
  "log": [
   {
+   "at": "2027-01-01T20:55:30Z",
+   "who": "finn",
+   "text": "New for clients: try a real signal first, big news times, a reminder and a trade size calculator. We can also pause all signals fast."
+  },
+  {
    "at": "2027-01-01T00:25:07Z",
    "who": "ace",
    "text": "All 8 pairs can now give a strong signal, about 14 a month. Each one shows its own past result, so people can choose. USD/CAD did best, AUD/USD did worst."
@@ -429,11 +434,6 @@
    "at": "2026-12-26T23:18:00Z",
    "who": "ace",
    "text": "Tested about 100 strategies on prices from 2005 to 2026. The best find: signals soon after big news won more often."
-  },
-  {
-   "at": "2026-12-26T23:18:00Z",
-   "who": "ace",
-   "text": "Removed the hours warning. On more years of prices it was only luck."
   }
  ]
 }

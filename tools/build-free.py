@@ -28,7 +28,7 @@ rep('<button data-j="candles">Candles</button>','')
 for q in('crypto','news','price','team','contacts'):s,k=re.subn(rf'<button data-p="{q}">[^<]*</button>','',s);assert k==1
 cut('<div id="cvbar" hidden>','<dialog id="pay"')
 rep('Forex and crypto trades are saved only in this browser.','Your trades are saved only in this browser.')
-rep('<section id="p-style"><div class="in" style="padding-top:8px;padding-bottom:12px">','<section id="p-style"><div class="in" style="padding-top:10px;padding-bottom:12px"><div id="now" class="tr" role="status" style="margin-bottom:12px"></div>')
+rep('<section id="p-style"><div class="in" style="padding-top:8px;padding-bottom:12px">','<section id="p-style"><div class="in" style="padding-top:10px;padding-bottom:12px"><div id="now" class="tr" role="status" style="margin-bottom:12px"></div><details id="bign" class="fd" style="margin-bottom:12px" hidden></details>')
 rep('It is free.</p>','Your first 5 strong signals are free.</p>',2)
 # the same font files, one folder up
 rep('url(free/fonts/','url(../fonts/',4)
@@ -67,7 +67,7 @@ let psel=1;const crLeft=()=>Math.max(0,FREE()+(CR.exp&&Date.now()>CR.exp?0:CR.pa
 const leftTxt=()=>{const l=crLeft();return!l?CR.paid?'No signals left':'No free signals left':`${l} ${CR.paid?'':'free '}signal${l>1?'s':''} left`},crSave=()=>{LS.set('cr',JSON.stringify(CR));nowBox()};
 """)
 rep("const OPENT=typeof CVT!=='undefined'&&CVT?null:(()=>","const OPENT=(()=>")
-cut("const payBtns=()=>","function card(){",open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'free-pay.js')).read())
+cut("const payBtns=()=>","function card(){",open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'free-pay.js')).read()+open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'free-more.js')).read())
 rep("$('unl').onclick=()=>{if(crLeft()<1)return payPop();if(!CR.used.includes(k))CR.used.push(k);crSave();draw();cvDraw()};","$('unl').onclick=async()=>{if(await openSig(k,$('unl'))){man=0;draw();autoPick(true);$('card').scrollIntoView()}};")
 rep("pick=!bl&&!stale&&ok[0]||null;","pick=!bl&&!stale&&(ok.find(x=>x.n===nwant)||ok[0])||null;")
 rep("const fpick=()=>fstale()||fblock()?null:","const fpick=()=>fgood().find(x=>x.n===fwant)||fgood()[0]||null,fgood=()=>fstale()||fblock()?[]:")
@@ -86,6 +86,11 @@ rep("FD.map(x=>{const s=fstat(x),a=x.s.nlo","FD.map(x=>{const s=flockd(x)?{t:'Lo
 rep("<b>${q.n} strong signals</b><b class=\"p\">","<b>${q.n} strong signals${i&&CR.paid<10?' + 5':''}</b><b class=\"p\">")
 s,k=re.subn(r'Crypto keeps its own score on the Crypto page\. ?','',s);assert k==1
 rep("fetch('news.json?t='","fetch('../../news.json?t='")
+# the pause switch: free/status.json can stop all new signals and show a message on every phone
+rep("function blocks(now=Date.now()){\n","function blocks(now=Date.now()){\n if(PS.pause)return PS.msg;\n")
+rep("function fblock(now=Date.now()){\n","function fblock(now=Date.now()){\n if(PS.pause)return{t:PS.msg};\n")
+rep("const t=!navigator.onLine?","const t=PS.msg?PS.msg:!navigator.onLine?")
+rep("loadNews();setInterval(loadNews,18e5);","loadNews();setInterval(loadNews,18e5);psLoad();setInterval(()=>{if(!document.hidden)psLoad()},3e5);")
 cut("let AL=null;","// ---------- App: install","const alLine=()=>'';\n")
 rep("choch:'CHoCH',gtrend:'Gold trend'","choch:'',gtrend:''")
 rep("}alerts();\n","}\n")
@@ -93,10 +98,20 @@ rep("register('sw.js')","register('../sw.js')")
 cut("if(CV){$('ownbox')","$('gjump').querySelectorAll");cut("if(CVT){$('cvbar')","const toC=")
 HOW='<details open><summary style="min-height:44px;padding-top:9px"><b>1. Get your free API key</b></summary><ol style="padding-left:22px;margin:0 0 8px"><li>Open <a href="https://twelvedata.com/register" target="_blank" rel="noopener" style="color:#fff">twelvedata.com/register</a> and make a free account. No card is needed.</li><li>Confirm your email if they ask you to.</li><li>Open their <a href="https://twelvedata.com/account/api-keys" target="_blank" rel="noopener" style="color:#fff">API keys page</a>. Beside Secret key, tap Reveal or the copy button.</li></ol></details>'
 WHY='<details style="margin-top:12px"><summary style="min-height:44px;padding-top:9px"><b>Why do I need this key?</b></summary><p>The app needs live prices to find signals. They come from Twelve Data, a separate price service. Your own free API key gives you your own daily share of prices, so other users never slow you down.</p><p style="margin:0">The key only reads prices. It cannot touch your money or your trading account.</p></details><p style="font-size:15px;margin:10px 0 0">The key is saved only in this browser. Do not send it to anyone, not even us.</p>'
-for q in('k0','fk0'):rep('<p class="sub">Paste your free Twelve Data key to get live prices.</p><input id="'+q+'"','<p class="sub"><b>Stop guessing. Start scanning.</b> Connect the app to live prices once. It is free.</p><p><b>You get free:</b> 5 strong Swing signals to start, plus 2 more every day (1 Scalper and 1 Day).</p>'+HOW+'<label for="'+q+'" style="display:block;font-weight:600;margin:8px 0 6px">2. Paste your Twelve Data key</label><input id="'+q+'"')
+for q in('k0','fk0'):rep('<p class="sub">Paste your free Twelve Data key to get live prices.</p><input id="'+q+'"','<p class="sub"><b>Stop guessing. Start scanning.</b> Connect the app to live prices once. It is free.</p><p><b>You get free:</b> 5 strong Swing signals to start, plus 2 more every day (1 Scalper and 1 Day).</p><p style="margin:0 0 6px"><button class="white" data-try="1">See a real signal first</button></p><p style="margin:0 0 16px">No key needed. It takes 30 seconds.</p>'+HOW+'<label for="'+q+'" style="display:block;font-weight:600;margin:8px 0 6px">2. Paste your Twelve Data key</label><input id="'+q+'"')
 rep('<p style="margin-top:12px">No key yet? Get one at <a href="https://twelvedata.com/register" style="color:#fff">twelvedata.com/register</a>.</p>',WHY,2)
 for x,y in(('Twelve Data key','Twelve Data API key'),('That key was not accepted','That API key was not accepted'),('paste your key again','paste your API key again'),('Add your price key below','Add your Twelve Data API key below')):
     assert x in s,x;s=s.replace(x,y)
+# the Scorecard box for all pairs together: the numbers of all 8 pairs, the same as on the website
+rep("const GS=n=>","const GA=n=>n===GOLD||PAST[n]?GS(n):{1:[70,.008],0:[65]},GS=n=>");rep("PREC[n]:GS(n)[g]","PREC[n]:GA(n)[g]");rep("PREC[n][0]:GS(n)[g][0]","PREC[n][0]:GA(n)[g][0]",2)
+rep("100 trades ${m>0?'made':'lost'} about <b>${usd0(Math.abs(m))}</b>.</p>","${m===m?`100 trades ${m>0?'made':'lost'} about <b>${usd0(Math.abs(m))}</b>.`:'These came out behind.'}</p>")
+rep("if(!$('p-news').hidden)news();","bigNews();")
+# small pictures on the tabs
+ICO={'trade':'<path d="M7 3v4M7 16v5M17 3v5M17 14v7"/><rect x="4" y="7" width="6" height="9" rx="1"/><rect x="14" y="8" width="6" height="6" rx="1"/>','score':'<path d="M4 20V11M12 20V4M20 20v-6"/>','guide':'<path d="M12 6c-2-1.600-5-2-8-2v14c3 0 6 .4 8 2 2-1.600 5-2 8-2V4c-3 0-6 .4-8 2zM12 6v14"/>'}
+for q,w in(('trade','Forex'),('score','Scorecard'),('guide','Guide')):rep(f'<button data-p="{q}">{w}</button>',f'<button data-p="{q}"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{ICO[q]}</svg>{w}</button>')
+rep('nav button{flex:1 1 auto;','nav button{flex:1 1 0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;')
+rep("else if(h==='#app')page('guide');","else if(h==='#app')page('guide');else if(h==='#try')tryOut(0);")
+rep("psLoad();setInterval(","psLoad();if(location.hash==='#try')tryOut(0);setInterval(")
 # ---- Cora's proofreading of the clients' words, December 28, 2026
 for a,b in(
 ("name:'Day trader'","name:'Day'"),("day:'Day trader'","day:'Day'"),("swing:'Swing trader'","swing:'Swing'"),("Choose Swing trader above","Choose Swing above"),
