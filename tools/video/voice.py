@@ -12,7 +12,7 @@ S={
  ["When a strong signal is ready, tap it to open.","Now you see what to do, when to enter, and how strong the signal is."],
  ["Next, copy two numbers into M T five.","The stop is where you get out, if the trade goes wrong.","The target is where you take the win.","Then, place the trade."],
  ["Now, leave it alone.","When the trade closes, tap how it ended. The app keeps your score for you."],
- ["How good are the signals? We counted.","From twenty sixteen to twenty twenty-six, seventy-one out of a hundred strong signals were winners.","On older prices, sixty-three.","You need about seventy to break even, because one loss costs about two wins."],
+ ["How good are the signals? We counted.","From twenty sixteen to twenty twenty-six, seventy out of a hundred strong signals were winners.","On older prices, sixty-three.","You need about seventy to break even, because one loss costs about two wins."],
  ["So please, be careful. Any signal can be wrong.","Start on a demo account.","Keep every trade small.","Set your stop first.","Never trade your rent money.","And check the trading rules in your country."],
  ["The app is free to start, and we are looking for our first testers.","F X Pair Scanner.","Stop guessing. Start scanning."]],
 '1':[["This candle means buy. That's what everyone says about the hammer."],["So we counted it, together with its twin, the shooting star, on eight currency pairs and gold.","Out of a hundred trades, only thirty were winners.","The other seventy lost."],["With two dollars fifty at risk each time, a hundred trades lost about forty-five dollars, after broker costs.","A famous pattern is not the same as a working one."],["What should we test next? Tell us in the comments."]],
