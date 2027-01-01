@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-31T06:06:09Z",
+  "updated": "2027-01-01T06:05:55Z",
   "events": [
     {
       "t": "2027-01-05T15:00:00Z",
@@ -223,47 +223,47 @@
   "tone": {
     "USD": {
       "v": "strong",
-      "why": "It is near its highest level in 22 months and up almost 9% this year. Notes from the US central bank's December meeting show that almost all officials see more rate rises as likely."
+      "why": "On December 31 it was up about 9% for 2026, its best year since 2015. Most US central bank officials think more rate rises will be needed in 2027."
     },
     "EUR": {
       "v": "weak",
-      "why": "It fell to a new low for the year on December 30, just under $1.060. It is set to end the year about 9.6% lower against the US dollar."
+      "why": "It slipped again on December 31, to about $1.058. It lost almost 10% against the US dollar in 2026, its biggest yearly move since 2015."
     },
     "GBP": {
       "v": "weak",
-      "why": "It fell again on December 30, to about $1.270, after the US central bank shared its meeting notes."
+      "why": "It was almost flat on December 31, at about $1.270. It lost about 5.7% against the US dollar in 2026, its worst year since 2022."
     },
     "JPY": {
       "v": "weak",
-      "why": "It rose a little on December 30, but one dollar still costs about 162.4 yen. The yen is down more than 3.5% this year. Traders are watching for Japan to step in, so it can move fast."
+      "why": "One dollar costs about 162.7 yen, up almost 4% in 2026. US interest rates are much higher than Japan's. Traders are watching for Japan to step in, so it can move fast."
     },
     "AUD": {
-      "v": "weak",
-      "why": "It fell below $0.650 on December 30, to about $0.647, as the US dollar went up."
+      "v": "mixed",
+      "why": "It rose a little on December 31, to about $0.649, but it lost about 2.8% against the US dollar in 2026."
     }
   },
   "caution": [],
-  "brief": "The US dollar stayed near its highest level in 22 months on Wednesday, December 30, and the euro fell to a new low for the year. Notes from the US central bank's December meeting showed that almost all officials see more rate rises as likely. Weekly US jobless claims come out today at 13:30 UTC, and trading can be thin around New Year, so prices can jump more than usual. The next big reports are the US factory survey on January 5, Australia and euro area inflation on January 6, and the US jobs report on January 8.",
+  "brief": "The US dollar stayed strong on Thursday, December 31, and was up about 9% for 2026, its best year since 2015. Gold rose about 1.5% that day, but 2026 was still its worst year since 2013. Oil jumped more than 6% after a report that the US may attack Iran again. Today, January 1, is a holiday in many countries, so trading is thin and prices can jump more than usual. The next big reports are the US factory survey on January 5, Australia and euro area inflation on January 6, and the US jobs report on January 8.",
   "sources": [
     {
-      "n": "Reuters, on Business Recorder (currencies)",
-      "u": "https://www.brecorder.com/news/40456112/dollar-gains-before-fed-meeting-minutes"
+      "n": "Reuters, on Yahoo Finance (currencies)",
+      "u": "https://finance.yahoo.com/markets/currencies/articles/dollar-heads-best-since-2015-143133051.html"
     },
     {
-      "n": "FXStreet, on TMGM (currencies)",
-      "u": "https://www.tmgm.com/en/analysis/market-news/article/forex-today-king-dollar-reigns-as-fed-signals-more-rate-hikes-202612302149"
+      "n": "Investing.com, on Yahoo Finance (pound and euro)",
+      "u": "https://finance.yahoo.com/markets/currencies/articles/sterling-today-pound-heads-worst-102209090.html"
     },
     {
-      "n": "TraderFactor (US central bank notes)",
-      "u": "https://traderfactor.com/forex-market-2026-ends-with-hawkish-fomc-minutes/"
+      "n": "Invezz (gold, oil and Bitcoin)",
+      "u": "https://invezz.com/news/2026/12/31/evening-digest-gold-faces-worst-annual-loss-since-2013-bitcoin-pares-early-gains/"
     },
     {
-      "n": "Trading Economics (gold)",
-      "u": "https://tradingeconomics.com/commodity/gold"
+      "n": "The Company Chronicle (gold)",
+      "u": "https://thecompanychronicle.com/story/gold-worst-year-since-2013-silver-worst-since-1981-december-31-2026"
     },
     {
-      "n": "crypto.news (Bitcoin)",
-      "u": "https://crypto.news/bitcoin-price-rally-quantum-upgrade-short-liquidations/"
+      "n": "CoinGlass (Bitcoin prices)",
+      "u": "https://www.coinglass.com/currencies/BTC/historical-data/2027"
     },
     {
       "n": "US Bureau of Labor Statistics, 2027 release dates",
@@ -274,16 +274,16 @@
       "u": "https://www.ismworld.org/supply-management-news-and-reports/reports/rob-report-calendar/"
     },
     {
-      "n": "European Central Bank, release dates",
-      "u": "https://www.ecb.europa.eu/press/calendars/statscal/ges/html/sthicp.en.html"
+      "n": "Statistics Canada, 2027 release dates",
+      "u": "https://www150.statcan.gc.ca/n1/release-diffusion/2027-eng.pdf"
     }
   ],
   "crypto": {
-    "v": "mixed",
-    "why": "Bitcoin jumped to about $51,200 early on December 31, from a low near $47,900 within the last day. Many traders who had bet on a fall had to close. The bigger trend has been down since late September."
+    "v": "weak",
+    "why": "Bitcoin went above $51,000 on December 31, then gave most of it back. Early on January 1 it was near $49,100. It lost about 44% in 2026."
   },
   "gold": {
-    "v": "weak",
-    "why": "It fell to about $3,523 an ounce on December 30, then rose to about $3,565 early on December 31. It is still down more than 17% this year, on track for its biggest yearly drop since 2013."
+    "v": "mixed",
+    "why": "It rose about 1.5% on December 31, to about $3,579 an ounce, after touching its lowest price since November 25. It still lost about 17% in 2026, its worst year since 2013."
   }
 }
