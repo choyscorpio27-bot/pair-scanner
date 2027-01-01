@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-01T00:04:45Z",
+ "updated": "2027-01-01T00:25:07Z",
  "run": {
   "start": "2026-12-26T23:41:00Z",
   "end": "2026-12-26T23:41:00Z"
@@ -286,6 +286,11 @@
  ],
  "log": [
   {
+   "at": "2027-01-01T00:25:07Z",
+   "who": "ace",
+   "text": "All 8 pairs can now give a strong signal, about 14 a month. Each one shows its own past result, so people can choose. USD/CAD did best, AUD/USD did worst."
+  },
+  {
    "at": "2027-01-01T00:04:45Z",
    "who": "finn",
    "text": "Made the free signals easy to understand: 5 strong Swing to start, plus 2 more every day. The clients' app now shows all 3 at the top."
@@ -429,11 +434,6 @@
    "at": "2026-12-26T23:18:00Z",
    "who": "ace",
    "text": "Removed the hours warning. On more years of prices it was only luck."
-  },
-  {
-   "at": "2026-12-26T22:27:00Z",
-   "who": "max",
-   "text": "Made each role clear. Ace now does all the counting, and Sage checks his numbers."
   }
  ]
 }

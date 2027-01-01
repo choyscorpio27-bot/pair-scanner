@@ -24,7 +24,9 @@ The only email allowed is the business one, fxpairscanner.help@gmail.com (Joy, D
 - Run `node tools/check-site.mjs`, and `node tools/check-team.mjs` when team.json changed.
 - Keep the buy and sell rules as they are, unless Joy says yes to a change.
 - Never show clients how the signals are made.
-- Never show the 71 of 100 alone. Add that one loss costs about two wins, and the 63 of 100 on older prices.
+- Since January 1, 2027 all 8 pairs and gold can give a strong Swing signal (Joy's choice). `PREC` in `index.html` holds each pair's own past result. Show it before a signal is opened, so people can choose.
+- The numbers for all 8 pairs: 70 of 100 won from 2016 to 2026, about $2 ahead for every 100 trades at $2.50, so "about even". About 14 strong signals a month. The old 71 of 100 and $5 were for the first 4 pairs only (USD/JPY, USD/CAD, EUR/JPY, GBP/JPY), and the 63 of 100 from 2005 to 2012 too.
+- Never show the 70 of 100 alone. Add that one loss costs about two wins, and the 63 of 100 on older prices.
 - Public words sound confident. Say each risk once, clearly, where it matters: the results, "Will I make money?", the signal's loss amount, the footer and the terms. Do not repeat demo, practice or warnings everywhere, and never hide the weaker results.
 - Write to Joy in short, very simple English.
 

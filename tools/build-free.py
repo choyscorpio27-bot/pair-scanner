@@ -23,7 +23,7 @@ cut('<div id="acesc" hidden','<div class="in" style="padding-top:12px;padding-bo
 cut('<div id="candbox">','<h2 style="margin-top:30px" id="g-less">')
 cut('<div id="ownbox">','<p class="soft" id="ver">')
 cut('<div id="cryhow">','<h2 style="margin-top:30px">Settings</h2>')
-cut('<h3>Opening a strong signal</h3>','<h2 style="margin-top:30px">Settings</h2>','<h3>Your free signals</h3><p>You get <b>5 strong Swing signals to start, plus 2 more every day</b>: 1 Scalper and 1 Day.</p><p><b>The 5 strong Swing signals</b> are a total, not a daily number. They stay yours until you open them. A strong one shows as <b>NEW SIGNAL</b>. Tap <b>Show this signal</b> to see the pair, the direction and the steps. That uses 1, and it stays open on this phone. When they are used, new strong signals need a pack.</p><p><b>The 2 daily signals</b> are new every day. Tap Scalper or Day at the top of the Forex page to see if there is one. If you do not use them, they do not add up. Any pack opens all of them.</p><p>WAIT, and Swing signals that are not strong, are always free.</p>\n<h3 id="g-buy">Buy more signals</h3><div id="paybox"></div>\n')
+cut('<h3>Opening a strong signal</h3>','<h2 style="margin-top:30px">Settings</h2>','<h3>Your free signals</h3><p>You get <b>5 strong Swing signals to start, plus 2 more every day</b>: 1 Scalper and 1 Day.</p><p><b>The 5 strong Swing signals</b> are a total, not a daily number. They stay yours until you open them. A strong one shows as <b>NEW SIGNAL</b>. Tap <b>Show this signal</b> to see the pair, the direction and the steps. That uses 1, and it stays open on this phone. When they are used, new strong signals need a pack.</p><p><b>The 2 daily signals</b> are new every day. Tap Scalper or Day at the top of the Forex page to see if there is one. If you do not use them, they do not add up. Any pack opens all of them.</p><p>WAIT, and Swing signals that are not strong, are always free.</p>\n<h3 id="g-best">Which pair is best?</h3><div id="pairs"></div>\n<h3 id="g-buy">Buy more signals</h3><div id="paybox"></div>\n')
 rep('<button data-j="candles">Candles</button>','')
 for q in('crypto','news','price','team','contacts'):s,k=re.subn(rf'<button data-p="{q}">[^<]*</button>','',s);assert k==1
 cut('<div id="cvbar" hidden>','<dialog id="pay"')
@@ -38,7 +38,7 @@ s,k=re.subn('after costs','after broker costs',s);assert k>=3,k
 rep('Demo practice only. About 3 of 10 strong signals lose, and one loss costs about two wins.','It opens the pair, the direction and the numbers for MT5.')
 rep('<p class="sub">Demo only. ${CV?`Swing signal. ','<p class="sub">${CV?`Swing signal. ')
 rep(" signal, demo only. ${CV?"," signal. ${CV?")
-rep("`Rated strong. Strong signals won ${GS(b.n)[1][0]} of 100 in past tests.`","'Rated strong. The steps are below.'")
+rep("`Rated strong. Strong signals on this pair won ${PREC[b.n][0]} of 100 in past tests.`","'Rated strong. The steps are below.'")
 rep("% of your $${balance().toLocaleString('en-US')} demo. ${nOld()","% of your $${balance().toLocaleString('en-US')} balance. ${nOld()")
 rep(" You are within your limits. <b>It can still lose</b>, so always set the stop.</p>"," Always set the stop.</p>")
 cut("${CV?pick.n===GOLD?'This rule was tested on 9 years","</p>`;\n  wire(I,pick","Keep the stop where it is, and keep the size the same.")
@@ -76,7 +76,7 @@ rep("function flist(){","function flist(){nowBox();")
 rep("function bline(){","function bline(){nowBox();")
 cut(" if(tsig){const x="," const stale=Date.now()>nextCheckRaw(),bl=blocks()")
 cut("$('cpats').innerHTML=","function news(){")
-rep("if(p==='guide')cnow();if(p==='price')priceDraw();","if(p==='guide')payGuide();")
+rep("if(p==='guide')cnow();if(p==='price')priceDraw();","if(p==='guide'){payGuide();pairTable()}")
 rep("${sty==='scalp'?'Scalper':'Day'} is free practice.</b> It does not use your signals. It ","${sty==='scalp'?'Scalper':'Day'}: ${allF()?'every signal is open with your pack.':'1 free signal every day.'}</b> It ")
 # Scalper and Day: 1 free signal each a day. The card asks first, and it shows the past result before the tap
 rep(" const x=fpick();\n if(x){const d=x.s.dir,"," const x=fpick();\n if(x&&flockd(x)){fLock(I,x);bind();$('funl').onclick=()=>openFast(x,$('funl'));return}\n if(x){const d=x.s.dir,")
@@ -108,8 +108,8 @@ for a,b in(
 ("In past prices, this rule '+fpast()","On past prices, it '+fpast()"),
 ("In 9 years of past ","Over 9 years of past "),
 ("you need to win about 70% to cover costs.","you need to win about 70% to break even."),
-("It is one of the 4 pairs we use, and the nearest to a signal.","It is the closest to a signal."),
-("No trade right now. No pair has a good signal that also passed the past test.","No trade right now. No pair has a good signal."),
+("It is the nearest to a signal.","It is the closest to a signal."),
+("No trade right now. No pair has a strong signal.","No trade right now. No pair has a strong signal."),
 ("Proper trades start again after January 2.","Signals start again after January 2."),
 ("a result this near zero can happen by chance.","a result this close to zero can happen by chance."),
 ("From 8,134 first signals, 2016 to 2026. Each year was rated using only the years before it.","Based on 8,134 Swing signals, 2016 to 2026. Each year was rated using only the years before it."),
